@@ -40,6 +40,16 @@ GeoControl is a software system designed for monitoring physical and environment
 
 # Business Model
 
+Key Partners: Union of Mountain Communities of Piedmont
+Key activities: gather data from different networks to get informations about the status of an area
+Key Resources: Gateway, sensor, Piedmont region, maintenance staff [...]
+Value Preposition: retrieve static analysis about a given area in a reliabale and secure web platform (?)
+Channels: Website, Advertisment, word of mouth
+Customer segments: Nieche market (Private and public entities that needs a way to continously monitor the status of an area )
+Customer relationship: ticketing service
+Cost structure: value driven -> installation team (internal), maintanace staff, facilities costs and netwotk
+Revenue streams -> long term contract/ licensing (appalti)
+
 # Stakeholders
 
 | Stakeholder name | Description |
