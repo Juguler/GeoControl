@@ -73,10 +73,14 @@ Revenue streams -> long term contract/ licensing (appalti)
 # Context Diagram and interfaces
 
 ## Context Diagram
-
-\<Define here Context diagram using UML use case diagram>
-
-\<actors are a subset of stakeholders>
+- Admin
+- Advertisment System
+- Gateway
+- Networks
+- Operator
+- Sensor
+- Viewer
+- Zone
 
 ## Interfaces
 
