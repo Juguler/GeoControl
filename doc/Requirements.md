@@ -80,16 +80,21 @@ Revenue streams -> long term contract/ licensing (appalti)
 - Operator
 - Sensor
 - Viewer
-- Zone
 
 ## Interfaces
 
 \<describe here each interface in the context diagram>
 
 
-|   Actor   | Logical Interface | Physical Interface |
-| :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+|   Actor   |    Logical Interface     | Physical Interface |
+|:---------:|:------------------------:|:------------------:|
+|   Admin   | Graphical User interface |  Screen, Keyboard  |
+| Advertisment System |           API            |      Internet      |
+| Gateway |      ConnectSensors      |  Serial Interface  |
+| Networks |     ConnectGateways      |      Internet      |
+| Operator | Graphical User interface |  Screen, Keyboard  |
+| Sensor |       ReadMeasure        |  Serial Interface  |
+| Viewer | Graphical User interface |  Screen, Keyboard  |
 
 # Stories and personas
 
