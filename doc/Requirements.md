@@ -88,13 +88,13 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |   Actor   |    Logical Interface     | Physical Interface |
 |:---------:|:------------------------:|:------------------:|
-|   Admin   | Graphical User interface |  Screen, Keyboard  |
+|   Admin   | Graphical User interface |         PC         |
 | Advertisment System |           API            |      Internet      |
 | Gateway |      ConnectSensors      |  Serial Interface  |
 | Networks |     ConnectGateways      |      Internet      |
-| Operator | Graphical User interface |  Screen, Keyboard  |
+| Operator | Graphical User interface |  PC  |
 | Sensor |       ReadMeasure        |  Serial Interface  |
-| Viewer | Graphical User interface |  Screen, Keyboard  |
+| Viewer | Graphical User interface |  PC  |
 
 # Stories and personas
 
