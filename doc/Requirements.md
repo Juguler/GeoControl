@@ -52,9 +52,23 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 # Stakeholders
 
-| Stakeholder name | Description |
-| :--------------: | :---------: |
-| Stakeholder x..  |             |
+|                   Stakeholder name                   | Description |
+|:----------------------------------------------------:|:-----------:|
+|                        Admin                         |             |
+|                 Advertisment System                  |             |
+|                 Authorization System                 |             |
+|                    Developer Team                    |             |
+|                       Gateway                        |             |
+|                  Installation Staff                  |             |
+|                   Maintanace Staff                   |             |
+|                       Networks                       |             |
+|                       Operator                       |             |
+|             Public and Private entities              |             |
+|                       Sensors                        |             |
+|                      Suppliers                       |             |
+|                        Viewer                        |             |
+| Union of Mountain Communities of the Piedmont region |             |
+|                         Zone                         |             |
 
 # Context Diagram and interfaces
 
