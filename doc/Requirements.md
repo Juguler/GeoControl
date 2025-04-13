@@ -114,9 +114,38 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+|  FR1  | **Authorization and authentication**            |
+|  FR1.1 |  Sign up           |
+|  FR1.2  | Log in            |
+|  FR1.3  | Log out             |
+|  FR1.4 |  Get token           |
+|  FR1.5 |  send token           |
+|  FR2 | **Manage account**            |
+|  FR2.1 |  Change Password           |
+|  FR2.2 |  Delete Account           |
+|  FR3 | **Manage Users**            |
+|  FR3.1 |  CRUD (create, read, update, delete) user          |
+|  FR3.4 |  Change user's role (admin/viewer/operator)           |
+|  FR3.5 |  Log all users activity           |
+|  FR3.6 |  Block user           |
+|  FR4 |  **Manage network, gateways and sensors**           |
+|  FR4.1 |  CRUD network           |
+|  FR4.2 |  CRUD gateway            |
+|  FR4.3 |  CRUD sensor           |
+|  FR4.4 |  Find network           |
+|  FR4.5 |  Find gateway           |
+|  FR4.6 |  Find sensor           |
+|  FR4.7 |  Insert measurement           |
+|  FR5 |  **Consult data**           |
+|  FR5.1 | Find network            |
+|  FR5.2 | Find gateway            |
+|  FR5.3 | Find sensor            |
+|  FR5.4 | Find measurements in range of time            |
+|  FR5.5 | Compute mean            |
+|  FR5.6 | Compute variance            |
+|  FR5.7 | Compute outliers outliers            |
+|  FRx.. |             |
+
 
 ## Non Functional Requirements
 
