@@ -121,9 +121,31 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+## Measurements FR
+| FR1 | Manage Measurements |
+| FR1.1 | Record measurements from gateways and associate with correct sensors   |
+| FR1.2 | Store measurements with value and timestamp   |
+| FR1.3 | Convert timestamps in ISO 8601 format and store them using local timezone |
+| FR1.4 | Return timestamps in UTC when retrieving data   |
+| FR1.5 | Ensure no more than six measurements per year, per sensor, are lost | ## It may be discarded later to be added to security table
+| FR2 | Access Measurements |
+| FR2.1 | Allow admin and operator users to store measurements for sensors   |
+| FR2.2 | Allow users to retrieve measurements for specific sensors |
+| FR2.3 | Allow users to retrieve measurements for multiple sensors in a network |
+| FR2.4 | Allow users to retrieve measurements for a specific zone |
+| FR2.5 | Support filtering measurements by time interval |
+
+## Statistical Analysis FR
+| FR1 | Process Statistical Analysis |
+| FR1.1 | Include start and end dates in statistical analysis results |
+| FR1.2 | Provide mean, variance, upper threshold, and lower threshold values in results |
+| FR1.3 | Identify outliers |
+| FR1.4 | Flag outlier measurements in data retrieval |
+| FR2 | Access Statistical Data |
+| FR2.1 | Allow users to retrieve statistical analysis for specific sensors and for specific time interval|
+| FR2.2 | Allow users to retrieve statistical analysis for multiple sensors in a network |
+| FR2.3 | Allow users to retrieve statistical analysis for a specific zone |
+
 
 ## Non Functional Requirements
 
