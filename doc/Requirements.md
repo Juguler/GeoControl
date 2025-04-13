@@ -114,9 +114,12 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+| NetworkFR1 | Retrieve all networks  |
+| NetworkFR2 | Create a new network   |
+| NetworkFR3 | Retrieve a specific network by its code |
+| NetworkFR4 | Update a network       |
+| NetworkFR5 | Delete a network       |
+
 
 ## Non Functional Requirements
 
