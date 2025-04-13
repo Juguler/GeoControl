@@ -119,11 +119,14 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<they match to high level use cases>
 
-|  ID   | Description |
-| :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+|      ID       |           Description           |
+|:-------------:|:-------------------------------:|
+| FRAuthSystem1 |             Sign In             |
+| FRAuthSystem2 |             Log In              |
+| FRAuthSystem3 |             Log Out             |
+| FRAuthSystem4 |         Change password         |
+| FRAuthSystem5 |         Delete Account          |
+| FRAuthSystem7 |      Change role of a user      |
 
 ## Non Functional Requirements
 
