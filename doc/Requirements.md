@@ -56,15 +56,18 @@ Revenue streams -> long term contract/ licensing (appalti)
 |:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 |                        Admin                         |                                          It is a user that has full control of all resources, including users and networks.                                           |
 |                 Advertisment System                  |                                              An external system used to advertise the web platform to private entities.                                               |
-|                         Data                         |                                               A collection of measurements of a particular zone, that can be analysized                                               |
+|                 Authorization System                 |                                                  An external system used to manage the accounts of the web platform.                                                  |
+|                    Database host                     |                                                  An external system used to manage the database of the web platform.                                                  |
 |                    Developer Team                    |                                                        A group of people in charge to develop the application.                                                        |
 |                       Gateway                        | A physical device, able to connect and uniquely identified in a network, linked to one or more sensors, able to convert their analog measurment into digital signals. |
 |                  Maintanance Staff                   |                                A group of people in charge of installing and repairing a set of sensors and gateways in a given zone.                                 |
-|                     Sales Staff                      |                                     A group of people in charge of manage all the contracts with the pubic and private entities.                                      |
+|                     Measurements                     |                                                          A collection of measurements of a particular sensor                                                          |
 |                       Networks                       |                           A logical container identified by a unique code, used to organize and manage multiple gateways and their sensors.                           |
 |                       Operator                       |                               It is a user that has full control of networks, gateways and sensors, mainly to insert new measurements.                                |
 |             Public and Private entities              |                                                        The main clients interested in using the web platform.                                                         |
+|                     Sales Staff                      |                                     A group of people in charge of manage all the contracts with the pubic and private entities.                                      |
 |                       Sensors                        |            A physical device uniquely identified, not able to connect to a network without a gateway, that periodically measures the physical quantities.             |
+|                      Statistics                      |                                             Statistical analysis about a collection of measurements of a particular zone.                                             |
 |                      Suppliers                       |                                                        External companies that provides sensors and gateways.                                                         |
 |                        Viewer                        |                                                                  A user that can only consult data.                                                                   |
 | Union of Mountain Communities of the Piedmont region |                                                                           The commisioner.                                                                            |
@@ -75,6 +78,8 @@ Revenue streams -> long term contract/ licensing (appalti)
 ## Context Diagram
 - Admin
 - Advertisment System
+- Authorization System
+- Database Host
 - Gateway
 - Networks
 - Operator
@@ -86,15 +91,17 @@ Revenue streams -> long term contract/ licensing (appalti)
 \<describe here each interface in the context diagram>
 
 
-|   Actor   |    Logical Interface     | Physical Interface |
-|:---------:|:------------------------:|:------------------:|
-|   Admin   | Graphical User interface |         PC         |
-| Advertisment System |           API            |      Internet      |
-| Gateway |      ConnectSensors      |  Serial Interface  |
-| Networks |     ConnectGateways      |      Internet      |
-| Operator | Graphical User interface |  PC  |
-| Sensor |       ReadMeasure        |  Serial Interface  |
-| Viewer | Graphical User interface |  PC  |
+|        Actor         |    Logical Interface     | Physical Interface |
+|:--------------------:|:------------------------:|:------------------:|
+|        Admin         | Graphical User interface |         PC         |
+| Advertisment System  |           API            |      Internet      |
+| Authorization System |           API            |      Internet      |
+|    Database Host     |           API            |      Internet      |
+|       Gateway        |      ConnectSensors      |  Serial Interface  |
+|       Networks       |     ConnectGateways      |      Internet      |
+|       Operator       | Graphical User interface |  PC  |
+|        Sensor        |       ReadMeasure        |  Serial Interface  |
+|        Viewer        | Graphical User interface |  PC  |
 
 # Stories and personas
 
