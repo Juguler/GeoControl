@@ -114,9 +114,11 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+| SensorFR1 | Retrieve all sensors for a specific gateway  |
+| SensorFR2 | Create a new sensor for a gateway            |
+| SensorFR3 | Retrieve a specific sensor by MAC address    |
+| SensorFR4 | Update a sensor           |
+| SensorFR5 | Delete a sensor           |
 
 ## Non Functional Requirements
 
