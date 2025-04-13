@@ -114,8 +114,19 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
+|  FR1  | **Network**          |
+|  FR1.1  | Connect to network            |
+|  FR1.2 | Retrieve current network ID            |
+|  FR1.3 |  Find network           |
+|  FR1.4 |  Retrieve current connection status           |
+|  FR1.5 |  Transmit data           |
+|  FR1.6 |  Disconnect from network          |
+|  FR2 | **Sensors**            |
+|  FR2.1 |  Connect sensor           |
+|  FR2.2 |  Disconnect sensor           |
+|  FR2.3 |  List sensors           |
+|  FR2.4 |  Receives values           |
+|  FR2.5 |  Convert analog data to digital data           |
 | FRx.. |             |
 
 ## Non Functional Requirements
