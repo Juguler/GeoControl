@@ -112,11 +112,16 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<they match to high level use cases>
 
-|  ID   | Description |
-| :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+|    ID     |                  Description                  |
+|:---------:|:---------------------------------------------:|
+| FRViewer1 |            Retrieve Networks List             |
+| FRViewer2 |            Retrieve Gateways List             |
+| FRViewer3 |             Retrieve Sensors List             |
+| FRViewer4 | Retrieve Measurments Of a Given Set of Sensors |
+| FRViewer5 |   Retrieve Statistics about a set of sensors   |
+| FRViewer6 |   Retrieve Information about a given Network   |
+| FRViewer7 |   Retrieve Information about a given Gateway   |
+| FRViewer8 |   Retrieve Information about a given Sensor    |
 
 ## Non Functional Requirements
 
