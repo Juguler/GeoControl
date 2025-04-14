@@ -119,17 +119,48 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<they match to high level use cases>
 
-|  ID   | Description |
-| :---: | :---------: |
-| OperatorFR1  | CRUD Network  |
-| OperatorFR1  | CRUD Gateway  |
-| OperatorFR1  | CRUD Sensor   |
-| OperatorFR1  | Insert Measurements |
-| SensorFR1 | Retrieve all sensors for a specific gateway  |
-| SensorFR2 | Create a new sensor for a gateway            |
-| SensorFR3 | Retrieve a specific sensor by MAC address    |
-| SensorFR4 | Update a sensor           |
-| SensorFR5 | Delete a sensor           |
+|     ID      | Description |
+|:-----------:| :---------: |
+|  AdminFR1   | **Authorization and authentication**            |
+| AdminFR1.1  |  Sign up           |
+| AdminFR1.2  | Log in            |
+| AdminFR1.3  | Log out             |
+| AdminFR1.4  |  Get token           |
+| AdminFR1.5  |  send token           |
+|  AdminFR2   | **Manage account**            |
+| AdminFR2.1  |  Change Password           |
+| AdminFR2.2  |  Delete Account           |
+|  AdminFR3   | **Manage Users**            |
+| AdminFR3.1  |  CRUD (create, read, update, delete) user          |
+| AdminFR3.4  |  Change user's role (admin/viewer/operator)           |
+| AdminFR3.5  |  Log all users activity           |
+| AdminFR3.6  |  Block user           |
+|  AdminFR4   |  **Manage network, gateways and sensors**           |
+| AdminFR4.1  |  CRUD network           |
+| AdminFR4.2  |  CRUD gateway            |
+| AdminFR4.3  |  CRUD sensor           |
+| AdminFR4.4  |  Find network           |
+| AdminFR4.5  |  Find gateway           |
+| AdminFR4.6  |  Find sensor           |
+| AdminFR4.7  |  Insert measurement           |
+|  AdminFR5   |  **Consult data**           |
+| AdminFR5.1  | Find network            |
+| AdminFR5.2  | Find gateway            |
+| AdminFR5.3  | Find sensor            |
+| AdminFR5.4  | Find measurements in range of time            |
+| AdminFR5.5  | Compute mean            |
+| AdminFR5.6  | Compute variance            |
+| AdminFR5.7  | Compute outliers outliers            |
+| OperatorFR1 | CRUD Network  |
+| OperatorFR1 | CRUD Gateway  |
+| OperatorFR1 | CRUD Sensor   |
+| OperatorFR1 | Insert Measurements |
+|  SensorFR1  | Retrieve all sensors for a specific gateway  |
+|  SensorFR2  | Create a new sensor for a gateway            |
+|  SensorFR3  | Retrieve a specific sensor by MAC address    |
+|  SensorFR4  | Update a sensor           |
+|  SensorFR5  | Delete a sensor           |
+
 
 ## Non Functional Requirements
 
