@@ -77,7 +77,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 ## Context Diagram
 - Admin
-- Advertisment System
 - Authorization System
 - Database Host
 - Gateway
@@ -94,7 +93,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 |        Actor         |    Logical Interface     | Physical Interface |
 |:--------------------:|:------------------------:|:------------------:|
 |        Admin         | Graphical User interface |         PC         |
-| Advertisment System  |           API            |      Internet      |
 | Authorization System |           API            |      Internet      |
 |    Database Host     |           API            |      Internet      |
 |       Gateway        |      ConnectSensors      |  Serial Interface  |
@@ -150,7 +148,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 |    AdminFR5.4     |                                Find measurements in range of time                                |
 |    AdminFR5.5     |                                           Compute mean                                           |
 |    AdminFR5.6     |                                         Compute variance                                         |
-|    AdminFR5.7     |                                    Compute outliers outliers                                     |
+|    AdminFR5.7     |                                    Compute outliers                                     |
 |   AuthSystemFR1   |                                             Sign In                                              |
 |   AuthSystemFR2   |                                              Log In                                              |
 |   AuthSystemFR3   |                                             Log Out                                              |
