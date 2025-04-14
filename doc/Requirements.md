@@ -192,6 +192,28 @@ Revenue streams -> long term contract/ licensing (appalti)
 | AuthSystemFR4 |         Change password         |
 | AuthSystemFR5 |         Delete Account          |
 | AuthSystemFR7 |      Change role of a user      |
+| MeasurementsFR1 | Manage Measurements |
+| MeasurementsFR1.1 | Record measurements from gateways and associate with correct sensors   |
+| MeasurementsFR1.2 | Store measurements with value and timestamp   |
+| MeasurementsFR1.3 | Convert timestamps in ISO 8601 format and store them using local timezone |
+| MeasurementsFR1.4 | Return timestamps in UTC when retrieving data   |
+| MeasurementsFR1.5 | Ensure no more than six measurements per year, per sensor, are lost | ## It may be discarded later to be added to security table
+| MeasurementsFR2 | Access Measurements |
+| MeasurementsFR2.1 | Allow admin and operator users to store measurements for sensors   |
+| MeasurementsFR2.2 | Allow users to retrieve measurements for specific sensors |
+| MeasurementsFR2.3 | Allow users to retrieve measurements for multiple sensors in a network |
+| MeasurementsFR2.4 | Allow users to retrieve measurements for a specific zone |
+| MeasurementsFR2.5 | Support filtering measurements by time interval |
+| StatisticalFR1 | Process Statistical Analysis |
+| StatisticalFR1.1 | Include start and end dates in statistical analysis results |
+| StatisticalFR1.2 | Provide mean, variance, upper threshold, and lower threshold values in results |
+| StatisticalFR1.3 | Identify outliers |
+| StatisticalFR1.4 | Flag outlier measurements in data retrieval |
+| StatisticalFR2 | Access Statistical Data |
+| StatisticalFR2.1 | Allow users to retrieve statistical analysis for specific sensors and for specific time interval|
+| StatisticalFR2.2 | Allow users to retrieve statistical analysis for multiple sensors in a network |
+| StatisticalFR2.3 | Allow users to retrieve statistical analysis for a specific zone |
+
 
 ## Non Functional Requirements
 
