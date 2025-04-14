@@ -117,65 +117,66 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<they match to high level use cases>
 
-|        ID         |                                           Description                                            |
-|:-----------------:|:------------------------------------------------------------------------------------------------:|
-|     AdminFR3      |                                         **Manage Users**                                         |
-|    AdminFR3.1     |                         CRUD (create, read, update, delete) another user                         |
-|    AdminFR3.4     |                            Change user's role (admin/viewer/operator)                            |
-|    AdminFR3.5     |                                      Log all users activity                                      |
-|    AdminFR3.6     |                                            Block user                                            |
-|     AdminFR4      |                             **Manage network, gateways and sensors**                             |
-|    AdminFR4.1     |                                           CRUD network                                           |
-|    AdminFR4.2     |                                           CRUD gateway                                           |
-|    AdminFR4.3     |                                           CRUD sensor                                            |
-|   AuthSystemFR2   |                                             Sign In                                              |
-|   AuthSystemFR3   |                                              Log In                                              |
-|   AuthSystemFR4   |                                             Log Out                                              |
-|   AuthSystemFR6   |                                           CRUD Account                                           |
-|   AuthSystemFR8   |                                        *Token management*                                        |
-|  AuthSystemFR8.1  |                                            CRUD token                                            |
-|    GatewayFR1     |                                           **Network**                                            |
-|   GatewayFR1.1    |                                        Connect to network                                        |
-|   GatewayFR1.4    |                                Retrieve current connection status                                | 
-|   GatewayFR1.5    |                                          Transmit data                                           |
-|   GatewayFR1.6    |                                     Disconnect from network                                      |
-|    GatewayFR2     |                                           **Sensors**                                            |
-|   GatewayFR2.1    |                                          Connect sensor                                          |
-|   GatewayFR2.2    |                                        Disconnect sensor                                         |
-|   GatewayFR2.5    |                               Convert analog data to digital data                                |
-|  MeasurementsFR1  |                                      *Manage Measurements*                                       |
-| MeasurementsFR1.1 |               Record measurements from sensors and associate with correct gateway                |
-| MeasurementsFR1.2 |                           Store measurements with value and timestamp                            |
-| MeasurementsFR1.3 |                             Convert local time zone to and from utc                              |
-|    OperatorFR1    |                                 Associate a gateway to a network                                 |
-|    OperatorFR1    |                                 Remove a gateway from a network                                  |
-|    OperatorFR1    |                                           CRUD Network                                           |
-|    OperatorFR2    |                                           CRUD Gateway                                           |
-|    OperatorFR3    |                                           CRUD Sensor                                            |
-|    AdminFR4.7     |                                         CRUD measurement                                         |
-|    AdminFR4.7     |                                    Validate a set of measure                                     |
-|     SensorFR2     |                                 Associate a sensor to a gateway                                  |
-|     SensorFR2     |                                  Delete a sensor from a gateway                                  |
-|  StatisticalFR1   |                                   Process Statistical Analysis                                   |
-| StatisticalFR1.1  |                   Include start and end dates in statistical analysis results                    |
-| StatisticalFR1.2  |                                           Compute mean                                           |
-| StatisticalFR1.2  |                                         Compute variance                                         |
-| StatisticalFR1.2  |                                        Compute thresholds                                        |
-| StatisticalFR1.3  |                                        Identify outliers                                         |
-| StatisticalFR1.4  |                           Flag outlier measurements in data retrieval                            |
-|     ViewerFR5     |                            Retrieve Statistics about a set of sensors                            |
+|        ID         |                             Description                             |
+|:-----------------:|:-------------------------------------------------------------------:|
+|     AdminFR3      |                          **Manage Users**                           |
+|    AdminFR3.1     |              CRUD (create, read, update, delete) user               |
+|    AdminFR3.4     |             Change user's role (admin/viewer/operator)              |
+|    AdminFR3.5     |                       Log all users activity                        |
+|    AdminFR3.6     |                             Block user                              |
+|     AdminFR4      |              **Manage network, gateways and sensors**               |
+|    AdminFR4.1     |             CRUD (create, read, update, delete) network             |
+|    AdminFR4.2     |             CRUD (create, read, update, delete) gateway             |
+|    AdminFR4.3     |             CRUD (create, read, update, delete) sensor              |
+|   AuthSystemFR2   |                               Sign In                               |
+|   AuthSystemFR3   |                               Log In                                |
+|   AuthSystemFR4   |                               Log Out                               |
+|   AuthSystemFR6   |                           Change password                           |
+|   AuthSystemFR8   |                         *Token management*                          |
+|  AuthSystemFR8.1  |              CRUD (create, read, update, delete) token              |
+|    GatewayFR1     |                             **Network**                             |
+|   GatewayFR1.1    |                   Connect a gateway to a network                    |
+|   GatewayFR1.5    |                            Transmit data                            |
+|   GatewayFR1.6    |                  Disconnect a gateway from network                  |
+|    GatewayFR2     |                             **Sensors**                             |
+|   GatewayFR2.1    |                    Connect a sensor to a gateway                    |
+|   GatewayFR2.2    |                 Disconnect a sensor from a gateway                  |
+|   GatewayFR2.5    |                 Convert analog data to digital data                 |
+|   GatewayFR1.4    |                   Do a measure every ten minutes                    |
+|  MeasurementsFR1  |                        *Manage Measurements*                        |
+| MeasurementsFR1.1 | Record measurements from sensors and associate with correct gateway |
+| MeasurementsFR1.2 |             Store measurements with value and timestamp             |
+| MeasurementsFR1.3 |               Convert local time zone to and from utc               |
+|    AdminFR4.7     |          CRUD (create, read, update, delete)  measurement           |
+|    AdminFR4.7     |                      Validate a set of measure                      |
+|  StatisticalFR1   |                    Process Statistical Analysis                     |
+| StatisticalFR1.1  |     Include start and end dates in statistical analysis results     |
+| StatisticalFR1.2  |                            Compute mean                             |
+| StatisticalFR1.2  |                          Compute variance                           |
+| StatisticalFR1.2  |                         Compute thresholds                          |
+| StatisticalFR1.3  |                          Identify outliers                          |
+| StatisticalFR1.4  |             Flag outlier measurements in data retrieval             |
+|     ViewerFR5     |             Retrieve Statistics about a set of sensors              |
 
 
 ## Non Functional Requirements
 
 \<Describe constraints on functional requirements>
 
-|   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
-| :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   |                                    |             |           |
-|  NFR2   |                                    |             |           |
-|  NFR3   |                                    |             |           |
-| NFRx .. |                                    |             |           |
+|  ID  | Type (efficiency, reliability, ..) |                                                               Description                                                                | Refers to |
+|:----:|:----------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------:|:---------:|
+| NFR1 |            Reliability             |                                              No more then six missing measurements per year                                              |           |
+| NFR2 |            Reliability             |                                     A sensor works for at least five year before any component fails                                     |           |
+| NFR3 |            Reliability             |                                             Avaiability of the server: 99.99% () of one year                                             |           |
+| NFR4 |              Security              |                                            Only Admin can access and change other users data                                             |           |
+| NFR5 |              Security              |                                       Any user can access and change only its personal information                                       |           |
+| NFR6 |              Security              |                                                            No malicious users                                                            |           |
+| NFR7 |             Usability              | Time to enter application and retrive any statistical analysis of a given network < 7 minutes for user who is a PC user more than 1 year |           |
+| NFR8 |             Usability              |                          User Satisfaction Survey: avarage grade 4 (scale 1 to 5) with at least 20 respondants                           |           |
+| NFR9 |             Efficiency             |                                          Response time for all functions < 0.5 s except for ...                                          |           |
+| NFR  |             Efficiency             |                                                                   ...                                                                    |           |
+| NFR  |            Portability             |                                                                   ...                                                                    |           |
+| NFR  |          Maintainability           |                                                                   ...                                                                    |           |
 
 # Use case diagram and use cases
 
