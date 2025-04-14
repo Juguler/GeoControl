@@ -152,15 +152,22 @@ Revenue streams -> long term contract/ licensing (appalti)
 | AdminFR5.6  | Compute variance            |
 | AdminFR5.7  | Compute outliers outliers            |
 | OperatorFR1 | CRUD Network  |
-| OperatorFR1 | CRUD Gateway  |
-| OperatorFR1 | CRUD Sensor   |
-| OperatorFR1 | Insert Measurements |
+| OperatorFR2 | CRUD Gateway  |
+| OperatorFR3 | CRUD Sensor   |
+| OperatorFR4 | Insert Measurements |
 |  SensorFR1  | Retrieve all sensors for a specific gateway  |
 |  SensorFR2  | Create a new sensor for a gateway            |
 |  SensorFR3  | Retrieve a specific sensor by MAC address    |
 |  SensorFR4  | Update a sensor           |
 |  SensorFR5  | Delete a sensor           |
-
+|  ViewerFR1  |            Retrieve Networks List             |
+|  ViewerFR2  |            Retrieve Gateways List             |
+|  ViewerFR3  |             Retrieve Sensors List             |
+|  ViewerFR4  | Retrieve Measurments Of a Given Set of Sensors |
+|  ViewerFR5  |   Retrieve Statistics about a set of sensors   |
+|  ViewerFR6  |   Retrieve Information about a given Network   |
+|  ViewerFR7  |   Retrieve Information about a given Gateway   |
+|  ViewerFR8  |   Retrieve Information about a given Sensor    |
 
 ## Non Functional Requirements
 
