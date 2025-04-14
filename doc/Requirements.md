@@ -181,6 +181,11 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  ViewerFR6   |   Retrieve Information about a given Network   |
 |  ViewerFR7   |   Retrieve Information about a given Gateway   |
 |  ViewerFR8   |   Retrieve Information about a given Sensor    |
+| NetworkFR1 | Retrieve all networks  |
+| NetworkFR2 | Create a new network   |
+| NetworkFR3 | Retrieve a specific network by its code |
+| NetworkFR4 | Update a network       |
+| NetworkFR5 | Delete a network       |
 
 
 ## Non Functional Requirements
