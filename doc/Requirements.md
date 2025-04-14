@@ -125,6 +125,11 @@ Revenue streams -> long term contract/ licensing (appalti)
 | OperatorFR1  | CRUD Gateway  |
 | OperatorFR1  | CRUD Sensor   |
 | OperatorFR1  | Insert Measurements |
+| SensorFR1 | Retrieve all sensors for a specific gateway  |
+| SensorFR2 | Create a new sensor for a gateway            |
+| SensorFR3 | Retrieve a specific sensor by MAC address    |
+| SensorFR4 | Update a sensor           |
+| SensorFR5 | Delete a sensor           |
 
 ## Non Functional Requirements
 
