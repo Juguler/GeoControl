@@ -151,6 +151,12 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  AdminFR5.5   | Compute mean            |
 |  AdminFR5.6   | Compute variance            |
 |  AdminFR5.7   | Compute outliers outliers            |
+| AuthSystemFR1 |             Sign In             |
+| AuthSystemFR2 |             Log In              |
+| AuthSystemFR3 |             Log Out             |
+| AuthSystemFR4 |         Change password         |
+| AuthSystemFR5 |         Delete Account          |
+| AuthSystemFR7 |      Change role of a user      |
 |  GatewayFR1   | **Network**          |
 | GatewayFR1.1  | Connect to network            |
 | GatewayFR1.2  | Retrieve current network ID            |
@@ -164,34 +170,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 | GatewayFR2.3  |  List sensors           |
 | GatewayFR2.4  |  Receives values           |
 | GatewayFR2.5  |  Convert analog data to digital data           |
-|  OperatorFR1  | CRUD Network  |
-|  OperatorFR2  | CRUD Gateway  |
-|  OperatorFR3  | CRUD Sensor   |
-|  OperatorFR4  | Insert Measurements |
-|   SensorFR1   | Retrieve all sensors for a specific gateway  |
-|   SensorFR2   | Create a new sensor for a gateway            |
-|   SensorFR3   | Retrieve a specific sensor by MAC address    |
-|   SensorFR4   | Update a sensor           |
-|   SensorFR5   | Delete a sensor           |
-|   ViewerFR1   |            Retrieve Networks List             |
-|   ViewerFR2   |            Retrieve Gateways List             |
-|   ViewerFR3   |             Retrieve Sensors List             |
-|   ViewerFR4   | Retrieve Measurments Of a Given Set of Sensors |
-|   ViewerFR5   |   Retrieve Statistics about a set of sensors   |
-|   ViewerFR6   |   Retrieve Information about a given Network   |
-|   ViewerFR7   |   Retrieve Information about a given Gateway   |
-|   ViewerFR8   |   Retrieve Information about a given Sensor    |
-|  NetworkFR1   | Retrieve all networks  |
-|  NetworkFR2   | Create a new network   |
-|  NetworkFR3   | Retrieve a specific network by its code |
-|  NetworkFR4   | Update a network       |
-|  NetworkFR5   | Delete a network       |
-| AuthSystemFR1 |             Sign In             |
-| AuthSystemFR2 |             Log In              |
-| AuthSystemFR3 |             Log Out             |
-| AuthSystemFR4 |         Change password         |
-| AuthSystemFR5 |         Delete Account          |
-| AuthSystemFR7 |      Change role of a user      |
 | MeasurementsFR1 | Manage Measurements |
 | MeasurementsFR1.1 | Record measurements from gateways and associate with correct sensors   |
 | MeasurementsFR1.2 | Store measurements with value and timestamp   |
@@ -204,6 +182,20 @@ Revenue streams -> long term contract/ licensing (appalti)
 | MeasurementsFR2.3 | Allow users to retrieve measurements for multiple sensors in a network |
 | MeasurementsFR2.4 | Allow users to retrieve measurements for a specific zone |
 | MeasurementsFR2.5 | Support filtering measurements by time interval |
+|  NetworkFR1   | Retrieve all networks  |
+|  NetworkFR2   | Create a new network   |
+|  NetworkFR3   | Retrieve a specific network by its code |
+|  NetworkFR4   | Update a network       |
+|  NetworkFR5   | Delete a network       |
+|  OperatorFR1  | CRUD Network  |
+|  OperatorFR2  | CRUD Gateway  |
+|  OperatorFR3  | CRUD Sensor   |
+|  OperatorFR4  | Insert Measurements |
+|   SensorFR1   | Retrieve all sensors for a specific gateway  |
+|   SensorFR2   | Create a new sensor for a gateway            |
+|   SensorFR3   | Retrieve a specific sensor by MAC address    |
+|   SensorFR4   | Update a sensor           |
+|   SensorFR5   | Delete a sensor           |
 | StatisticalFR1 | Process Statistical Analysis |
 | StatisticalFR1.1 | Include start and end dates in statistical analysis results |
 | StatisticalFR1.2 | Provide mean, variance, upper threshold, and lower threshold values in results |
@@ -213,6 +205,14 @@ Revenue streams -> long term contract/ licensing (appalti)
 | StatisticalFR2.1 | Allow users to retrieve statistical analysis for specific sensors and for specific time interval|
 | StatisticalFR2.2 | Allow users to retrieve statistical analysis for multiple sensors in a network |
 | StatisticalFR2.3 | Allow users to retrieve statistical analysis for a specific zone |
+|   ViewerFR1   |            Retrieve Networks List             |
+|   ViewerFR2   |            Retrieve Gateways List             |
+|   ViewerFR3   |             Retrieve Sensors List             |
+|   ViewerFR4   | Retrieve Measurments Of a Given Set of Sensors |
+|   ViewerFR5   |   Retrieve Statistics about a set of sensors   |
+|   ViewerFR6   |   Retrieve Information about a given Network   |
+|   ViewerFR7   |   Retrieve Information about a given Gateway   |
+|   ViewerFR8   |   Retrieve Information about a given Sensor    |
 
 
 ## Non Functional Requirements
