@@ -128,9 +128,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 |    AdminFR4.1     |                                           CRUD network                                           |
 |    AdminFR4.2     |                                           CRUD gateway                                           |
 |    AdminFR4.3     |                                           CRUD sensor                                            |
-|    AdminFR4.4     |                                           Find network                                           |
-|    AdminFR4.5     |                                           Find gateway                                           |
-|    AdminFR4.6     |                                           Find sensor                                            |
 |   AuthSystemFR2   |                                             Sign In                                              |
 |   AuthSystemFR3   |                                              Log In                                              |
 |   AuthSystemFR4   |                                             Log Out                                              |
