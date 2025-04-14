@@ -151,6 +151,19 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  AdminFR5.5  | Compute mean            |
 |  AdminFR5.6  | Compute variance            |
 |  AdminFR5.7  | Compute outliers outliers            |
+|  GatewayFR1  | **Network**          |
+| GatewayFR1.1 | Connect to network            |
+| GatewayFR1.2 | Retrieve current network ID            |
+| GatewayFR1.3 |  Find network           |
+| GatewayFR1.4 |  Retrieve current connection status           |
+| GatewayFR1.5 |  Transmit data           |
+| GatewayFR1.6 |  Disconnect from network          |
+|  GatewayFR2  | **Sensors**            |
+| GatewayFR2.1 |  Connect sensor           |
+| GatewayFR2.2 |  Disconnect sensor           |
+| GatewayFR2.3 |  List sensors           |
+| GatewayFR2.4 |  Receives values           |
+| GatewayFR2.5 |  Convert analog data to digital data           |
 | OperatorFR1  | CRUD Network  |
 | OperatorFR2  | CRUD Gateway  |
 | OperatorFR3  | CRUD Sensor   |
@@ -168,19 +181,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  ViewerFR6   |   Retrieve Information about a given Network   |
 |  ViewerFR7   |   Retrieve Information about a given Gateway   |
 |  ViewerFR8   |   Retrieve Information about a given Sensor    |
-|  NetworkFR1  | **Network**          |
-| NetworkFR1.1 | Connect to network            |
-| NetworkFR1.2 | Retrieve current network ID            |
-| NetworkFR1.3 |  Find network           |
-| NetworkFR1.4 |  Retrieve current connection status           |
-| NetworkFR1.5 |  Transmit data           |
-| NetworkFR1.6 |  Disconnect from network          |
-|  NetworkFR2  | **Sensors**            |
-| NetworkFR2.1 |  Connect sensor           |
-| NetworkFR2.2 |  Disconnect sensor           |
-|    NetworkFR2.3     |  List sensors           |
-|    NetworkFR2.4     |  Receives values           |
-|    NetworkFR2.5     |  Convert analog data to digital data           |
 
 
 ## Non Functional Requirements
