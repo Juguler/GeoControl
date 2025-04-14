@@ -121,9 +121,10 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+| OperatorFR1  | CRUD Network  |
+| OperatorFR1  | CRUD Gateway  |
+| OperatorFR1  | CRUD Sensor   |
+| OperatorFR1  | Insert Measurements |
 
 ## Non Functional Requirements
 
