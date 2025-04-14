@@ -119,74 +119,79 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<they match to high level use cases>
 
-|      ID      | Description |
-|:------------:| :---------: |
-|   AdminFR1   | **Authorization and authentication**            |
-|  AdminFR1.1  |  Sign up           |
-|  AdminFR1.2  | Log in            |
-|  AdminFR1.3  | Log out             |
-|  AdminFR1.4  |  Get token           |
-|  AdminFR1.5  |  send token           |
-|   AdminFR2   | **Manage account**            |
-|  AdminFR2.1  |  Change Password           |
-|  AdminFR2.2  |  Delete Account           |
-|   AdminFR3   | **Manage Users**            |
-|  AdminFR3.1  |  CRUD (create, read, update, delete) user          |
-|  AdminFR3.4  |  Change user's role (admin/viewer/operator)           |
-|  AdminFR3.5  |  Log all users activity           |
-|  AdminFR3.6  |  Block user           |
-|   AdminFR4   |  **Manage network, gateways and sensors**           |
-|  AdminFR4.1  |  CRUD network           |
-|  AdminFR4.2  |  CRUD gateway            |
-|  AdminFR4.3  |  CRUD sensor           |
-|  AdminFR4.4  |  Find network           |
-|  AdminFR4.5  |  Find gateway           |
-|  AdminFR4.6  |  Find sensor           |
-|  AdminFR4.7  |  Insert measurement           |
-|   AdminFR5   |  **Consult data**           |
-|  AdminFR5.1  | Find network            |
-|  AdminFR5.2  | Find gateway            |
-|  AdminFR5.3  | Find sensor            |
-|  AdminFR5.4  | Find measurements in range of time            |
-|  AdminFR5.5  | Compute mean            |
-|  AdminFR5.6  | Compute variance            |
-|  AdminFR5.7  | Compute outliers outliers            |
-|  GatewayFR1  | **Network**          |
-| GatewayFR1.1 | Connect to network            |
-| GatewayFR1.2 | Retrieve current network ID            |
-| GatewayFR1.3 |  Find network           |
-| GatewayFR1.4 |  Retrieve current connection status           |
-| GatewayFR1.5 |  Transmit data           |
-| GatewayFR1.6 |  Disconnect from network          |
-|  GatewayFR2  | **Sensors**            |
-| GatewayFR2.1 |  Connect sensor           |
-| GatewayFR2.2 |  Disconnect sensor           |
-| GatewayFR2.3 |  List sensors           |
-| GatewayFR2.4 |  Receives values           |
-| GatewayFR2.5 |  Convert analog data to digital data           |
-| OperatorFR1  | CRUD Network  |
-| OperatorFR2  | CRUD Gateway  |
-| OperatorFR3  | CRUD Sensor   |
-| OperatorFR4  | Insert Measurements |
-|  SensorFR1   | Retrieve all sensors for a specific gateway  |
-|  SensorFR2   | Create a new sensor for a gateway            |
-|  SensorFR3   | Retrieve a specific sensor by MAC address    |
-|  SensorFR4   | Update a sensor           |
-|  SensorFR5   | Delete a sensor           |
-|  ViewerFR1   |            Retrieve Networks List             |
-|  ViewerFR2   |            Retrieve Gateways List             |
-|  ViewerFR3   |             Retrieve Sensors List             |
-|  ViewerFR4   | Retrieve Measurments Of a Given Set of Sensors |
-|  ViewerFR5   |   Retrieve Statistics about a set of sensors   |
-|  ViewerFR6   |   Retrieve Information about a given Network   |
-|  ViewerFR7   |   Retrieve Information about a given Gateway   |
-|  ViewerFR8   |   Retrieve Information about a given Sensor    |
-| NetworkFR1 | Retrieve all networks  |
-| NetworkFR2 | Create a new network   |
-| NetworkFR3 | Retrieve a specific network by its code |
-| NetworkFR4 | Update a network       |
-| NetworkFR5 | Delete a network       |
-
+|      ID       | Description |
+|:-------------:| :---------: |
+|   AdminFR1    | **Authorization and authentication**            |
+|  AdminFR1.1   |  Sign up           |
+|  AdminFR1.2   | Log in            |
+|  AdminFR1.3   | Log out             |
+|  AdminFR1.4   |  Get token           |
+|  AdminFR1.5   |  send token           |
+|   AdminFR2    | **Manage account**            |
+|  AdminFR2.1   |  Change Password           |
+|  AdminFR2.2   |  Delete Account           |
+|   AdminFR3    | **Manage Users**            |
+|  AdminFR3.1   |  CRUD (create, read, update, delete) user          |
+|  AdminFR3.4   |  Change user's role (admin/viewer/operator)           |
+|  AdminFR3.5   |  Log all users activity           |
+|  AdminFR3.6   |  Block user           |
+|   AdminFR4    |  **Manage network, gateways and sensors**           |
+|  AdminFR4.1   |  CRUD network           |
+|  AdminFR4.2   |  CRUD gateway            |
+|  AdminFR4.3   |  CRUD sensor           |
+|  AdminFR4.4   |  Find network           |
+|  AdminFR4.5   |  Find gateway           |
+|  AdminFR4.6   |  Find sensor           |
+|  AdminFR4.7   |  Insert measurement           |
+|   AdminFR5    |  **Consult data**           |
+|  AdminFR5.1   | Find network            |
+|  AdminFR5.2   | Find gateway            |
+|  AdminFR5.3   | Find sensor            |
+|  AdminFR5.4   | Find measurements in range of time            |
+|  AdminFR5.5   | Compute mean            |
+|  AdminFR5.6   | Compute variance            |
+|  AdminFR5.7   | Compute outliers outliers            |
+|  GatewayFR1   | **Network**          |
+| GatewayFR1.1  | Connect to network            |
+| GatewayFR1.2  | Retrieve current network ID            |
+| GatewayFR1.3  |  Find network           |
+| GatewayFR1.4  |  Retrieve current connection status           |
+| GatewayFR1.5  |  Transmit data           |
+| GatewayFR1.6  |  Disconnect from network          |
+|  GatewayFR2   | **Sensors**            |
+| GatewayFR2.1  |  Connect sensor           |
+| GatewayFR2.2  |  Disconnect sensor           |
+| GatewayFR2.3  |  List sensors           |
+| GatewayFR2.4  |  Receives values           |
+| GatewayFR2.5  |  Convert analog data to digital data           |
+|  OperatorFR1  | CRUD Network  |
+|  OperatorFR2  | CRUD Gateway  |
+|  OperatorFR3  | CRUD Sensor   |
+|  OperatorFR4  | Insert Measurements |
+|   SensorFR1   | Retrieve all sensors for a specific gateway  |
+|   SensorFR2   | Create a new sensor for a gateway            |
+|   SensorFR3   | Retrieve a specific sensor by MAC address    |
+|   SensorFR4   | Update a sensor           |
+|   SensorFR5   | Delete a sensor           |
+|   ViewerFR1   |            Retrieve Networks List             |
+|   ViewerFR2   |            Retrieve Gateways List             |
+|   ViewerFR3   |             Retrieve Sensors List             |
+|   ViewerFR4   | Retrieve Measurments Of a Given Set of Sensors |
+|   ViewerFR5   |   Retrieve Statistics about a set of sensors   |
+|   ViewerFR6   |   Retrieve Information about a given Network   |
+|   ViewerFR7   |   Retrieve Information about a given Gateway   |
+|   ViewerFR8   |   Retrieve Information about a given Sensor    |
+|  NetworkFR1   | Retrieve all networks  |
+|  NetworkFR2   | Create a new network   |
+|  NetworkFR3   | Retrieve a specific network by its code |
+|  NetworkFR4   | Update a network       |
+|  NetworkFR5   | Delete a network       |
+| AuthSystemFR1 |             Sign In             |
+| AuthSystemFR2 |             Log In              |
+| AuthSystemFR3 |             Log Out             |
+| AuthSystemFR4 |         Change password         |
+| AuthSystemFR5 |         Delete Account          |
+| AuthSystemFR7 |      Change role of a user      |
 
 ## Non Functional Requirements
 
