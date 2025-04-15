@@ -53,7 +53,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 # Stakeholders
 
 |                   Stakeholder name                   |                                                                              Description                                                                              |
-|:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |                        Admin                         |                                          It is a user that has full control of all resources, including users and networks.                                           |
 |                 Advertisment System                  |                                              An external system used to advertise the web platform to private entities.                                               |
 |                 Authorization System                 |                                                  An external system used to manage the accounts of the web platform.                                                  |
@@ -76,6 +76,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 # Context Diagram and interfaces
 
 ## Context Diagram
+
 - Admin
 - Advertisment System
 - Authorization System
@@ -86,13 +87,22 @@ Revenue streams -> long term contract/ licensing (appalti)
 - Sensor
 - Viewer
 
+- Admin
+- Operator
+- Viewer
+- Networks
+- Gateway
+- Sensor
+- Database Host
+- Authorization System
+- Advertisment System
+
 ## Interfaces
 
 \<describe here each interface in the context diagram>
 
-
 |     Actor     |    Logical Interface     | Physical Interface |
-|:-------------:|:------------------------:|:------------------:|
+| :-----------: | :----------------------: | :----------------: |
 |     Admin     | Graphical User interface |         PC         |
 | Database Host |           API            |      Internet      |
 |    Gateway    |      ConnectSensors      |  Serial Interface  |
@@ -100,6 +110,16 @@ Revenue streams -> long term contract/ licensing (appalti)
 |   Operator    | Graphical User interface |         PC         |
 |    Sensor     |       ReadMeasure        |  Serial Interface  |
 |    Viewer     | Graphical User interface |         PC         |
+
+|     Actor     | Logical Interface | Physical Interface |
+| :-----------: | :---------------: | :----------------: |
+|     Admin     |        GUI        |         PC         |
+|   Operator    |        GUI        |         PC         |
+|    Viewer     |        GUI        |         PC         |
+| Database Host |        API        |      Internet      |
+|   Networks    |  ConnectGateways  |      Internet      |
+|    Gateway    |  ConnectSensors   |  Serial Interface  |
+|    Sensor     |    ReadMeasure    |  Serial Interface  |
 
 # Stories and personas
 
@@ -118,7 +138,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 \<they match to high level use cases>
 
 |        ID         |                             Description                             |
-|:-----------------:|:-------------------------------------------------------------------:|
+| :---------------: | :-----------------------------------------------------------------: |
 |     AdminFR3      |                          **Manage Users**                           |
 |    AdminFR3.1     |              CRUD (create, read, update, delete) user               |
 |    AdminFR3.4     |             Change user's role (admin/viewer/operator)              |
@@ -132,7 +152,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 |   AuthSystemFR3   |                               Log In                                |
 |   AuthSystemFR4   |                               Log Out                               |
 |   AuthSystemFR6   |                           Change password                           |
-|   AuthSystemFR8   |                         *Token management*                          |
+|   AuthSystemFR8   |                         _Token management_                          |
 |  AuthSystemFR8.1  |              CRUD (create, read, update, delete) token              |
 |    GatewayFR1     |                             **Network**                             |
 |   GatewayFR1.1    |                   Connect a gateway to a network                    |
@@ -143,11 +163,11 @@ Revenue streams -> long term contract/ licensing (appalti)
 |   GatewayFR2.2    |                 Disconnect a sensor from a gateway                  |
 |   GatewayFR2.5    |                 Convert analog data to digital data                 |
 |   GatewayFR1.4    |                   Do a measure every ten minutes                    |
-|  MeasurementsFR1  |                        *Manage Measurements*                        |
+|  MeasurementsFR1  |                        _Manage Measurements_                        |
 | MeasurementsFR1.1 | Record measurements from sensors and associate with correct gateway |
 | MeasurementsFR1.2 |             Store measurements with value and timestamp             |
 | MeasurementsFR1.3 |               Convert local time zone to and from utc               |
-|    AdminFR4.7     |          CRUD (create, read, update, delete)  measurement           |
+|    AdminFR4.7     |           CRUD (create, read, update, delete) measurement           |
 |    AdminFR4.7     |                      Validate a set of measure                      |
 |  StatisticalFR1   |                    Process Statistical Analysis                     |
 | StatisticalFR1.1  |     Include start and end dates in statistical analysis results     |
@@ -158,13 +178,71 @@ Revenue streams -> long term contract/ licensing (appalti)
 | StatisticalFR1.4  |             Flag outlier measurements in data retrieval             |
 |     ViewerFR5     |             Retrieve Statistics about a set of sensors              |
 
+|   ID    |                                 Description                                  |
+| :-----: | :--------------------------------------------------------------------------: |
+| **FR1** |                               **Manage Users**                               |
+|  FR1.1  |                   CRUD (create, read, update, delete) user                   |
+|  FR1.2  |                  Change user's role (admin/viewer/operator)                  |
+|  FR1.3  |                            Log all users activity                            |
+|  FR1.4  |                                  Block user                                  |
+| **FR2** |                              **Authentication**                              |
+|  FR2.1  |                                   Sign Up                                    |
+|  FR2.2  |                                    Log In                                    |
+|  FR2.3  |                                   Log Out                                    |
+|  FR2.4  |                               Change password                                |
+|  FR2.5  |                  CRUD (create, read, update, delete) token                   |
+| **FR3** |                   **Manage network, gateways and sensors**                   |
+|  FR3.1  |                 CRUD (create, read, update, delete) network                  |
+|  FR3.2  |                 CRUD (create, read, update, delete) gateway                  |
+|  FR3.3  |                  CRUD (create, read, update, delete) sensor                  |
+|  FR3.4  |                        Connect a gateway to a network                        |
+|  FR3.5  |                      Disconnect a gateway from network                       |
+|  FR3.6  |                        Connect a sensor to a gateway                         |
+|  FR3.7  |                      Disconnect a sensor from a gateway                      |
+| **FR4** |                                 **Network**                                  |
+|  FR4.1  |                 Transmit measurements from gateway to server                 |
+| **FR5** |                                 **Gateway**                                  |
+|  FR5.1  |          Receives data from connected sensors via serial interfaces          |
+|  FR5.2  |        Digitally converts sensor data (if analog) before transmission        |
+|  FR5.3  |   Sends timestamped measurements to the GeoControl server over the network   |
+| **FR6** |                                 **Sensors**                                  |
+|  FR6.1  |                     Takes a measurement every 10 minutes                     |
+|  FR6.2  |      Sends measured values to assigned gateway via a serial connection       |
+| **FR7** |                           **Manage Measurements**                            |
+|  FR7.1  | Record measurements from sensors and associate them with the correct gateway |
+|  FR7.2  |             Store measurement values along with their timestamps             |
+|  FR7.3  |  Convert timestamps from the sensor’s local timezone to UTC and vice versa   |
+|  FR7.4  |               CRUD (create, read, update, delete) measurement                |
+|  FR7.5  |                        Validate a set of measurements                        |
+| **FR8** |                           **Statistical Analysis**                           |
+|  FR8.1  |                  Perform statistical analysis on a dataset                   |
+|  FR8.2  |             Include start and end timestamps in analysis results             |
+|  FR8.3  |   Compute the mean (μ) of sensor measurements over the selected time span    |
+|  FR8.4  |               Compute the variance (σ²) of sensor measurements               |
+|  FR8.5  |                      Compute upper and lower thresholds                      |
+|  FR8.6  |           Identify outlier values that exceed computed thresholds            |
+|  FR8.7  |                         Flag outliers in the dataset                         |
+|  FR8.8  |             Retrieve statistics for a selected group of sensors              |
+
+## Table of Rights
+
+|  x  | Admin |   Operator   |    Viewer    | Database Host | Networks | Gateway | Sensor |
+| :-: | :---: | :----------: | :----------: | :-----------: | :------: | :-----: | :----: |
+| FR1 |   Y   |      N       |      N       |       -       |    -     |    -    |   -    |
+| FR2 |   Y   | Y(login/out) | Y(login/out) |       -       |    -     |    -    |   -    |
+| FR3 |   Y   |      Y       |      N       |       -       |    -     |    -    |   -    |
+| FR4 |   -   |      -       |      -       |       -       |    Y     |    -    |   -    |
+| FR5 |   -   |      -       |      -       |       -       |    -     |    Y    |   -    |
+| FR6 |   -   |      -       |      -       |       -       |    -     |    -    |   Y    |
+| FR7 |   Y   |      Y       |      -       |   Y(store)    |    -     |    -    |   -    |
+| FR8 |   Y   |      Y       | Y(only view) |       -       |    -     |    -    |   -    |
 
 ## Non Functional Requirements
 
 \<Describe constraints on functional requirements>
 
 |  ID  | Type (efficiency, reliability, ..) |                                                               Description                                                                | Refers to |
-|:----:|:----------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------:|:---------:|
+| :--: | :--------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: | :-------: |
 | NFR1 |            Reliability             |                                              No more then six missing measurements per year                                              |           |
 | NFR2 |            Reliability             |                                     A sensor works for at least five year before any component fails                                     |           |
 | NFR3 |            Reliability             |                                             Avaiability of the server: 99.99% () of one year                                             |           |
