@@ -191,7 +191,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  FR2.3  |                                   Log Out                                    |
 |  FR2.4  |                               Change password                                |
 |  FR2.5  |                  CRUD (create, read, update, delete) token                   |
-| **FR3** |                  **Manage networkS, gateways and sensors**                   |
+| **FR3** |                  **Manage networks, gateways and sensors**                   |
 |  FR3.1  |                 CRUD (create, read, update, delete) network                  |
 |  FR3.2  |                 CRUD (create, read, update, delete) gateway                  |
 |  FR3.3  |                  CRUD (create, read, update, delete) sensor                  |
@@ -199,13 +199,13 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  FR3.5  |                      Disconnect a gateway from network                       |
 |  FR3.6  |                        Connect a sensor to a gateway                         |
 |  FR3.7  |                      Disconnect a sensor from a gateway                      |
-| **FR4** |                                 **Network**                                  |
+| **FR4** |                          **Network Communication**                           |
 |  FR4.1  |                 Transmit measurements from gateway to server                 |
-| **FR5** |                                 **Gateway**                                  |
+| **FR5** |                          **Gateway Functionality**                           |
 |  FR5.1  |          Receives data from connected sensors via serial interfaces          |
 |  FR5.2  |        Digitally converts sensor data (if analog) before transmission        |
 |  FR5.3  |   Sends timestamped measurements to the GeoControl server over the network   |
-| **FR6** |                                 **Sensors**                                  |
+| **FR6** |                          **Sensors Functionality**                           |
 |  FR6.1  |                     Takes a measurement every 10 minutes                     |
 |  FR6.2  |      Sends measured values to assigned gateway via a serial connection       |
 | **FR7** |                           **Manage Measurements**                            |
@@ -230,11 +230,11 @@ Revenue streams -> long term contract/ licensing (appalti)
 | :-: | :------------------------------------ | :---: | :---------------: | :---------------: | :-----------: | :------: | :------: | :-----: |
 | FR1 | Manage Users                          |   Y   |         N         |         N         |       –       |    –     |    –     |    –    |
 | FR2 | Authentication                        |   Y   | Login/Logout only | Login/Logout only |       –       |    –     |    –     |    –    |
-| FR3 | Manage networkS, gateways and sensors |   Y   |         Y         |         N         |       –       |    –     |    –     |    –    |
+| FR3 | Manage networks, gateways and sensors |   Y   |         Y         |         N         |       –       |    –     |    –     |    –    |
 | FR4 | Network Communication                 |   –   |         –         |         –         |       –       |    Y     |    –     |    –    |
 | FR5 | Gateway Functionality                 |   –   |         –         |         –         |       –       |    –     |    Y     |    –    |
 | FR6 | Sensor Functionality                  |   –   |         –         |         –         |       –       |    –     |    –     |    Y    |
-| FR7 | Measurement Management                |   Y   |         Y         |         N         |     store     |    –     |    –     |    –    |
+| FR7 | Manage Measurement                    |   Y   |         Y         |         N         |     store     |    –     |    –     |    –    |
 | FR8 | Statistical Analysis                  |   Y   |         Y         |     View only     |       –       |    –     |    –     |    –    |
 
 ## Non Functional Requirements
