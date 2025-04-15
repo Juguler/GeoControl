@@ -118,8 +118,8 @@ Revenue streams -> long term contract/ licensing (appalti)
 |    Viewer     |        GUI        |         PC         |
 | Database Host |        API        |      Internet      |
 |   Networks    |  ConnectGateways  |      Internet      |
-|    Gateway    |  ConnectSensors   |  Serial Interface  |
-|    Sensor     |    ReadMeasure    |  Serial Interface  |
+|   Gateways    |  ConnectSensors   |  Serial Interface  |
+|    Sensors    |    ReadMeasure    |  Serial Interface  |
 
 # Stories and personas
 
@@ -191,7 +191,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 |  FR2.3  |                                   Log Out                                    |
 |  FR2.4  |                               Change password                                |
 |  FR2.5  |                  CRUD (create, read, update, delete) token                   |
-| **FR3** |                   **Manage network, gateways and sensors**                   |
+| **FR3** |                  **Manage networkS, gateways and sensors**                   |
 |  FR3.1  |                 CRUD (create, read, update, delete) network                  |
 |  FR3.2  |                 CRUD (create, read, update, delete) gateway                  |
 |  FR3.3  |                  CRUD (create, read, update, delete) sensor                  |
@@ -226,16 +226,16 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 ## Table of Rights
 
-|  x  | Admin |   Operator   |    Viewer    | Database Host | Networks | Gateway | Sensor |
-| :-: | :---: | :----------: | :----------: | :-----------: | :------: | :-----: | :----: |
-| FR1 |   Y   |      N       |      N       |       -       |    -     |    -    |   -    |
-| FR2 |   Y   | Y(login/out) | Y(login/out) |       -       |    -     |    -    |   -    |
-| FR3 |   Y   |      Y       |      N       |       -       |    -     |    -    |   -    |
-| FR4 |   -   |      -       |      -       |       -       |    Y     |    -    |   -    |
-| FR5 |   -   |      -       |      -       |       -       |    -     |    Y    |   -    |
-| FR6 |   -   |      -       |      -       |       -       |    -     |    -    |   Y    |
-| FR7 |   Y   |      Y       |      -       |   Y(store)    |    -     |    -    |   -    |
-| FR8 |   Y   |      Y       | Y(only view) |       -       |    -     |    -    |   -    |
+| ID  | Name                                  | Admin |     Operator      |      Viewer       | Database Host | Networks | Gateways | Sensors |
+| :-: | :------------------------------------ | :---: | :---------------: | :---------------: | :-----------: | :------: | :------: | :-----: |
+| FR1 | Manage Users                          |   Y   |         N         |         N         |       –       |    –     |    –     |    –    |
+| FR2 | Authentication                        |   Y   | Login/Logout only | Login/Logout only |       –       |    –     |    –     |    –    |
+| FR3 | Manage networkS, gateways and sensors |   Y   |         Y         |         N         |       –       |    –     |    –     |    –    |
+| FR4 | Network Communication                 |   –   |         –         |         –         |       –       |    Y     |    –     |    –    |
+| FR5 | Gateway Functionality                 |   –   |         –         |         –         |       –       |    –     |    Y     |    –    |
+| FR6 | Sensor Functionality                  |   –   |         –         |         –         |       –       |    –     |    –     |    Y    |
+| FR7 | Measurement Management                |   Y   |         Y         |         N         |     store     |    –     |    –     |    –    |
+| FR8 | Statistical Analysis                  |   Y   |         Y         |     View only     |       –       |    –     |    –     |    –    |
 
 ## Non Functional Requirements
 
@@ -255,6 +255,22 @@ Revenue streams -> long term contract/ licensing (appalti)
 | NFR  |             Efficiency             |                                                                   ...                                                                    |           |
 | NFR  |            Portability             |                                                                   ...                                                                    |           |
 | NFR  |          Maintainability           |                                                                   ...                                                                    |           |
+
+|  ID   |      Type       | Description                                                                                                                                  |       Refers to       |
+| :---: | :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------: |
+| NFR1  |   Reliability   | No more than six measurements per sensor per year may be lost.                                                                               |       FR6, FR7        |
+| NFR2  |   Reliability   | Each sensor must function for at least 5 years without component failure under normal usage.                                                 |    Hardware design    |
+| NFR3  |   Reliability   | System (server) availability of at least 99.99% annually.                                                                                    | All system operations |
+| NFR4  |    Security     | Only Admin users can access or modify other users' data or roles.                                                                            |       FR1, FR2        |
+| NFR5  |    Security     | Each user can only access and modify their own personal information.                                                                         |         FR2.4         |
+| NFR6  |    Security     | The system must prevent unauthorized access and block malicious behavior (e.g., brute-force login attempts, token abuse).                    |     FR2.2, FR2.5      |
+| NFR7  |    Usability    | For experienced users (PC users for >1 year), time to access the system and retrieve statistical analysis for a network must be < 7 minutes. |          FR8          |
+| NFR8  |    Usability    | User satisfaction (via post-deployment survey) must average at least 4 out of 5 with a minimum of 20 respondents.                            |  General system use   |
+| NFR9  |   Efficiency    | Response time for standard operations (CRUD, login, browsing) should be < 0.5 seconds, except for heavy analytics or batch operations.       |        FR1–FR8        |
+| NFR10 |   Efficiency    | Statistical analysis processes must complete within 30 seconds for datasets under 1 million records.                                         |          FR8          |
+| NFR11 |   Portability   | The system must be deployable on Linux and Windows servers, and compatible with major web browsers (Chrome, Firefox, Edge).                  |      Deployment       |
+| NFR12 | Maintainability | The system should support modular updates with minimal downtime (< 1 hour) and clear documentation for maintainers.                          |    System updates     |
+| NFR13 | Maintainability | Codebase must be documented to allow onboarding of a new developer within 1 week.                                                            |      Development      |
 
 # Use case diagram and use cases
 
