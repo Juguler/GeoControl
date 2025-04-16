@@ -83,25 +83,15 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<describe here each interface in the context diagram>
 
-|     Actor     |    Logical Interface     | Physical Interface |
-| :-----------: | :----------------------: | :----------------: |
-|     Admin     | Graphical User interface |         PC         |
-| Database Host |           API            |      Internet      |
-|    Gateway    |      ConnectSensors      |  Serial Interface  |
-|   Networks    |     ConnectGateways      |      Internet      |
-|   Operator    | Graphical User interface |         PC         |
-|    Sensor     |       ReadMeasure        |  Serial Interface  |
-|    Viewer     | Graphical User interface |         PC         |
 
-|     Actor     | Logical Interface | Physical Interface |
-| :-----------: | :---------------: | :----------------: |
-|     Admin     |        GUI        |         PC         |
-|   Operator    |        GUI        |         PC         |
-|    Viewer     |        GUI        |         PC         |
-| Database Host |        API        |      Internet      |
-|   Networks    |  ConnectGateways  |      Internet      |
-|   Gateways    |  ConnectSensors   |  Serial Interface  |
-|    Sensors    |    ReadMeasure    |  Serial Interface  |
+|  Actor   | Logical Interface | Physical Interface |
+|:--------:|:-----------------:|:------------------:|
+|  Admin   |        GUI        |         PC         |
+| Operator |        GUI        |         PC         |
+|  Viewer  |        GUI        |         PC         |
+| Networks |  ConnectGateways  |      Internet      |
+| Gateways |  ConnectSensors   |  Serial Interface  |
+| Sensors  |    ReadMeasure    |  Serial Interface  |
 
 # Stories and personas
 
