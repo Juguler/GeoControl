@@ -54,8 +54,9 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 
 ###
+In the following Gantt chart we considered days of 8 working hours (08:00 am-12:00 am, 01:00 pm - 05:00 pm), 5 days per week. The total duration of the project is 27.5 days, that is equivalent to 6.9 days in person hours.
 
-Insert here Gantt chart with above activities
+![Context diagram](/doc/images/Gantt_chart.png)
 
 # Summary
 All three estimation methods produce similar result, however we can notice an higher estimation using the estimation by size approach. In fact, we used a conservative approach during LOC estimation, since is difficult to know in advance which libraries we are going to use.
