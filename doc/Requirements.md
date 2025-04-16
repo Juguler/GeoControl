@@ -77,25 +77,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 ## Context Diagram
 
-- Admin
-- Advertisment System
-- Authorization System
-- Database Host
-- Gateway
-- Networks
-- Operator
-- Sensor
-- Viewer
-
-- Admin
-- Operator
-- Viewer
-- Networks
-- Gateway
-- Sensor
-- Database Host
-- Authorization System
-- Advertisment System
+![Context diagram](/doc/images/ContextDiagram.png)
 
 ## Interfaces
 
