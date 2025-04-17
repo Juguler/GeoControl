@@ -38,6 +38,9 @@ Version: V1 - description of Geocontrol as described in the swagger
 
 GeoControl is a software system designed for monitoring physical and environmental variables in various contexts: from hydrogeological analyses of mountain areas to the surveillance of historical buildings, and even the control of internal parameters (such as temperature or lighting) in residential or working environments.
 
+(new version below)
+GeoControl is a software system built for monitoring a wide range of physical and environmental variables. It is adaptable to various use cases, including hydrogeological analysis in mountain areas, surveillance of historical buildings, and management of internal parameters like temperature and lighting in residential or work environments.
+
 # Business Model
 
 Key Partners: Union of Mountain Communities of Piedmont
@@ -49,6 +52,8 @@ Customer segments: Nieche market (Private and public entities that needs a way t
 Customer relationship: ticketing service
 Cost structure: value driven -> installation team (internal), maintanace staff, facilities costs and netwotk
 Revenue streams -> long term contract/ licensing (appalti)
+
+![Business Model Canvas](/doc/images/BusinessModelCanvas.png)
 
 # Stakeholders
 
@@ -73,6 +78,30 @@ Revenue streams -> long term contract/ licensing (appalti)
 | Union of Mountain Communities of the Piedmont region |                                                                           The commisioner.                                                                            |
 |                         Zone                         |                  A geographical area or a building of which an entity wants to monitor internal parameters (temperature) and perform some analysis.                   |
 
+
+
+(new version below)
+|                   Stakeholder Name                   |                                                                     Description                                                                     |
+| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                        Admin                         |                            A user with full control over all resources, including users, networks, and system settings.                             |
+|                       Operator                       |                  A user with full control over networks, gateways, and sensors, primarily responsible for adding new measurements.                  |
+|                        Viewer                        |                               A user with limited access, able only to consult and view data without making changes.                                |
+|                       Networks                       |           A logical container, identified by a unique code, used to organize and manage multiple gateways and sensors within the system.            |
+|                       Gateway                        |     A physical device that connects to sensors, uniquely identified on a network, and converts their analog measurements into digital signals.      |
+|                       Sensors                        | Physical devices, each uniquely identified, that measure physical quantities at regular intervals, but require a gateway to connect to the network. |
+|                    Developer Team                    |                                 A group of individuals responsible for developing and maintaining the application.                                  |
+|                    Database Host                     |                                         An external system that manages the database for the web platform.                                          |
+|                  Maintenance Staff                   |                      A team responsible for installing, configuring, and maintaining sensors and gateways in designated areas.                      |
+|                 Advertisement System                 |                                      An external system used to promote the web platform to private entities.                                       |
+|                 Authorization System                 |                              An external system responsible for managing user accounts and access on the web platform.                              |
+|                     Sales Staff                      |                            A team responsible for managing contracts and relationships with public and private entities.                            |
+| Union of Mountain Communities of the Piedmont Region |                                            The commissioning organization or authority for the project.                                             |
+|             Public and Private Entities              |                  The primary clients (both public and private organizations) who use the web platform for monitoring and analysis.                  |
+|                      Suppliers                       |                                  External companies that provide sensors, gateways, and other necessary hardware.                                   |
+|                         Zone                         | A defined geographical area or building that an entity wishes to monitor for internal parameters (e.g., temperature) and conduct related analyses.  |
+|                     Measurements                     |                           A collection of data points from a particular sensor, capturing physical quantities over time.                            |
+|                Statistics Analytical                 |                                  insights derived from a collection of measurements for a specific area or sensor.                                  |
+
 # Context Diagram and interfaces
 
 ## Context Diagram
@@ -83,9 +112,8 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<describe here each interface in the context diagram>
 
-
 |  Actor   | Logical Interface | Physical Interface |
-|:--------:|:-----------------:|:------------------:|
+| :------: | :---------------: | :----------------: |
 |  Admin   |        GUI        |         PC         |
 | Operator |        GUI        |         PC         |
 |  Viewer  |        GUI        |         PC         |
@@ -101,12 +129,76 @@ Revenue streams -> long term contract/ licensing (appalti)
 
 \<stories will be formalized later as scenarios in use cases>
 
+# Stories and Personas
+
+In this section, we define key personas—realistic representations of users—and illustrate how they interact with the GeoControl system through short, narrative-style stories. These personas are based on different stakeholder roles and help capture functional expectations from a user-centric perspective.
+
+---
+
+#### Persona 1: Anna – The System Administrator
+
+**Role:** Admin  
+**Background:** Anna is a senior IT administrator at the Union of Mountain Communities. With over 10 years of experience managing public IT systems, she is responsible for configuring new user accounts, assigning roles, and maintaining system integrity.  
+**Goals:** Ensure secure and smooth operation of the platform, manage user access, and monitor system usage.
+
+##### Story – Setting Up a New Monitoring Team
+
+Anna receives a request to create new accounts for a group of technicians assigned to monitor a newly added mountain zone. She logs into the system, creates the user profiles, assigns the _Operator_ role, and restricts access based on their area of responsibility. She later reviews system logs to ensure proper login activity and no unauthorized access attempts.
+
+---
+
+#### Persona 2: Marco – The Field Operator
+
+**Role:** Operator  
+**Background:** Marco is part of the maintenance staff responsible for installing sensors and gateways across mountain zones. He has technical training in electronics and works closely with the admin to configure field devices.  
+**Goals:** Add and configure hardware in the system, ensure that sensors are correctly connected, and verify real-time data flow.
+
+##### Story – Deploying New Sensors After a Landslide
+
+Following a landslide event, Marco installs a new set of sensors in a critical slope area. Once the hardware is in place, he logs into GeoControl, registers the sensors and gateways, and links them to the appropriate network. He verifies that data is received every 10 minutes and that the timestamps are correctly displayed in UTC.
+
+---
+
+#### Persona 3: Laura – The Environmental Analyst
+
+**Role:** Viewer  
+**Background:** Laura works for a private environmental consultancy firm contracted by a municipality. She specializes in data-driven risk assessments for historical structures and natural sites.  
+**Goals:** Retrieve and analyze measurements, export reports, and check for anomalies.
+
+##### Story – Evaluating Temperature Fluctuations in a Historic Building
+
+Laura logs into the GeoControl web interface to retrieve temperature measurements collected over the past six months from sensors inside a historic cathedral. She filters data by location and date, then performs a basic statistical analysis to identify unusual spikes that might suggest thermal stress on the building materials. She exports the report to include in her monthly evaluation document.
+
+---
+
+#### Persona 4: Luca – The Sales Manager
+
+**Role:** External Stakeholder (Sales Staff)  
+**Background:** Luca is part of the sales team that manages client relationships and commercial contracts for GeoControl. While not a system user, he relies on system outputs for demos and contract negotiations.  
+**Goals:** Promote GeoControl to potential clients and demonstrate its value through analytics and user success stories.
+
+##### Story – Preparing a Proposal for a New Municipality
+
+Luca gathers anonymized statistics and graphs from GeoControl reports generated by internal staff to build a case study. He presents it to a potential client—a coastal municipality interested in monitoring landslide-prone zones—showing how the system identified critical conditions before a rockfall event, thereby reinforcing GeoControl’s value.
+
+---
+
+#### Persona 5: Sofia – The Data Scientist
+
+**Role:** Analyst / Collaborator  
+**Background:** Sofia is a data scientist working on a collaborative research project with the Piedmont region, using historical data to model climate-related risk trends.  
+**Goals:** Access large datasets, perform custom analysis, identify long-term patterns.
+
+##### Story – Analyzing Long-Term Hydrogeological Trends
+
+Sofia uses the statistical analysis module to download 3 years’ worth of sensor data related to soil moisture and rainfall in mountainous terrain. She applies advanced anomaly detection methods and shares findings with the Union of Mountain Communities to guide preventive maintenance strategies and infrastructure planning.
+
 # Functional and non functional requirements
 
 ## Functional Requirements
 
 |   ID    |                                 Description                                  |
-|:-------:|:----------------------------------------------------------------------------:|
+| :-----: | :--------------------------------------------------------------------------: |
 | **FR1** |                               **Manage Users**                               |
 |  FR1.1  |                   CRUD (create, read, update, delete) user                   |
 |  FR1.2  |                  Change user's role (admin/viewer/operator)                  |
@@ -154,7 +246,7 @@ Revenue streams -> long term contract/ licensing (appalti)
 ## Table of Rights
 
 | ID  | Name                                  | Admin |     Operator      |      Viewer       | Networks | Gateways | Sensors |
-|:---:|:--------------------------------------|:-----:|:-----------------:|:-----------------:|:--------:|:--------:|:-------:|
+| :-: | :------------------------------------ | :---: | :---------------: | :---------------: | :------: | :------: | :-----: |
 | FR1 | Manage Users                          |   Y   |         N         |         N         |    –     |    –     |    –    |
 | FR2 | Authentication                        |   Y   | Login/Logout only | Login/Logout only |    –     |    –     |    –    |
 | FR3 | Manage networks, gateways and sensors |   Y   |         Y         |         N         |    –     |    –     |    –    |
@@ -232,6 +324,358 @@ Revenue streams -> long term contract/ licensing (appalti)
 ### Use case x, UCx
 
 ..
+
+### Use Case 1, UC1: Configuring a New Monitoring Zone
+
+| Actors Involved  |                           Admin, Operator                            |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   |    Admin must be logged in and have zone configuration privileges    |
+|  Post condition  | New zone is visible, with assigned access and linked sensor template |
+| Nominal Scenario |  Admin defines zone metadata, assigns operators, and links sensors   |
+|     Variants     |   Zone is created using a GIS file or cloned from a template zone    |
+|    Exceptions    |   Invalid boundary data, template not found, user lacks permission   |
+
+#### Scenario 1.1: Manual Zone Creation
+
+|  Scenario 1.1  |          Admin configures a new zone for a municipality request           |
+| :------------: | :-----------------------------------------------------------------------: |
+|  Precondition  |           Admin is authenticated and zone creation is permitted           |
+| Post condition |               Zone appears in dashboard for assigned users                |
+|     Step#      |                                Description                                |
+|       1        |                       Admin logs into the platform                        |
+|       2        |                      Navigates to "Zone Management"                       |
+|       3        |                           Clicks "Create Zone"                            |
+|       4        | Enters zone name, boundary coordinates, type, altitude, and risk metadata |
+|       5        |                             Assigns operators                             |
+|       6        |                          Links a sensor template                          |
+|       7        |                            Saves configuration                            |
+
+#### Scenario 1.2: Importing Zone via GIS File
+
+|  Scenario 1.2  |     Admin uses shapefile to define zone boundaries      |
+| :------------: | :-----------------------------------------------------: |
+|  Precondition  |        GIS file is valid and formatted correctly        |
+| Post condition |        GIS file is valid and formatted correctly        |
+|     Step#      |                       Description                       |
+|       1        | Admin opens "Zone Management" and selects "Import Zone" |
+|       2        |  Uploads a shapefile containing geographical zone data  |
+|       3        |               Fills in metadata manually                |
+|       4        |          Assigns user roles and links devices           |
+|       5        |              Saves the zone configuration               |
+
+#### Scenario 1.3: Cloning Existing Zone
+
+|  Scenario 1.3  | Admin creates a new zone using an existing one as template |
+| :------------: | :--------------------------------------------------------: |
+|  Precondition  |      Source zone exists and admin has cloning rights       |
+| Post condition |         New zone created with inherited properties         |
+|     Step#      |                        Description                         |
+|       1        |        Admin selects an existing zone from the list        |
+|       2        |       Clicks "Clone" and modifies metadata as needed       |
+|       3        |        Assigns different users and sensor templates        |
+|       4        |              Saves cloned zone configuration               |
+
+### Use Case 2, UC2: Deploying a Sensor and Gateway Network
+
+| Actors Involved  |                           Operator                           |
+| :--------------: | :----------------------------------------------------------: |
+|   Precondition   |   Zone must exist; operator must have configuration rights   |
+|  Post condition  | Devices are integrated and transmitting data to the platform |
+| Nominal Scenario |       Operator installs, configures, and tests devices       |
+|     Variants     |  Auto-discovery of devices, import device metadata via file  |
+|    Exceptions    |    Connection timeout, metadata mismatch, gateway offline    |
+
+### Scenario 2.1: Manual Device Addition
+
+|  Scenario 2.1  |    Operator adds each device manually post-installation     |
+| :------------: | :---------------------------------------------------------: |
+|  Precondition  |       Devices are physically installed and powered on       |
+| Post condition |    Devices registered and communicating with the gateway    |
+|     Step#      |                         Description                         |
+|       1        |   Operator logs into system and selects the correct zone    |
+|       2        | Navigates to "Device Configuration" and clicks "Add Device" |
+|       3        |       Inputs metadata: serial number, type, location        |
+|       4        |                  Links device to a gateway                  |
+|       5        |                   Runs connectivity test                    |
+|       6        |  Sets data collection intervals and saves device settings   |
+
+#### Scenario 2.2: Auto-Discovery Enabled Deployment
+
+|  Scenario 2.2  | Operator allows the system to detect all active devices automatically |
+| :------------: | :-------------------------------------------------------------------: |
+|  Precondition  |           Auto-discovery is supported by installed hardware           |
+| Post condition |          All devices automatically appear and are configured          |
+|     Step#      |                              Description                              |
+|       1        |           Operator selects zone and opens device dashboard            |
+|       2        |              Activates "Auto-Discovery Mode" on gateway               |
+|       3        |                    System lists discovered devices                    |
+|       4        |      Operator assigns metadata to each device and validates them      |
+|       5        |     Saves changes and confirms device operation on live data view     |
+
+Scenario 2.3: Batch Import via CSV
+
+#### Scenario 2.3: Batch Import via CSV
+
+|  Scenario 1.1  | Operator uploads a CSV file to bulk import device configurations |
+| :------------: | :--------------------------------------------------------------: |
+|  Precondition  |         Valid CSV file with device metadata is prepared          |
+| Post condition |       Devices are registered and settings applied in bulk        |
+|     Step#      |                           Description                            |
+|       1        | Operator clicks "Import Devices" in the zone configuration page  |
+|       2        |        Uploads CSV file and previews the list of devices         |
+|       3        | Maps CSV fields to system fields (e.g., serial, type, lat/long)  |
+|       4        |               System validates and imports devices               |
+|       5        |  Operator verifies successful entries and adjusts if necessary   |
+
+### Use Case 3, UC3: Monitoring a Critical Event
+
+| Actors Involved  |                               Viewer, Analyst                               |
+| :--------------: | :-------------------------------------------------------------------------: |
+|   Precondition   |             Sensor data must exist for the selected time frame              |
+|  Post condition  |                Report generated and shared with stakeholders                |
+| Nominal Scenario |  Viewer generates summary report and shares it with municipal authorities   |
+|     Variants     | Different stakeholders (e.g., private firm, university) may receive reports |
+|    Exceptions    |                    Missing data, report generation error                    |
+
+#### Scenario 3.1: Viewer detects abnormal data
+
+|  Scenario 3.1  | Viewer accesses abnormal environmental data related to heavy rainfall |
+| :------------: | :-------------------------------------------------------------------: |
+|  Precondition  |        A critical event alert has been triggered by the system        |
+| Post condition |  Data has been reviewed and passed to analyst for further inspection  |
+|     Step#      |                              Description                              |
+|       1        |                      Viewer logs into GeoControl                      |
+|       2        |                   Selects relevant monitoring zone                    |
+|       3        |           Observes dashboard data (rainfall, soil moisture)           |
+|       4        |             Notices significant spike in moisture levels              |
+|       5        |    Escalates issue to Analyst via internal messaging or alert flag    |
+
+#### Scenario 3.2: Analyst investigates event and compiles report
+
+|  Scenario 3.2  | Analyst reviews the anomaly and prepares a report for stakeholders |
+| :------------: | :----------------------------------------------------------------: |
+|  Precondition  |                   Viewer has escalated the alert                   |
+| Post condition |          Report compiled and delivered to response teams           |
+|     Step#      |                            Description                             |
+|       1        |    Analyst reviews recent time-series graph of sensor readings     |
+|       2        |              Correlates values with weather forecasts              |
+|       3        |            Tags the event as “potential landslide risk”            |
+|       4        |    Generates report including data graphs and expert commentary    |
+|       5        |    Shares report with municipality/emergency services via email    |
+
+### Use Case 4, UC4: Performing Historical Data Analysis
+
+| Actors Involved  |                            Analyst, Data Scientist                            |
+| :--------------: | :---------------------------------------------------------------------------: |
+|   Precondition   |        System must store historical sensor data for the selected zone         |
+|  Post condition  |          Cleaned dataset extracted and used in third-party analysis           |
+| Nominal Scenario | Analyst exports and cleans data, then imports it into external tool for study |
+|     Variants     |   Analysis may involve different sensors (humidity, temperature, pressure)    |
+|    Exceptions    |                 Missing data, corrupted exports, API failure                  |
+
+#### Scenario 4.1: Exporting historical data
+
+|  Scenario 4.1  | Analyst exports 5 years of temperature data for climate analysis |
+| :------------: | :--------------------------------------------------------------: |
+|  Precondition  |     Sensors have been operating for the selected date range      |
+| Post condition |             Data exported and saved in usable format             |
+|     Step#      |                           Description                            |
+|       1        |                    Analyst logs into platform                    |
+|       2        |           Navigates to “Data Export” under chosen zone           |
+|       3        |   Selects sensor type: temperature, and date range: 2019–2024    |
+|       4        |              Filters out failed or missing entries               |
+|       5        |             Downloads cleaned dataset in CSV format              |
+
+#### Scenario 4.2: Data scientist analyzes trends externally
+
+|  Scenario 4.2  |        Data scientist models temperature trends using external tools        |
+| :------------: | :-------------------------------------------------------------------------: |
+|  Precondition  |                        Cleaned dataset is available                         |
+| Post condition |                         Analytical results prepared                         |
+|     Step#      |                                 Description                                 |
+|       1        |               Imports data into Jupyter notebook with Python                |
+|       2        | Uses statistical libraries (e.g., pandas, matplotlib) to visualize patterns |
+|       3        |               Applies regression to detect long-term changes                |
+|       4        |                 Summarizes findings in a scientific report                  |
+|       5        |            Shares insights with GeoControl and funding agencies             |
+
+### Use Case 5, UC5: Generating and Sharing Periodic Reports
+
+| Actors Involved  |                               Viewer, Analyst                               |
+| :--------------: | :-------------------------------------------------------------------------: |
+|   Precondition   |             Sensor data must exist for the selected time frame              |
+|  Post condition  |                Report generated and shared with stakeholders                |
+| Nominal Scenario |  Viewer generates summary report and shares it with municipal authorities   |
+|     Variants     | Different stakeholders (e.g., private firm, university) may receive reports |
+|    Exceptions    |                    Missing data, report generation error                    |
+
+#### Scenario 5.1: Creating a PDF report
+
+|  Scenario 5.1  |   Viewer generates quarterly report for protected mountain zone    |
+| :------------: | :----------------------------------------------------------------: |
+|  Precondition  |            Complete sensor data exists for the quarter             |
+| Post condition |                        PDF report exported                         |
+|     Step#      |                            Description                             |
+|       1        |                 Viewer accesses “Reports” section                  |
+|       2        | Chooses zone, date range, and sensor types (humidity, air quality) |
+|       3        |     Platform auto-generates summary graphs and key statistics      |
+|       4        |             Adds notes explaining seasonal variations              |
+|       5        |                   Exports document in PDF format                   |
+
+#### Scenario 5.2: Sharing report with stakeholders
+
+|  Scenario 5.2  | Report is shared with public administration and archived internally |
+| :------------: | :-----------------------------------------------------------------: |
+|  Precondition  |                Report file is available in platform                 |
+| Post condition |                    Stakeholders receive document                    |
+|     Step#      |                             Description                             |
+|       1        |          Viewer emails report to municipality contact list          |
+|       2        |          Uploads copy to internal “Reports Archive” module          |
+|       3        |              Logs activity in system for traceability               |
+|       4        |                  Stakeholders acknowledge receipt                   |
+
+### Use Case 6, UC6: Managing User Permissions
+
+|      Actors      |                            Involved Admin                             |
+| :--------------: | :-------------------------------------------------------------------: |
+|   Precondition   |           Admin must have system privileges to manage users           |
+|  Post condition  |    New user account created or modified with correct access rights    |
+| Nominal Scenario |   Admin adds a new staff member and assigns them to specific zones    |
+|     Variants     |      User roles updated, access revoked, or bulk import of users      |
+|    Exceptions    | Email delivery failure, permission misconfiguration, user duplication |
+
+#### Scenario 6.1: Adding a new user with limited zone access
+
+|  Scenario 6.1  | Admin creates a new Operator user restricted to selected zones |
+| :------------: | :------------------------------------------------------------: |
+|  Precondition  |       Staff member has been onboarded and role confirmed       |
+| Post condition | User receives login credentials and access is correctly scoped |
+|     Step#      |                          Description                           |
+|       1        |                   Admin logs into GeoControl                   |
+|       2        |                    Opens “User Management”                     |
+|       3        | Creates new user profile with name, email, and role: Operator  |
+|       4        |               Selects zones the user can access                |
+|       5        |          System sends email with password setup link           |
+
+#### Scenario 6.2: Updating existing user permissions
+
+|  Scenario 6.2  |      Admin updates an Analyst’s role to Admin due to promotion      |
+| :------------: | :-----------------------------------------------------------------: |
+|  Precondition  |                     User account already exists                     |
+| Post condition | Updated role grants admin-level access and is reflected system-wide |
+|     Step#      |                             Description                             |
+|       1        |          Admin finds user profile under “User Management”           |
+|       2        |                 Changes role from Analyst to Admin                  |
+|       3        |              Updates access scope to include all zones              |
+|       4        |                Saves changes and logs update action                 |
+
+#### Scenario 6.3: Revoking access for a departing employee
+
+|  Scenario 6.3  | Admin disables an account due to departure of Operator |
+| :------------: | :----------------------------------------------------: |
+|  Precondition  |           Operator has left the organization           |
+| Post condition |      Account is deactivated and no longer usable       |
+|     Step#      |                      Description                       |
+|       1        |                Admin searches user list                |
+|       2        |           Selects the relevant user account            |
+|       3        |        Clicks “Deactivate” and confirms action         |
+|       4        |             User loses access immediately              |
+
+### Use Case 7, UC7: Detecting and Responding to a Data Anomaly
+
+|      Actors      |                            Involved Analyst                             |
+| :--------------: | :---------------------------------------------------------------------: |
+|   Precondition   |          Sensors are streaming data and accessible to analysts          |
+|  Post condition  |      Anomaly logged and corrected (or flagged for further review)       |
+| Nominal Scenario | Analyst notices a spike in sensor values, flags it, and escalates issue |
+|     Variants     |    Data corrected remotely, anomaly confirmed as real, auto-flagging    |
+|    Exceptions    |             False alarm, analyst overlooks critical anomaly             |
+
+#### Scenario 7.1: Manual anomaly detection and flagging
+
+|  Scenario 7.1  |       Analyst observes data inconsistency in dashboard        |
+| :------------: | :-----------------------------------------------------------: |
+|  Precondition  |          Sensor data visible on analytics dashboard           |
+| Post condition |        Anomaly flagged and logged into issue tracking         |
+|     Step#      |                          Description                          |
+|       1        |          Analyst logs in and views time-series graph          |
+|       2        |       Notices sharp deviation in humidity sensor values       |
+|       3        |            Checks adjacent sensors for validation             |
+|       4        | Marks the reading as anomalous and flags it for investigation |
+|       5        |              Enters a report into issue tracker               |
+
+#### Scenario 7.2: Dispatching field team to investigate
+
+|  Scenario 7.2  |    Faulty sensor inspection initiated by Analyst     |
+| :------------: | :--------------------------------------------------: |
+|  Precondition  |        Anomaly has been flagged and confirmed        |
+| Post condition |             Sensor replaced or repaired              |
+|     Step#      |                     Description                      |
+|       1        |       Analyst notifies maintenance supervisor        |
+|       2        |      Field staff dispatched to sensor location       |
+|       3        | Technicians check hardware and environmental factors |
+|       4        |              Faulty component replaced               |
+|       5        |           Issue closed in tracking system            |
+
+#### Scenario 7.3: System-generated alert and auto-flagging
+
+|  Scenario 7.3  |      Platform automatically detects outlier and notifies user      |
+| :------------: | :----------------------------------------------------------------: |
+|  Precondition  |                  Alert thresholds are configured                   |
+| Post condition |                    Alert reviewed and validated                    |
+|     Step#      |                            Description                             |
+|       1        |          Sensor data exceeds configured anomaly threshold          |
+|       2        |              Alert generated and visible in dashboard              |
+|       3        |           Analyst receives notification and investigates           |
+|       4        | If valid, data confirmed as extreme event; else flagged as anomaly |
+
+### Use Case 8, UC8: External Collaboration and Data Sharing
+
+| Actors Involved  |                       Analyst, External Consultant                        |
+| :--------------: | :-----------------------------------------------------------------------: |
+|   Precondition   |       External data request has been reviewed and approved by Admin       |
+|  Post condition  |    Consultant gains temporary access and performs independent analysis    |
+| Nominal Scenario | Analyst shares data with a university researcher under a controlled scope |
+|     Variants     |             Multi-institution collaboration, API-based access             |
+|    Exceptions    |         Data access misuse, expired account reactivation request          |
+
+#### Scenario 8.1: Admin grants temporary access
+
+|  Scenario 8.1  |            Admin responds to external research request            |
+| :------------: | :---------------------------------------------------------------: |
+|  Precondition  |            A valid external request has been submitted            |
+| Post condition |         Consultant account created with expiration policy         |
+|     Step#      |                            Description                            |
+|       1        |         Admin reviews request from university researcher          |
+|       2        |             Creates temporary read-only user profile              |
+|       3        | Assigns access to specific datasets (e.g., rainfall, temperature) |
+|       4        |           Sets account expiration date (e.g., 30 days)            |
+|       5        |               Sends login credentials to consultant               |
+
+#### Scenario 8.2: Consultant accesses and uses the data
+
+|  Scenario 8.2  |      Researcher logs in and downloads relevant data       |
+| :------------: | :-------------------------------------------------------: |
+|  Precondition  |                     Account is active                     |
+| Post condition |            Data exported and used in research             |
+|     Step#      |                        Description                        |
+|       1        |             Consultant logs into the platform             |
+|       2        |        Filters data by time range and sensor type         |
+|       3        |             Exports CSV for offline analysis              |
+|       4        | Uses third-party software for modeling and interpretation |
+|       5        |         Shares outcomes with the local community          |
+
+#### Scenario 8.3: Account expiration and data hand-off
+
+|  Scenario 8.3  |   Consultant’s access expires and data is archived   |
+| :------------: | :--------------------------------------------------: |
+|  Precondition  |         Temporary access period has elapsed          |
+| Post condition |     Access revoked and findings shared securely      |
+|     Step#      |                     Description                      |
+|       1        |       System auto-disables consultant account        |
+|       2        |   Analyst ensures results are archived internally    |
+|       3        | Public summary shared if research is publicly funded |
+|       4        |         Access logs reviewed for compliance          |
 
 # Glossary
 
