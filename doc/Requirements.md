@@ -248,3 +248,4 @@ Revenue streams -> long term contract/ licensing (appalti)
 # Deployment Diagram
 
 \<describe here deployment diagram >
+![Deployment Diagram](DeploymentDiagram.png)
