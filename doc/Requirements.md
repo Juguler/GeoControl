@@ -688,6 +688,7 @@ Scenario 2.3: Batch Import via CSV
 \<describe here system design>
 
 \<must be consistent with Context diagram>
+![Context diagram](/doc/images/SystemDiagram.png)
 
 # Deployment Diagram
 
