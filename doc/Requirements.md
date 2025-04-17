@@ -43,46 +43,13 @@ GeoControl is a software system built for monitoring a wide range of physical an
 
 # Business Model
 
-Key Partners: Union of Mountain Communities of Piedmont
-Key activities: gather data from different networks to get informations about the status of an area
-Key Resources: Gateway, sensor, Piedmont region, maintenance staff [...]
-Value Preposition: retrieve static analysis about a given area in a reliabale and secure web platform (?)
-Channels: Website, Advertisment, word of mouth
-Customer segments: Nieche market (Private and public entities that needs a way to continously monitor the status of an area )
-Customer relationship: ticketing service
-Cost structure: value driven -> installation team (internal), maintanace staff, facilities costs and netwotk
-Revenue streams -> long term contract/ licensing (appalti)
-
 ![Business Model Canvas](/doc/images/BusinessModelCanvas.png)
 
 # Stakeholders
 
-|                   Stakeholder name                   |                                                                              Description                                                                              |
-| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                        Admin                         |                                          It is a user that has full control of all resources, including users and networks.                                           |
-|                 Advertisment System                  |                                              An external system used to advertise the web platform to private entities.                                               |
-|                 Authorization System                 |                                                  An external system used to manage the accounts of the web platform.                                                  |
-|                    Database host                     |                                                  An external system used to manage the database of the web platform.                                                  |
-|                    Developer Team                    |                                                        A group of people in charge to develop the application.                                                        |
-|                       Gateway                        | A physical device, able to connect and uniquely identified in a network, linked to one or more sensors, able to convert their analog measurment into digital signals. |
-|                  Maintanance Staff                   |                                A group of people in charge of installing and repairing a set of sensors and gateways in a given zone.                                 |
-|                     Measurements                     |                                                          A collection of measurements of a particular sensor                                                          |
-|                       Networks                       |                           A logical container identified by a unique code, used to organize and manage multiple gateways and their sensors.                           |
-|                       Operator                       |                               It is a user that has full control of networks, gateways and sensors, mainly to insert new measurements.                                |
-|             Public and Private entities              |                                                        The main clients interested in using the web platform.                                                         |
-|                     Sales Staff                      |                                     A group of people in charge of manage all the contracts with the pubic and private entities.                                      |
-|                       Sensors                        |            A physical device uniquely identified, not able to connect to a network without a gateway, that periodically measures the physical quantities.             |
-|                      Statistics                      |                                             Statistical analysis about a collection of measurements of a particular zone.                                             |
-|                      Suppliers                       |                                                        External companies that provides sensors and gateways.                                                         |
-|                        Viewer                        |                                                                  A user that can only consult data.                                                                   |
-| Union of Mountain Communities of the Piedmont region |                                                                           The commisioner.                                                                            |
-|                         Zone                         |                  A geographical area or a building of which an entity wants to monitor internal parameters (temperature) and perform some analysis.                   |
 
-
-
-(new version below)
 |                   Stakeholder Name                   |                                                                     Description                                                                     |
-| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
+|:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------:|
 |                        Admin                         |                            A user with full control over all resources, including users, networks, and system settings.                             |
 |                       Operator                       |                  A user with full control over networks, gateways, and sensors, primarily responsible for adding new measurements.                  |
 |                        Viewer                        |                               A user with limited access, able only to consult and view data without making changes.                                |
@@ -93,7 +60,6 @@ Revenue streams -> long term contract/ licensing (appalti)
 |                    Database Host                     |                                         An external system that manages the database for the web platform.                                          |
 |                  Maintenance Staff                   |                      A team responsible for installing, configuring, and maintaining sensors and gateways in designated areas.                      |
 |                 Advertisement System                 |                                      An external system used to promote the web platform to private entities.                                       |
-|                 Authorization System                 |                              An external system responsible for managing user accounts and access on the web platform.                              |
 |                     Sales Staff                      |                            A team responsible for managing contracts and relationships with public and private entities.                            |
 | Union of Mountain Communities of the Piedmont Region |                                            The commissioning organization or authority for the project.                                             |
 |             Public and Private Entities              |                  The primary clients (both public and private organizations) who use the web platform for monitoring and analysis.                  |
@@ -259,96 +225,39 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 \<next describe here each use case in the UCD>
 
-### Use case 1, UC1
+### Use Case 1, UC1: Configuring a New Network
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors Involved  |         Operator         |
+|:----------------:|:------------------------:|
+|   Precondition   | Operator must be logged  |
+|  Post condition  | A new network is created |
+| Nominal Scenario |       Scenario 1.1       |
+|     Variants     |       Scenario 1.2       |
+|    Exceptions    |  Scenario 1.3, 1.4, 1.5  |
 
-##### Scenario 1.1
+#### Scenario 1.1: 
 
-\<describe here scenarios instances of UC1>
+|  Scenario 1.1  |                         Operator configures a new network                         |
+|:--------------:|:---------------------------------------------------------------------------------:|
+|  Precondition  |                            Operator is authenticated.                             |
+| Post condition |                             A new network is created.                             |
+|     Step#      |                                    Description                                    |
+|       1        |             The operator asks to the system to create a new network,              |
+|       2        |                   The system requires a name and a description.                   |
+|       3        |                  The operator insert the requested information.                   |
+|       4        | The system checks if the name satisfy rules. If success a new network is created. |
 
-\<a scenario is a sequence of steps that corresponds to a particular execution of one use case>
+#### Scenario 1.2:  
+  - An admin configures a new network.
 
-\<a scenario is a more formal description of a story>
+#### Scenario 1.3: 
+  - A viewer tries to create a new network
 
-\<only relevant scenarios should be described>
+#### Scenario 1.4:
+  - The name or the description of the network are not compliant with naming rules
 
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
-
-##### Scenario 1.2
-
-##### Scenario 1.x
-
-### Use case 2, UC2
-
-..
-
-### Use case x, UCx
-
-..
-
-### Use Case 1, UC1: Configuring a New Monitoring Zone
-
-| Actors Involved  |                           Admin, Operator                            |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   |    Admin must be logged in and have zone configuration privileges    |
-|  Post condition  | New zone is visible, with assigned access and linked sensor template |
-| Nominal Scenario |  Admin defines zone metadata, assigns operators, and links sensors   |
-|     Variants     |   Zone is created using a GIS file or cloned from a template zone    |
-|    Exceptions    |   Invalid boundary data, template not found, user lacks permission   |
-
-#### Scenario 1.1: Manual Zone Creation
-
-|  Scenario 1.1  |          Admin configures a new zone for a municipality request           |
-| :------------: | :-----------------------------------------------------------------------: |
-|  Precondition  |           Admin is authenticated and zone creation is permitted           |
-| Post condition |               Zone appears in dashboard for assigned users                |
-|     Step#      |                                Description                                |
-|       1        |                       Admin logs into the platform                        |
-|       2        |                      Navigates to "Zone Management"                       |
-|       3        |                           Clicks "Create Zone"                            |
-|       4        | Enters zone name, boundary coordinates, type, altitude, and risk metadata |
-|       5        |                             Assigns operators                             |
-|       6        |                          Links a sensor template                          |
-|       7        |                            Saves configuration                            |
-
-#### Scenario 1.2: Importing Zone via GIS File
-
-|  Scenario 1.2  |     Admin uses shapefile to define zone boundaries      |
-| :------------: | :-----------------------------------------------------: |
-|  Precondition  |        GIS file is valid and formatted correctly        |
-| Post condition |        GIS file is valid and formatted correctly        |
-|     Step#      |                       Description                       |
-|       1        | Admin opens "Zone Management" and selects "Import Zone" |
-|       2        |  Uploads a shapefile containing geographical zone data  |
-|       3        |               Fills in metadata manually                |
-|       4        |          Assigns user roles and links devices           |
-|       5        |              Saves the zone configuration               |
-
-#### Scenario 1.3: Cloning Existing Zone
-
-|  Scenario 1.3  | Admin creates a new zone using an existing one as template |
-| :------------: | :--------------------------------------------------------: |
-|  Precondition  |      Source zone exists and admin has cloning rights       |
-| Post condition |         New zone created with inherited properties         |
-|     Step#      |                        Description                         |
-|       1        |        Admin selects an existing zone from the list        |
-|       2        |       Clicks "Clone" and modifies metadata as needed       |
-|       3        |        Assigns different users and sensor templates        |
-|       4        |              Saves cloned zone configuration               |
+#### Scenario 1.5:
+  - Communication error
 
 ### Use Case 2, UC2: Deploying a Sensor and Gateway Network
 
@@ -668,4 +577,4 @@ Scenario 2.3: Batch Import via CSV
 # Deployment Diagram
 
 \<describe here deployment diagram >
-![Deployment Diagram](DeploymentDiagram.png)
+![Deployment Diagram](/doc/images/DeploymentDiagram.png)
