@@ -647,6 +647,236 @@ Scenario 2.3: Batch Import via CSV
 
 - Log download fails due to incomplete data or corruption
 
+### Use Case 12, UC12: Generating API Token
+
+| Actors Involved  |          Admin          |
+| :--------------: | :---------------------: |
+|   Precondition   | Admin must be logged in |
+|  Post condition  | API token is generated  |
+| Nominal Scenario |      Scenario 12.1      |
+|    Exceptions    |      Scenario 12.2      |
+
+#### Scenario 12.1:
+
+| Scenario 12.1  |   Admin generates a new API token for external integration   |
+| :------------: | :----------------------------------------------------------: |
+|  Precondition  |   Admin is authenticated and has the necessary permissions   |
+| Post condition |   A new API token is generated and can be used externally    |
+|     Step#      |                         Description                          |
+|       1        |      Admin requests the generation of a new API token.       |
+|       2        | The system processes the request and creates a unique token. |
+|       3        |  Admin receives the generated token and stores it securely.  |
+
+#### Scenario 12.2:
+
+- Token generation fails due to an internal error (e.g., system timeout or invalid parameters).
+
+---
+
+### Use Case 13, UC13: Revoking API Token
+
+| Actors Involved  |                    Admin                     |
+| :--------------: | :------------------------------------------: |
+|   Precondition   | Admin must be logged in and token must exist |
+|  Post condition  | The token is invalidated and cannot be used  |
+| Nominal Scenario |                Scenario 13.1                 |
+|    Exceptions    |                Scenario 13.2                 |
+
+#### Scenario 13.1:
+
+| Scenario 13.1  |               Admin revokes an active API token                |
+| :------------: | :------------------------------------------------------------: |
+|  Precondition  |              Admin has the token's ID or details               |
+| Post condition | The token is invalidated and cannot be used in future requests |
+|     Step#      |                          Description                           |
+|       1        |        Admin initiates the revocation of an API token.         |
+|       2        |  The system processes the request and invalidates the token.   |
+|       3        |   Admin is informed that the token is successfully revoked.    |
+
+#### Scenario 13.2:
+
+- Token revocation fails due to an internal issue, such as system failure or network connectivity problems.
+
+---
+
+### Use Case 14, UC14: Refreshing API Token
+
+| Actors Involved  |                             Admin                             |
+| :--------------: | :-----------------------------------------------------------: |
+|   Precondition   | Admin must have an active API token and refresh token enabled |
+|  Post condition  |     The API token is refreshed with a new expiration time     |
+| Nominal Scenario |                         Scenario 14.1                         |
+|    Exceptions    |                         Scenario 14.2                         |
+
+#### Scenario 14.1:
+
+| Scenario 14.1  |                        Admin refreshes an expired API token                        |
+| :------------: | :--------------------------------------------------------------------------------: |
+|  Precondition  |       Admin has a valid refresh token and the current API token has expired        |
+| Post condition |            A new API token is generated with an updated expiration time            |
+|     Step#      |                                    Description                                     |
+|       1        |                     Admin initiates the token refresh request.                     |
+|       2        | The system checks the validity of the refresh token and generates a new API token. |
+|       3        |           Admin receives the refreshed token with a new expiration time.           |
+
+#### Scenario 14.2:
+
+- Token refresh fails due to an issue such as an expired refresh token or a mismatch between the tokens.
+
+---
+
+### Use Case 15, UC15: Authenticating Using Token
+
+| Actors Involved  |                 End User (Client)                 |
+| :--------------: | :-----------------------------------------------: |
+|   Precondition   | Client must possess a valid authentication token  |
+|  Post condition  | Client is granted access to the system's features |
+| Nominal Scenario |                   Scenario 15.1                   |
+|    Exceptions    |                   Scenario 15.2                   |
+
+#### Scenario 15.1:
+
+| Scenario 15.1  |                         Client authenticates using a valid API token                          |
+| :------------: | :-------------------------------------------------------------------------------------------: |
+|  Precondition  |                        Client has a valid API token for authentication                        |
+| Post condition |         The system authenticates the client and grants access to requested resources          |
+|     Step#      |                                          Description                                          |
+|       1        |                 Client sends the API token in the request for authentication.                 |
+|       2        |                 The system validates the token by checking its authenticity.                  |
+|       3        | If valid, the system grants access to the client and provides the requested data or services. |
+
+#### Scenario 15.2:
+
+- Authentication fails due to invalid token (expired, malformed, or tampered token). The system returns an error or prompts the client to reauthenticate.
+
+---
+
+### Use Case 16, UC16: User Authentication
+
+| Actors Involved  |            User            |
+| :--------------: | :------------------------: |
+|   Precondition   | User has valid credentials |
+|  Post condition  |   Bearer token is issued   |
+| Nominal Scenario |       Scenario 16.1        |
+|    Exceptions    |       Scenario 16.2        |
+
+#### Scenario 16.1:
+
+| Scenario 16.1  |        User authenticates and receives a token        |
+| :------------: | :---------------------------------------------------: |
+|  Precondition  |       User provides valid username and password       |
+| Post condition |         A bearer token is issued to the user          |
+|     Step#      |                      Description                      |
+|       1        |            User submits login credentials             |
+|       2        |               System checks credentials               |
+|       3        | System issues a token if authentication is successful |
+
+#### Scenario 16.2:
+
+- Authentication fails due to invalid credentials
+
+---
+
+### Use Case 17, UC17: Retrieving All Users
+
+| Actors Involved  |           Admin           |
+| :--------------: | :-----------------------: |
+|   Precondition   |  Admin is authenticated   |
+|  Post condition  | List of users is returned |
+| Nominal Scenario |       Scenario 17.1       |
+|    Exceptions    |       Scenario 17.2       |
+
+#### Scenario 17.1:
+
+| Scenario 17.1  |    Admin retrieves all users     |
+| :------------: | :------------------------------: |
+|  Precondition  |        Admin is logged in        |
+| Post condition |  System provides list of users   |
+|     Step#      |           Description            |
+|       1        | Admin requests all user records  |
+|       2        | System returns the list of users |
+
+#### Scenario 17.2:
+
+- Action fails due to insufficient permissions
+
+---
+
+### Use Case 18, UC18: Creating a New User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  | A new user is created  |
+| Nominal Scenario |     Scenario 18.1      |
+|    Exceptions    |     Scenario 18.2      |
+
+#### Scenario 18.1:
+
+| Scenario 18.1  |       Admin creates a new user       |
+| :------------: | :----------------------------------: |
+|  Precondition  | Admin provides required user details |
+| Post condition |  A new user is added to the system   |
+|     Step#      |             Description              |
+|       1        |    Admin enters user information     |
+|       2        |  System checks and stores new user   |
+
+#### Scenario 18.2:
+
+- User creation fails due to username already being in use
+
+---
+
+### Use Case 19, UC19: Retrieving a Specific User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  | User info is returned  |
+| Nominal Scenario |     Scenario 19.1      |
+|    Exceptions    |     Scenario 19.2      |
+
+#### Scenario 19.1:
+
+| Scenario 19.1  | Admin views a specific user's details |
+| :------------: | :-----------------------------------: |
+|  Precondition  |    Admin knows the target username    |
+| Post condition |      System returns user details      |
+|     Step#      |              Description              |
+|       1        |  Admin searches for a specific user   |
+|       2        |  System returns the user information  |
+
+#### Scenario 19.2:
+
+- The user is not found in the system
+
+---
+
+### Use Case 20, UC20: Deleting a User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  |    User is removed     |
+| Nominal Scenario |     Scenario 20.1      |
+|    Exceptions    |     Scenario 20.2      |
+
+#### Scenario 20.1:
+
+| Scenario 20.1  |       Admin deletes a user        |
+| :------------: | :-------------------------------: |
+|  Precondition  |   The user exists in the system   |
+| Post condition |  User is deleted from the system  |
+|     Step#      |            Description            |
+|       1        | Admin requests deletion of a user |
+|       2        |      System removes the user      |
+
+#### Scenario 20.2:
+
+- Deletion fails because the user does not exist
+
+---
+
 # Glossary
 
 \<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
