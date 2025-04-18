@@ -47,9 +47,8 @@ GeoControl is a software system built for monitoring a wide range of physical an
 
 # Stakeholders
 
-
 |                   Stakeholder Name                   |                                                                     Description                                                                     |
-|:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------:|
+| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
 |                        Admin                         |                            A user with full control over all resources, including users, networks, and system settings.                             |
 |                       Operator                       |                  A user with full control over networks, gateways, and sensors, primarily responsible for adding new measurements.                  |
 |                        Viewer                        |                               A user with limited access, able only to consult and view data without making changes.                                |
@@ -116,7 +115,7 @@ Anna receives a request to create new accounts for a group of technicians assign
 #### Persona 2: Gigio – The Field Operator
 
 **Role:** Operator  
-**Background:** Gigio works for the local governament and is responsible for updating the topology of devices installed in an area (e.g. adding new sensors, replacing gateways), and can also validate a set of measurements collected over time. 
+**Background:** Gigio works for the local governament and is responsible for updating the topology of devices installed in an area (e.g. adding new sensors, replacing gateways), and can also validate a set of measurements collected over time.
 **Goals:** Add and configure the topology of a network of the system by connecting to its gateways and sensors and verify real-time data flow.
 
 ##### Story – Deploying New Sensors After a Landslide
@@ -124,6 +123,7 @@ Anna receives a request to create new accounts for a group of technicians assign
 After a landslide the local governament wants to monitor that area, so requested to the maintanance staff to put some sensors. When the hardware is properly placed Gigio logs into GeoControl, registers the sensors and gateways, and links them to the appropriate network.
 
 ---
+
 #### Persona 3: Franca – A client
 
 **Role:** Viewer
@@ -228,17 +228,17 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 ### Use Case 1, UC1: Configuring a New Network
 
 | Actors Involved  |         Operator         |
-|:----------------:|:------------------------:|
+| :--------------: | :----------------------: |
 |   Precondition   | Operator must be logged  |
 |  Post condition  | A new network is created |
 | Nominal Scenario |       Scenario 1.1       |
 |     Variants     |       Scenario 1.2       |
 |    Exceptions    |  Scenario 1.3, 1.4, 1.5  |
 
-#### Scenario 1.1: 
+#### Scenario 1.1:
 
 |  Scenario 1.1  |                         Operator configures a new network                         |
-|:--------------:|:---------------------------------------------------------------------------------:|
+| :------------: | :-------------------------------------------------------------------------------: |
 |  Precondition  |                            Operator is authenticated.                             |
 | Post condition |                             A new network is created.                             |
 |     Step#      |                                    Description                                    |
@@ -247,17 +247,21 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       3        |                  The operator insert the requested information.                   |
 |       4        | The system checks if the name satisfy rules. If success a new network is created. |
 
-#### Scenario 1.2:  
-  - An admin configures a new network.
+#### Scenario 1.2:
 
-#### Scenario 1.3: 
-  - A viewer tries to create a new network
+- An admin configures a new network.
+
+#### Scenario 1.3:
+
+- A viewer tries to create a new network
 
 #### Scenario 1.4:
-  - The name or the description of the network are not compliant with naming rules
+
+- The name or the description of the network are not compliant with naming rules
 
 #### Scenario 1.5:
-  - Communication error
+
+- Communication error
 
 ### Use Case 2, UC2: Deploying a Sensor and Gateway Network
 
@@ -560,6 +564,88 @@ Scenario 2.3: Batch Import via CSV
 |       2        |   Analyst ensures results are archived internally    |
 |       3        | Public summary shared if research is publicly funded |
 |       4        |         Access logs reviewed for compliance          |
+
+---
+
+### Use Case 9, UC9: Archiving Inactive Networks (I mean we're not interested in monitoring an area anymore)
+
+| Actors Involved  |             Admin              |
+| :--------------: | :----------------------------: |
+|   Precondition   | A network is no longer active  |
+|  Post condition  | Network is archived and hidden |
+| Nominal Scenario |          Scenario 9.1          |
+|     Variants     |               –                |
+|    Exceptions    |          Scenario 9.2          |
+
+#### Scenario 9.1:
+
+|  Scenario 9.1  |               Admin archives an outdated sensor network                |
+| :------------: | :--------------------------------------------------------------------: |
+|  Precondition  |          Admin is authenticated and viewing network details.           |
+| Post condition |     Network is marked archived and removed from active dashboards.     |
+|     Step#      |                              Description                               |
+|       1        |              Admin selects an inactive network from list               |
+|       2        |            System prompts to confirm archiving the network             |
+|       3        |            Admin confirms and system changes network status            |
+|       4        | Archived network is no longer visible on dashboard but still queryable |
+
+#### Scenario 9.2:
+
+- Archiving fails because some linked devices are still actively transmitting data
+
+---
+
+### Use Case 10, UC10: Reconfiguring Device Settings
+
+| Actors Involved  |             Operator              |
+| :--------------: | :-------------------------------: |
+|   Precondition   |   Device is deployed and online   |
+|  Post condition  | Settings are successfully updated |
+| Nominal Scenario |           Scenario 10.1           |
+|     Variants     |                 –                 |
+|    Exceptions    |           Scenario 10.2           |
+
+#### Scenario 10.1:
+
+| Scenario 10.1  |         Operator adjusts data collection interval         |
+| :------------: | :-------------------------------------------------------: |
+|  Precondition  |      Operator is authenticated and device is online       |
+| Post condition | Device begins operating with new configuration parameters |
+|     Step#      |                        Description                        |
+|       1        |      Operator selects a device from the device list       |
+|       2        |   Operator changes sampling interval from 5 to 15 mins    |
+|       3        |       System sends update to device and confirms it       |
+
+#### Scenario 10.2:
+
+- Configuration update fails because the device is currently unresponsive
+
+---
+
+### Use Case 11, UC11: Reviewing Activity Logs
+
+| Actors Involved  |            Admin            |
+| :--------------: | :-------------------------: |
+|   Precondition   |     System has log data     |
+|  Post condition  | Admin accesses user actions |
+| Nominal Scenario |        Scenario 11.1        |
+|     Variants     |              –              |
+|    Exceptions    |        Scenario 11.2        |
+
+#### Scenario 11.1:
+
+| Scenario 11.1  |        Admin views user activity history        |
+| :------------: | :---------------------------------------------: |
+|  Precondition  |        Admin is logged in and has access        |
+| Post condition |  Admin can see and download user activity data  |
+|     Step#      |                   Description                   |
+|       1        |           Admin opens the log viewer            |
+|       2        | Admin searches for actions from a specific user |
+|       3        |  Admin filters and downloads the log if needed  |
+
+#### Scenario 11.2:
+
+- Log download fails due to incomplete data or corruption
 
 # Glossary
 
