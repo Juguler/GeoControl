@@ -396,13 +396,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 |      Actors      |                            Involved Admin                             |
 | :--------------: | :-------------------------------------------------------------------: |
-|   Precondition   |           Admin must have system privileges to manage users           |
-|  Post condition  |    New user account created or modified with correct access rights    |
-| Nominal Scenario |   Admin adds a new staff member and assigns them to specific zones    |
-|     Variants     |      User roles updated, access revoked, or bulk import of users      |
-|    Exceptions    | Email delivery failure, permission misconfiguration, user duplication |
+|   Precondition   |           Admin must have system privileges           |
+|  Post condition  |    User account CRUD with correct access rights    |
+| Nominal Scenario |   Scenario 6.1    |
+|     Variants     |      Scenario 6.2, 6.3      |
+|    Exceptions    | Scenario 6.4, 6.5 |
 
-#### Scenario 6.1: Adding a new user with limited zone access
+#### Scenario 6.1: Adding a new user with limited area of interest access
 
 |  Scenario 6.1  | Admin creates a new Operator user restricted to selected zones |
 | :------------: | :------------------------------------------------------------: |
@@ -412,32 +412,20 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       1        |                   Admin logs into GeoControl                   |
 |       2        |                    Opens “User Management”                     |
 |       3        | Creates new user profile with name, email, and role: Operator  |
-|       4        |               Selects zones the user can access                |
+|       4        |               Selects area of interest that the user can access                |
 |       5        |          System sends email with password setup link           |
 
-#### Scenario 6.2: Updating existing user permissions
+#### Scenario 6.2: 
+  - Admin updates an existing user's permissions due to role change
 
-|  Scenario 6.2  |      Admin updates an Analyst’s role to Admin due to promotion      |
-| :------------: | :-----------------------------------------------------------------: |
-|  Precondition  |                     User account already exists                     |
-| Post condition | Updated role grants admin-level access and is reflected system-wide |
-|     Step#      |                             Description                             |
-|       1        |          Admin finds user profile under “User Management”           |
-|       2        |                 Changes role from Analyst to Admin                  |
-|       3        |              Updates access scope to include all zones              |
-|       4        |                Saves changes and logs update action                 |
+#### Scenario 6.3: 
+  - Admin revokes access for a departing employee
 
-#### Scenario 6.3: Revoking access for a departing employee
+#### Scenario 6.4: 
+  - Email delivery failure prevents user from registering
 
-|  Scenario 6.3  | Admin disables an account due to departure of Operator |
-| :------------: | :----------------------------------------------------: |
-|  Precondition  |           Operator has left the organization           |
-| Post condition |      Account is deactivated and no longer usable       |
-|     Step#      |                      Description                       |
-|       1        |                Admin searches user list                |
-|       2        |           Selects the relevant user account            |
-|       3        |        Clicks “Deactivate” and confirms action         |
-|       4        |             User loses access immediately              |
+#### Scenario 6.5:
+  - Permission misconfiguration grants excessive access rights (can't decided if this counts as exception)
 
 ### Use Case 7, UC7: Detecting and Responding to a Data Anomaly
 
