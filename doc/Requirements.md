@@ -903,9 +903,9 @@ Operator inserts an invalid measurement
 ![Glossary](/doc/images/Glossary.png)
 
 - Authentication: Issued by the system, it will be included in Authorization header of subsequent requests.
-- Viewer: A person who wants to use the GeoControl application in order to retrive some informations, like statistical analysis, about a particular zone of interest like a building or a geographical area.
-- Operator: A person who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, or wants to validate a set of measures
-- Admin: A person who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, validate a set of measures or manage other users
+- Viewer: A user who wants to use the GeoControl application in order to retrive some informations, like statistical analysis, about a particular zone of interest like a building or a geographical area.
+- Operator: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, or wants to validate a set of measures
+- Admin: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, validate a set of measures or manage other users
 - Network: A logical representation of a set of gateways belonging to the same zone of interest
 - Digital Measurment: The digital measure, with a UTC format timestamp, produced by a gateway
 - Gateway: A physical device  to whom are attached different sensors, deals with the analog to digital conversion of their measurments and transmit them over a network
@@ -913,6 +913,7 @@ Operator inserts an invalid measurement
 - Sensor: A physical device able to make a particular measure
 - Stats: Statistical analysis computed about on a collection of digital measurment belonging to the same network.
 - Zone: a geographical area or a building which is monitored trough sensors.
+- User: a physical person who is interested in using GeoControl.
 # System Design
 ![Context diagram](/doc/images/SystemDiagram.png)
 
