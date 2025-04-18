@@ -464,13 +464,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 8, UC8: External Collaboration and Data Sharing
 
-| Actors Involved  |                       Analyst, External Consultant                        |
+| Actors Involved  |                       Admin, External Consultant                        |
 | :--------------: | :-----------------------------------------------------------------------: |
-|   Precondition   |       External data request has been reviewed and approved by Admin       |
+|   Precondition   |       External data request has been submitted and requires review (maybe old version was better)       |
 |  Post condition  |    Consultant gains temporary access and performs independent analysis    |
-| Nominal Scenario | Analyst shares data with a university researcher under a controlled scope |
-|     Variants     |             Multi-institution collaboration, API-based access             |
-|    Exceptions    |         Data access misuse, expired account reactivation request          |
+| Nominal Scenario | Scenario 8.1 |
+|     Variants     |             Scenario 8.2, 8.3, 8.4             |
+|    Exceptions    |         Scenario 8.5          |
 
 #### Scenario 8.1: Admin grants temporary access
 
@@ -485,30 +485,19 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       4        |           Sets account expiration date (e.g., 30 days)            |
 |       5        |               Sends login credentials to consultant               |
 
-#### Scenario 8.2: Consultant accesses and uses the data
+#### Scenario 8.2: 
+  - Consultant accesses and downloads data for research purposes
 
-|  Scenario 8.2  |      Researcher logs in and downloads relevant data       |
-| :------------: | :-------------------------------------------------------: |
-|  Precondition  |                     Account is active                     |
-| Post condition |            Data exported and used in research             |
-|     Step#      |                        Description                        |
-|       1        |             Consultant logs into the platform             |
-|       2        |        Filters data by time range and sensor type         |
-|       3        |             Exports CSV for offline analysis              |
-|       4        | Uses third-party software for modeling and interpretation |
-|       5        |         Shares outcomes with the local community          |
+#### Scenario 8.3: 
+  - Consultant's account expires and data access is automatically revoked
 
-#### Scenario 8.3: Account expiration and data hand-off
+#### Scenario 8.4:
+  - Researcher requests account reactivation after access expiration for follow-up analysis
 
-|  Scenario 8.3  |   Consultant’s access expires and data is archived   |
-| :------------: | :--------------------------------------------------: |
-|  Precondition  |         Temporary access period has elapsed          |
-| Post condition |     Access revoked and findings shared securely      |
-|     Step#      |                     Description                      |
-|       1        |       System auto-disables consultant account        |
-|       2        |   Analyst ensures results are archived internally    |
-|       3        | Public summary shared if research is publicly funded |
-|       4        |         Access logs reviewed for compliance          |
+#### Scenario 8.5: 
+  - Data access misuse (abuse of usage of data) is detected and account is immediately terminated
+
+
 
 # Glossary
 
