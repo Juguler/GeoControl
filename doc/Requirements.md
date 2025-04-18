@@ -297,39 +297,36 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 3, UC3: Monitoring a Critical Event
 
-| Actors Involved  |                               Viewer, Analyst                               |
+| Actors Involved  |                               Viewer                             |
 | :--------------: | :-------------------------------------------------------------------------: |
 |   Precondition   |             Sensor data must exist for the selected time frame              |
 |  Post condition  |                Report generated and shared with stakeholders                |
-| Nominal Scenario |  Viewer generates summary report and shares it with municipal authorities   |
-|     Variants     | Different stakeholders (e.g., private firm, university) may receive reports |
-|    Exceptions    |                    Missing data, report generation error                    |
+| Nominal Scenario |  Scenario 3.1   |
+|     Variants     | Scenario 3.2 |
+|    Exceptions    |                    Scenario 3.3, 3.4                   |
 
-#### Scenario 3.1: Viewer detects abnormal data
+#### Scenario 3.1: Viewer generates and shares environmental report
 
-|  Scenario 3.1  | Viewer accesses abnormal environmental data related to heavy rainfall |
+|  Scenario 3.1  | Viewer compiles and distributes summary report to municipal authorities |
 | :------------: | :-------------------------------------------------------------------: |
-|  Precondition  |        A critical event alert has been triggered by the system        |
-| Post condition |  Data has been reviewed and passed to analyst for further inspection  |
+|  Precondition  |        At least 1 monitoring period has completed to view the data      |
+| Post condition |  Report generated and shared with authorized municipal contacts  |
 |     Step#      |                              Description                              |
 |       1        |                      Viewer logs into GeoControl                      |
 |       2        |                   Selects relevant monitoring zone                    |
 |       3        |           Observes dashboard data (rainfall, soil moisture)           |
-|       4        |             Notices significant spike in moisture levels              |
-|       5        |    Escalates issue to Analyst via internal messaging or alert flag    |
+|       4        |             Generates the summary report for needed specifications              |
+|       5        |    Checks the correctness of the desired data    |
+|       6        |    Shares the data with Municipal Authorities in desired format (?)    |
 
-#### Scenario 3.2: Analyst investigates event and compiles report
+#### Scenario 3.2: 
+  - Different stakeholders (e.g., private firm, university) may receive reports
 
-|  Scenario 3.2  | Analyst reviews the anomaly and prepares a report for stakeholders |
-| :------------: | :----------------------------------------------------------------: |
-|  Precondition  |                   Viewer has escalated the alert                   |
-| Post condition |          Report compiled and delivered to response teams           |
-|     Step#      |                            Description                             |
-|       1        |    Analyst reviews recent time-series graph of sensor readings     |
-|       2        |              Correlates values with weather forecasts              |
-|       3        |            Tags the event as “potential landslide risk”            |
-|       4        |    Generates report including data graphs and expert commentary    |
-|       5        |    Shares report with municipality/emergency services via email    |
+#### Scenario 3.3: 
+  - Missing data prevents complete analysis of the event
+
+#### Scenario 3.4:
+  - Report generation error due to system timeout
 
 ### Use Case 4, UC4: Performing Historical Data Analysis
 
