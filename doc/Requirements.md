@@ -263,11 +263,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 | Actors Involved  |                           Operator                           |
 | :--------------: | :----------------------------------------------------------: |
-|   Precondition   |   Zone must exist; operator must have configuration rights   |
+|   Precondition   |   Area of interest must exist; operator must have configuration rights   |
 |  Post condition  | Devices are integrated and transmitting data to the platform |
-| Nominal Scenario |       Operator installs, configures, and tests devices       |
-|     Variants     |  Auto-discovery of devices, import device metadata via file  |
-|    Exceptions    |    Connection timeout, metadata mismatch, gateway offline    |
+| Nominal Scenario |                Scenario 2.1             |
+|     Variants     |  Scenario 2.2, 2.3  |
+|    Exceptions    |    Scenario 2.4, 2.5    |
 
 ### Scenario 2.1: Manual Device Addition
 
@@ -283,33 +283,17 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       5        |                   Runs connectivity test                    |
 |       6        |  Sets data collection intervals and saves device settings   |
 
-#### Scenario 2.2: Auto-Discovery Enabled Deployment
+#### Scenario 2.2:
+  - Auto-discovery enabled where the system automatically detects active devices
 
-|  Scenario 2.2  | Operator allows the system to detect all active devices automatically |
-| :------------: | :-------------------------------------------------------------------: |
-|  Precondition  |           Auto-discovery is supported by installed hardware           |
-| Post condition |          All devices automatically appear and are configured          |
-|     Step#      |                              Description                              |
-|       1        |           Operator selects zone and opens device dashboard            |
-|       2        |              Activates "Auto-Discovery Mode" on gateway               |
-|       3        |                    System lists discovered devices                    |
-|       4        |      Operator assigns metadata to each device and validates them      |
-|       5        |     Saves changes and confirms device operation on live data view     |
+#### Scenario 2.3: 
+  - Batch import via CSV file to bulk import device configurations
 
-Scenario 2.3: Batch Import via CSV
+#### Scenario 2.4:
+  - Connection timeout during device registration process
 
-#### Scenario 2.3: Batch Import via CSV
-
-|  Scenario 1.1  | Operator uploads a CSV file to bulk import device configurations |
-| :------------: | :--------------------------------------------------------------: |
-|  Precondition  |         Valid CSV file with device metadata is prepared          |
-| Post condition |       Devices are registered and settings applied in bulk        |
-|     Step#      |                           Description                            |
-|       1        | Operator clicks "Import Devices" in the zone configuration page  |
-|       2        |        Uploads CSV file and previews the list of devices         |
-|       3        | Maps CSV fields to system fields (e.g., serial, type, lat/long)  |
-|       4        |               System validates and imports devices               |
-|       5        |  Operator verifies successful entries and adjusts if necessary   |
+#### Scenario 2.5:
+  - Gateway lost the internet connection during device configuration
 
 ### Use Case 3, UC3: Monitoring a Critical Event
 
