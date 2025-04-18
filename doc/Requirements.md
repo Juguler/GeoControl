@@ -499,6 +499,90 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 
 
+### Use Case 9, UC9: Login
+
+| Actors Involved  |         User         |
+|:----------------:|:------------------------:|
+|   Precondition   | User must have an account  |
+|  Post condition  | Driver is logged into the account |
+| Nominal Scenario |       Scenario 9.1       |
+|     Variants     |       -                  |
+|    Exceptions    |  Scenario 9.2, 9.3, 9.4  |
+
+#### Scenario 9.1:
+
+|  Scenario 9.1  |   User logs to its account                           |
+| :------------: | :--------------------------------------------------: |
+|  Precondition  |         User must have an account                    |
+| Post condition |     Driver is logged into the account                |
+|     Step#      |                     Description                      |
+|       1        |            User clicks on "Login" button             |
+|       2        |   System asks username and password                  |
+|       3        | User enters username and password                    |
+|       4        |System checks username and password. If Ok notify success          |
+TO DISCUSS: HOW DO WE LINK THIS WITH THE TOKEN PART???
+
+#### Scenario 9.2:
+User insert a wrong username
+
+#### Scenario 9.3:
+User insert a wrong password
+
+#### Scenario 9.4:
+User forgot password, recover password procedure.
+
+### Use Case 10, UC10: Logout
+
+| Actors Involved  |         User         |
+|:----------------:|:------------------------:|
+|   Precondition   | User must be logged in   |
+|  Post condition  |User is not logged anymore|
+| Nominal Scenario |       Scenario 9.1       |
+|     Variants     |            –             |
+|    Exceptions    |            –             |
+
+#### Scenario 10.1:
+|  Scenario 10.1  |   User logs out from its account                    |
+| :------------: | :--------------------------------------------------: |
+|  Precondition  |         User must be logged in                       |
+| Post condition |     User is not logged anymore                       |
+|     Step#      |                     Description                      |
+|       1        |            User clicks on "Logout" button            |
+|       2        |   System logs the user out from its account          |
+TO DISCUSS: DO WE HAVE TO REVOKE THE TOKEN?
+
+### Use Case 11, UC11: Manual insertion of measurements
+
+| Actors Involved  |         Operator        |
+|:----------------:|:------------------------:|
+|   Precondition   | Operator must be logged in   |
+|  Post condition  |New measurements are inserted|
+| Nominal Scenario |       Scenario 11.1       |
+|     Variants     |            11.2             |
+|    Exceptions    |            11.3, 11.4             |
+
+#### Scenario 11.1:
+|  Scenario 11.1  |  Operator inserts one measurement for one sensor    |
+| :------------: | :--------------------------------------------------: |
+|  Precondition  |         Operator must be logged in                   |
+| Post condition |        New measurements are inserted                 |
+|     Step#      |                     Description                      |
+|       1        |       Operator clicks on the button to insert measurements|
+|       2        |   System asks which sensor they want to insert the measurement for |
+|       3        |   Operator inserts sensor MAC Address                  |
+|       4        |   System checks MAC. If Ok, asks for measurement |
+|       5        |   Operator inserts measurement|
+|       6        |   System checks measurement. If Ok, store the measurement |
+
+#### Scenario 11.2:
+Operator inserts different measurements for different sensors at the same time using a CSV file.
+
+#### Scenario 11.3:
+Operator inserts an invalid MAC address
+
+#### Scenario 11.4:
+Operator inserts an invalid measurement
+
 # Glossary
 
 \<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
