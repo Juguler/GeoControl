@@ -398,18 +398,18 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 6, UC6: Managing User Permissions
 
-| Actors Involved  |                             Admin                              |
-| :--------------: | :------------------------------------------------------------: |
-|   Precondition   |               Admin must have system privileges                |
-|  Post condition  |        Admin CRUD accounts with correct access rights          |
-| Nominal Scenario |                          Scenario 6.1                          |
-|     Variants     |                      Scenario 6.2, 6.3                         |
-|    Exceptions    |                      Scenario 6.4, 6.5                         |
+| Actors Involved  |                     Admin                      |
+|:----------------:|:----------------------------------------------:|
+|   Precondition   |       Admin must have system privileges        |
+|  Post condition  | Admin CRUD accounts with correct access rights |
+| Nominal Scenario |                  Scenario 6.1                  |
+|     Variants     |               Scenario 6.2, 6.3                |
+|    Exceptions    |               Scenario 6.4, 6.5                |
 
 #### Scenario 6.1: Adding a new user with limited area of interest access
 
 |  Scenario 6.1  | Admin creates a new Operator user restricted to selected zones |
-| :------------: | :------------------------------------------------------------: |
+|:--------------:|:--------------------------------------------------------------:|
 |  Precondition  |       Staff member has been onboarded and role confirmed       |
 | Post condition | User receives login credentials and access is correctly scoped |
 |     Step#      |                          Description                           |
@@ -433,18 +433,18 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 7, UC7: Detecting and Responding to a Data Anomaly
 
-|      Actors      |                            Viewer                             |
-| :--------------: | :---------------------------------------------------------------------: |
-|   Precondition   |          Sensors are streaming data and accessible to viewers          |
-|  Post condition  |              Anomaly logged and appropriate action taken               |
-| Nominal Scenario |                              Scenario 7.1                              |
-|     Variants     |                           Scenario 7.2, 7.3                            |
-|    Exceptions    |                           Scenario 7.4, 7.5                            |
+|      Actors      |                        Viewer                        |
+|:----------------:|:----------------------------------------------------:|
+|   Precondition   | Sensors are streaming data and accessible to viewers |
+|  Post condition  |     Anomaly logged and appropriate action taken      |
+| Nominal Scenario |                     Scenario 7.1                     |
+|     Variants     |                  Scenario 7.2, 7.3                   |
+|    Exceptions    |                  Scenario 7.4, 7.5                   |
 
 #### Scenario 7.1: Manual anomaly detection and flagging
 
 |  Scenario 7.1  |       Analyst observes data inconsistency in dashboard        |
-| :------------: | :-----------------------------------------------------------: |
+|:--------------:|:-------------------------------------------------------------:|
 |  Precondition  |          Sensor data visible on analytics dashboard           |
 | Post condition |        Anomaly flagged and logged into issue tracking         |
 |     Step#      |                          Description                          |
@@ -468,18 +468,18 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 8, UC8: External Collaboration and Data Sharing
 
-| Actors Involved  |                       Admin, External Consultant                        |
-| :--------------: | :-----------------------------------------------------------------------: |
-|   Precondition   | External data request has been submitted and requires review (maybe old version was better)|
-|  Post condition  |    Consultant gains temporary access and performs independent analysis    |
-| Nominal Scenario |                               Scenario 8.1                                |
-|     Variants     |                          Scenario 8.2, 8.3, 8.4                           |
-|    Exceptions    |                               Scenario 8.5                                |
+| Actors Involved  |                                 Admin, External Consultant                                  |
+|:----------------:|:-------------------------------------------------------------------------------------------:|
+|   Precondition   | External data request has been submitted and requires review (maybe old version was better) |
+|  Post condition  |             Consultant gains temporary access and performs independent analysis             |
+| Nominal Scenario |                                        Scenario 8.1                                         |
+|     Variants     |                                   Scenario 8.2, 8.3, 8.4                                    |
+|    Exceptions    |                                        Scenario 8.5                                         |
 
 #### Scenario 8.1: Admin grants temporary access
 
 |  Scenario 8.1  |            Admin responds to external research request            |
-| :------------: | :---------------------------------------------------------------: |
+|:--------------:|:-----------------------------------------------------------------:|
 |  Precondition  |            A valid external request has been submitted            |
 | Post condition |         Consultant account created with expiration policy         |
 |     Step#      |                            Description                            |
@@ -505,25 +505,25 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 9, UC9: Login
 
-| Actors Involved  |         User         |
-|:----------------:|:------------------------:|
-|   Precondition   | User must have an account  |
+| Actors Involved  |               User                |
+|:----------------:|:---------------------------------:|
+|   Precondition   |     User must have an account     |
 |  Post condition  | Driver is logged into the account |
-| Nominal Scenario |       Scenario 9.1       |
-|     Variants     |       -                  |
-|    Exceptions    |  Scenario 9.2, 9.3, 9.4  |
+| Nominal Scenario |           Scenario 9.1            |
+|     Variants     |                 -                 |
+|    Exceptions    |      Scenario 9.2, 9.3, 9.4       |
 
 #### Scenario 9.1:
 
-|  Scenario 9.1  |   User logs to its account                           |
-| :------------: | :--------------------------------------------------: |
-|  Precondition  |         User must have an account                    |
-| Post condition |     Driver is logged into the account                |
-|     Step#      |                     Description                      |
-|       1        |            User clicks on "Login" button             |
-|       2        |   System asks username and password                  |
-|       3        | User enters username and password                    |
-|       4        |System checks username and password. If Ok notify success          |
+|  Scenario 9.1  |                 User logs to its account                  |
+|:--------------:|:---------------------------------------------------------:|
+|  Precondition  |                 User must have an account                 |
+| Post condition |             Driver is logged into the account             |
+|     Step#      |                        Description                        |
+|       1        |               User clicks on "Login" button               |
+|       2        |             System asks username and password             |
+|       3        |             User enters username and password             |
+|       4        | System checks username and password. If Ok notify success |
 TO DISCUSS: HOW DO WE LINK THIS WITH THE TOKEN PART???
 
 #### Scenario 9.2:
@@ -900,19 +900,22 @@ Operator inserts an invalid measurement
 ---
 
 # Glossary
+![Glossary](/doc/images/Glossary.png)
 
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
-
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
-
+- Authentication: Issued by the system, it will be included in Authorization header of subsequent requests.
+- Viewer: A person who wants to use the GeoControl application in order to retrive some informations, like statistical analysis, about a particular zone of interest like a building or a geographical area.
+- Operator: A person who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, or wants to validate a set of measures
+- Admin: A person who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, validate a set of measures or manage other users
+- Network: A logical representation of a set of gateways belonging to the same zone of interest
+- Digital Measurment: The digital measure, with a UTC format timestamp, produced by a gateway
+- Gateway: A physical device  to whom are attached different sensors, deals with the analog to digital conversion of their measurments and transmit them over a network
+- Analog Measure: The analog measure, with a local format timestamp, produced by a sensor 
+- Sensor: A physical device able to make a particular measure
+- Stats: Statistical analysis computed about on a collection of digital measurment belonging to the same network.
+- Zone: a geographical area or a building which is monitored trough sensors.
 # System Design
-
-\<describe here system design>
-
-\<must be consistent with Context diagram>
 ![Context diagram](/doc/images/SystemDiagram.png)
 
 # Deployment Diagram
 
-\<describe here deployment diagram >
 ![Deployment Diagram](/doc/images/DeploymentDiagram.png)
