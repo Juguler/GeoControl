@@ -261,13 +261,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 2, UC2: Deploying a Sensor and Gateway Network
 
-| Actors Involved  |                           Operator                           |
-| :--------------: | :----------------------------------------------------------: |
-|   Precondition   |   Area of interest must exist; operator must have configuration rights   |
-|  Post condition  | Devices are integrated and transmitting data to the platform |
-| Nominal Scenario |                Scenario 2.1             |
-|     Variants     |  Scenario 2.2, 2.3  |
-|    Exceptions    |    Scenario 2.4, 2.5    |
+| Actors Involved  |                              Operator                              |
+| :--------------: |    :----------------------------------------------------------:    |
+|   Precondition   |Area of interest must exist; operator must have configuration rights|
+|  Post condition  |    Devices are integrated and transmitting data to the platform    |
+| Nominal Scenario |                            Scenario 2.1                            |
+|     Variants     |                        Scenario 2.2, 2.3                           |
+|    Exceptions    |                        Scenario 2.4, 2.5                           |
 
 ### Scenario 2.1: Manual Device Addition
 
@@ -297,27 +297,27 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 3, UC3: Monitoring a Critical Event
 
-| Actors Involved  |                               Viewer                             |
-| :--------------: | :-------------------------------------------------------------------------: |
-|   Precondition   |             Sensor data must exist for the selected time frame              |
-|  Post condition  |                Report generated and shared with stakeholders                |
-| Nominal Scenario |  Scenario 3.1   |
-|     Variants     | Scenario 3.2 |
-|    Exceptions    |                    Scenario 3.3, 3.4                   |
+| Actors Involved  |                               Viewer                               |
+| :--------------: | :----------------------------------------------------------------: |
+|   Precondition   |         Sensor data must exist for the selected time frame         |
+|  Post condition  |           Report generated and shared with stakeholders            |
+| Nominal Scenario |                            Scenario 3.1                            |
+|     Variants     |                            Scenario 3.2                            |
+|    Exceptions    |                         Scenario 3.3, 3.4                          |
 
 #### Scenario 3.1: Viewer generates and shares environmental report
 
 |  Scenario 3.1  | Viewer compiles and distributes summary report to municipal authorities |
 | :------------: | :-------------------------------------------------------------------: |
-|  Precondition  |        At least 1 monitoring period has completed to view the data      |
-| Post condition |  Report generated and shared with authorized municipal contacts  |
+|  Precondition  |        At least 1 monitoring period has completed to view the data    |
+| Post condition |     Report generated and shared with authorized municipal contacts    |
 |     Step#      |                              Description                              |
 |       1        |                      Viewer logs into GeoControl                      |
 |       2        |                   Selects relevant monitoring zone                    |
 |       3        |           Observes dashboard data (rainfall, soil moisture)           |
-|       4        |             Generates the summary report for needed specifications              |
-|       5        |    Checks the correctness of the desired data    |
-|       6        |    Shares the data with Municipal Authorities in desired format (?)    |
+|       4        |        Generates the summary report for needed specifications         |
+|       5        |                Checks the correctness of the desired data             |
+|       6        |    Shares the data with Municipal Authorities in desired format (?)   |
 
 #### Scenario 3.2: 
   - Different stakeholders (e.g., private firm, university) may receive reports
@@ -332,11 +332,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 | Actors Involved  |                            Viewer                            |
 | :--------------: | :---------------------------------------------------------------------------: |
-|   Precondition   |        System must store historical sensor data for the selected area of interest         |
-|  Post condition  |          Cleaned dataset extracted and used in third-party analysis (?)          |
-| Nominal Scenario | Scenario 4.1 |
-|     Variants     |   Scenario 4.2    |
-|    Exceptions    |                 Scenario 4.3, 4.4                  |
+|   Precondition   |  System must store historical sensor data for the selected area of interest   |
+|  Post condition  |         Cleaned dataset extracted and used in third-party analysis (?)        |
+| Nominal Scenario |                                 Scenario 4.1                                  |
+|     Variants     |                                 Scenario 4.2                                  |
+|    Exceptions    |                              Scenario 4.3, 4.4                                |
 
 #### Scenario 4.1: Exporting historical data
 
@@ -366,9 +366,9 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 | :--------------: | :-------------------------------------------------------------------------: |
 |   Precondition   |             Sensor data must exist for the selected time frame              |
 |  Post condition  |                Report generated and shared with stakeholders                |
-| Nominal Scenario |  Scenario 5.1   |
-|     Variants     | Scenario 5.2 |
-|    Exceptions    |                    Scenario 5.3, 5.4                    |
+| Nominal Scenario |                                Scenario 5.1                                 |
+|     Variants     |                                Scenario 5.2                                 |
+|    Exceptions    |                              Scenario 5.3, 5.4                              |
 
 
 #### Scenario 5.1: Sharing report with stakeholders
@@ -379,7 +379,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 | Post condition |                    Stakeholders receive document                    |
 |     Step#      |                             Description                             |
 |       1        |          Viewer emails report to municipality contact list          |
-|       2        |          Uploads copy to internal “Reports Archive” module          |
+|       2        |          Uploads copy to internal "Reports Archive" module          |
 |       3        |              Logs activity in system for traceability               |
 |       4        |                  Stakeholders acknowledge receipt                   |
 
@@ -394,13 +394,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 6, UC6: Managing User Permissions
 
-|      Actors      |                            Involved Admin                             |
-| :--------------: | :-------------------------------------------------------------------: |
-|   Precondition   |           Admin must have system privileges           |
-|  Post condition  |    Admin CRUD accounts with correct access rights    |
-| Nominal Scenario |   Scenario 6.1    |
-|     Variants     |      Scenario 6.2, 6.3      |
-|    Exceptions    | Scenario 6.4, 6.5 |
+| Actors Involved  |                             Admin                              |
+| :--------------: | :------------------------------------------------------------: |
+|   Precondition   |               Admin must have system privileges                |
+|  Post condition  | User account created or modified with correct access rights    |
+| Nominal Scenario |                          Scenario 6.1                          |
+|     Variants     |                      Scenario 6.2, 6.3                         |
+|    Exceptions    |                      Scenario 6.4, 6.5                         |
 
 #### Scenario 6.1: Adding a new user with limited area of interest access
 
@@ -410,9 +410,9 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 | Post condition | User receives login credentials and access is correctly scoped |
 |     Step#      |                          Description                           |
 |       1        |                   Admin logs into GeoControl                   |
-|       2        |                    Opens “User Management”                     |
+|       2        |                    Opens "User Management"                     |
 |       3        | Creates new user profile with name, email, and role: Operator  |
-|       4        |               Selects area of interest that the user can access                |
+|       4        |       Selects area of interest that the user can access        |
 |       5        |          System sends email with password setup link           |
 
 #### Scenario 6.2: 
@@ -432,10 +432,10 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |      Actors      |                            Viewer                             |
 | :--------------: | :---------------------------------------------------------------------: |
 |   Precondition   |          Sensors are streaming data and accessible to viewers          |
-|  Post condition  |      Anomaly logged and appropriate action taken       |
-| Nominal Scenario | Scenario 7.1 |
-|     Variants     |    Data corrected remotely, anomaly confirmed as real, auto-flagging    |
-|    Exceptions    |             False alarm, analyst overlooks critical anomaly             |
+|  Post condition  |              Anomaly logged and appropriate action taken               |
+| Nominal Scenario |                              Scenario 7.1                              |
+|     Variants     |                           Scenario 7.2, 7.3                            |
+|    Exceptions    |                           Scenario 7.4, 7.5                            |
 
 #### Scenario 7.1: Manual anomaly detection and flagging
 
@@ -444,7 +444,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |  Precondition  |          Sensor data visible on analytics dashboard           |
 | Post condition |        Anomaly flagged and logged into issue tracking         |
 |     Step#      |                          Description                          |
-|       1        |          Viewer logs in and views time-series graph          |
+|       1        |          Viewer logs in and views time-series graph           |
 |       2        |       Notices sharp deviation in humidity sensor values       |
 |       3        |            Checks adjacent sensors for validation             |
 |       4        | Marks the reading as anomalous and flags it for investigation |
@@ -466,11 +466,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 | Actors Involved  |                       Admin, External Consultant                        |
 | :--------------: | :-----------------------------------------------------------------------: |
-|   Precondition   |       External data request has been submitted and requires review (maybe old version was better)       |
+|   Precondition   | External data request has been submitted and requires review (maybe old version was better)|
 |  Post condition  |    Consultant gains temporary access and performs independent analysis    |
-| Nominal Scenario | Scenario 8.1 |
-|     Variants     |             Scenario 8.2, 8.3, 8.4             |
-|    Exceptions    |         Scenario 8.5          |
+| Nominal Scenario |                               Scenario 8.1                                |
+|     Variants     |                          Scenario 8.2, 8.3, 8.4                           |
+|    Exceptions    |                               Scenario 8.5                                |
 
 #### Scenario 8.1: Admin grants temporary access
 
