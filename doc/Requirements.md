@@ -362,30 +362,18 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 5, UC5: Generating and Sharing Periodic Reports
 
-| Actors Involved  |                               Viewer, Analyst                               |
+| Actors Involved  |                               Viewer                             |
 | :--------------: | :-------------------------------------------------------------------------: |
 |   Precondition   |             Sensor data must exist for the selected time frame              |
 |  Post condition  |                Report generated and shared with stakeholders                |
-| Nominal Scenario |  Viewer generates summary report and shares it with municipal authorities   |
-|     Variants     | Different stakeholders (e.g., private firm, university) may receive reports |
-|    Exceptions    |                    Missing data, report generation error                    |
+| Nominal Scenario |  Scenario 5.1   |
+|     Variants     | Scenario 5.2 |
+|    Exceptions    |                    Scenario 5.3, 5.4                    |
 
-#### Scenario 5.1: Creating a PDF report
 
-|  Scenario 5.1  |   Viewer generates quarterly report for protected mountain zone    |
-| :------------: | :----------------------------------------------------------------: |
-|  Precondition  |            Complete sensor data exists for the quarter             |
-| Post condition |                        PDF report exported                         |
-|     Step#      |                            Description                             |
-|       1        |                 Viewer accesses “Reports” section                  |
-|       2        | Chooses zone, date range, and sensor types (humidity, air quality) |
-|       3        |     Platform auto-generates summary graphs and key statistics      |
-|       4        |             Adds notes explaining seasonal variations              |
-|       5        |                   Exports document in PDF format                   |
+#### Scenario 5.1: Sharing report with stakeholders
 
-#### Scenario 5.2: Sharing report with stakeholders
-
-|  Scenario 5.2  | Report is shared with public administration and archived internally |
+|  Scenario 5.1  | Report is shared with public administration and archived internally |
 | :------------: | :-----------------------------------------------------------------: |
 |  Precondition  |                Report file is available in platform                 |
 | Post condition |                    Stakeholders receive document                    |
@@ -394,6 +382,15 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       2        |          Uploads copy to internal “Reports Archive” module          |
 |       3        |              Logs activity in system for traceability               |
 |       4        |                  Stakeholders acknowledge receipt                   |
+
+#### Scenario 5.2: 
+  - Report is shared with administration and archived internally
+
+#### Scenario 5.3: 
+  - Missing data results in incomplete report generation
+
+#### Scenario 5.4:
+  - Report format is incompatible with stakeholder's system (?)
 
 ### Use Case 6, UC6: Managing User Permissions
 
