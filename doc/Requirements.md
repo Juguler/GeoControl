@@ -47,9 +47,8 @@ GeoControl is a software system built for monitoring a wide range of physical an
 
 # Stakeholders
 
-
 |                   Stakeholder Name                   |                                                                     Description                                                                     |
-|:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------:|
+| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
 |                        Admin                         |                            A user with full control over all resources, including users, networks, and system settings.                             |
 |                       Operator                       |                  A user with full control over networks, gateways, and sensors, primarily responsible for adding new measurements.                  |
 |                        Viewer                        |                               A user with limited access, able only to consult and view data without making changes.                                |
@@ -116,7 +115,7 @@ Anna receives a request to create new accounts for a group of technicians assign
 #### Persona 2: Gigio – The Field Operator
 
 **Role:** Operator  
-**Background:** Gigio works for the local governament and is responsible for updating the topology of devices installed in an area (e.g. adding new sensors, replacing gateways), and can also validate a set of measurements collected over time. 
+**Background:** Gigio works for the local governament and is responsible for updating the topology of devices installed in an area (e.g. adding new sensors, replacing gateways), and can also validate a set of measurements collected over time.
 **Goals:** Add and configure the topology of a network of the system by connecting to its gateways and sensors and verify real-time data flow.
 
 ##### Story – Deploying New Sensors After a Landslide
@@ -124,6 +123,7 @@ Anna receives a request to create new accounts for a group of technicians assign
 After a landslide the local governament wants to monitor that area, so requested to the maintanance staff to put some sensors. When the hardware is properly placed Gigio logs into GeoControl, registers the sensors and gateways, and links them to the appropriate network.
 
 ---
+
 #### Persona 3: Franca – A client
 
 **Role:** Viewer
@@ -228,17 +228,17 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 ### Use Case 1, UC1: Configuring a New Network
 
 | Actors Involved  |         Operator         |
-|:----------------:|:------------------------:|
+| :--------------: | :----------------------: |
 |   Precondition   | Operator must be logged  |
 |  Post condition  | A new network is created |
 | Nominal Scenario |       Scenario 1.1       |
 |     Variants     |       Scenario 1.2       |
 |    Exceptions    |  Scenario 1.3, 1.4, 1.5  |
 
-#### Scenario 1.1: 
+#### Scenario 1.1:
 
 |  Scenario 1.1  |                         Operator configures a new network                         |
-|:--------------:|:---------------------------------------------------------------------------------:|
+| :------------: | :-------------------------------------------------------------------------------: |
 |  Precondition  |                            Operator is authenticated.                             |
 | Post condition |                             A new network is created.                             |
 |     Step#      |                                    Description                                    |
@@ -247,17 +247,21 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       3        |                  The operator insert the requested information.                   |
 |       4        | The system checks if the name satisfy rules. If success a new network is created. |
 
-#### Scenario 1.2:  
-  - An admin configures a new network.
+#### Scenario 1.2:
 
-#### Scenario 1.3: 
-  - A viewer tries to create a new network
+- An admin configures a new network.
+
+#### Scenario 1.3:
+
+- A viewer tries to create a new network
 
 #### Scenario 1.4:
-  - The name or the description of the network are not compliant with naming rules
+
+- The name or the description of the network are not compliant with naming rules
 
 #### Scenario 1.5:
-  - Communication error
+
+- Communication error
 
 ### Use Case 2, UC2: Deploying a Sensor and Gateway Network
 
@@ -582,6 +586,318 @@ Operator inserts an invalid MAC address
 
 #### Scenario 11.4:
 Operator inserts an invalid measurement
+
+---
+
+### Use Case 9, UC9: Archiving Inactive Networks (I mean we're not interested in monitoring an area anymore)
+
+| Actors Involved  |             Admin              |
+| :--------------: | :----------------------------: |
+|   Precondition   | A network is no longer active  |
+|  Post condition  | Network is archived and hidden |
+| Nominal Scenario |          Scenario 9.1          |
+|     Variants     |               –                |
+|    Exceptions    |          Scenario 9.2          |
+
+#### Scenario 9.1:
+
+|  Scenario 9.1  |               Admin archives an outdated sensor network                |
+| :------------: | :--------------------------------------------------------------------: |
+|  Precondition  |          Admin is authenticated and viewing network details.           |
+| Post condition |     Network is marked archived and removed from active dashboards.     |
+|     Step#      |                              Description                               |
+|       1        |              Admin selects an inactive network from list               |
+|       2        |            System prompts to confirm archiving the network             |
+|       3        |            Admin confirms and system changes network status            |
+|       4        | Archived network is no longer visible on dashboard but still queryable |
+
+#### Scenario 9.2:
+
+- Archiving fails because some linked devices are still actively transmitting data
+
+---
+
+### Use Case 10, UC10: Reconfiguring Device Settings
+
+| Actors Involved  |             Operator              |
+| :--------------: | :-------------------------------: |
+|   Precondition   |   Device is deployed and online   |
+|  Post condition  | Settings are successfully updated |
+| Nominal Scenario |           Scenario 10.1           |
+|     Variants     |                 –                 |
+|    Exceptions    |           Scenario 10.2           |
+
+#### Scenario 10.1:
+
+| Scenario 10.1  |         Operator adjusts data collection interval         |
+| :------------: | :-------------------------------------------------------: |
+|  Precondition  |      Operator is authenticated and device is online       |
+| Post condition | Device begins operating with new configuration parameters |
+|     Step#      |                        Description                        |
+|       1        |      Operator selects a device from the device list       |
+|       2        |   Operator changes sampling interval from 5 to 15 mins    |
+|       3        |       System sends update to device and confirms it       |
+
+#### Scenario 10.2:
+
+- Configuration update fails because the device is currently unresponsive
+
+---
+
+### Use Case 11, UC11: Reviewing Activity Logs
+
+| Actors Involved  |            Admin            |
+| :--------------: | :-------------------------: |
+|   Precondition   |     System has log data     |
+|  Post condition  | Admin accesses user actions |
+| Nominal Scenario |        Scenario 11.1        |
+|     Variants     |              –              |
+|    Exceptions    |        Scenario 11.2        |
+
+#### Scenario 11.1:
+
+| Scenario 11.1  |        Admin views user activity history        |
+| :------------: | :---------------------------------------------: |
+|  Precondition  |        Admin is logged in and has access        |
+| Post condition |  Admin can see and download user activity data  |
+|     Step#      |                   Description                   |
+|       1        |           Admin opens the log viewer            |
+|       2        | Admin searches for actions from a specific user |
+|       3        |  Admin filters and downloads the log if needed  |
+
+#### Scenario 11.2:
+
+- Log download fails due to incomplete data or corruption
+
+### Use Case 12, UC12: Generating API Token
+
+| Actors Involved  |          Admin          |
+| :--------------: | :---------------------: |
+|   Precondition   | Admin must be logged in |
+|  Post condition  | API token is generated  |
+| Nominal Scenario |      Scenario 12.1      |
+|    Exceptions    |      Scenario 12.2      |
+
+#### Scenario 12.1:
+
+| Scenario 12.1  |   Admin generates a new API token for external integration   |
+| :------------: | :----------------------------------------------------------: |
+|  Precondition  |   Admin is authenticated and has the necessary permissions   |
+| Post condition |   A new API token is generated and can be used externally    |
+|     Step#      |                         Description                          |
+|       1        |      Admin requests the generation of a new API token.       |
+|       2        | The system processes the request and creates a unique token. |
+|       3        |  Admin receives the generated token and stores it securely.  |
+
+#### Scenario 12.2:
+
+- Token generation fails due to an internal error (e.g., system timeout or invalid parameters).
+
+---
+
+### Use Case 13, UC13: Revoking API Token
+
+| Actors Involved  |                    Admin                     |
+| :--------------: | :------------------------------------------: |
+|   Precondition   | Admin must be logged in and token must exist |
+|  Post condition  | The token is invalidated and cannot be used  |
+| Nominal Scenario |                Scenario 13.1                 |
+|    Exceptions    |                Scenario 13.2                 |
+
+#### Scenario 13.1:
+
+| Scenario 13.1  |               Admin revokes an active API token                |
+| :------------: | :------------------------------------------------------------: |
+|  Precondition  |              Admin has the token's ID or details               |
+| Post condition | The token is invalidated and cannot be used in future requests |
+|     Step#      |                          Description                           |
+|       1        |        Admin initiates the revocation of an API token.         |
+|       2        |  The system processes the request and invalidates the token.   |
+|       3        |   Admin is informed that the token is successfully revoked.    |
+
+#### Scenario 13.2:
+
+- Token revocation fails due to an internal issue, such as system failure or network connectivity problems.
+
+---
+
+### Use Case 14, UC14: Refreshing API Token
+
+| Actors Involved  |                             Admin                             |
+| :--------------: | :-----------------------------------------------------------: |
+|   Precondition   | Admin must have an active API token and refresh token enabled |
+|  Post condition  |     The API token is refreshed with a new expiration time     |
+| Nominal Scenario |                         Scenario 14.1                         |
+|    Exceptions    |                         Scenario 14.2                         |
+
+#### Scenario 14.1:
+
+| Scenario 14.1  |                        Admin refreshes an expired API token                        |
+| :------------: | :--------------------------------------------------------------------------------: |
+|  Precondition  |       Admin has a valid refresh token and the current API token has expired        |
+| Post condition |            A new API token is generated with an updated expiration time            |
+|     Step#      |                                    Description                                     |
+|       1        |                     Admin initiates the token refresh request.                     |
+|       2        | The system checks the validity of the refresh token and generates a new API token. |
+|       3        |           Admin receives the refreshed token with a new expiration time.           |
+
+#### Scenario 14.2:
+
+- Token refresh fails due to an issue such as an expired refresh token or a mismatch between the tokens.
+
+---
+
+### Use Case 15, UC15: Authenticating Using Token
+
+| Actors Involved  |                 End User (Client)                 |
+| :--------------: | :-----------------------------------------------: |
+|   Precondition   | Client must possess a valid authentication token  |
+|  Post condition  | Client is granted access to the system's features |
+| Nominal Scenario |                   Scenario 15.1                   |
+|    Exceptions    |                   Scenario 15.2                   |
+
+#### Scenario 15.1:
+
+| Scenario 15.1  |                         Client authenticates using a valid API token                          |
+| :------------: | :-------------------------------------------------------------------------------------------: |
+|  Precondition  |                        Client has a valid API token for authentication                        |
+| Post condition |         The system authenticates the client and grants access to requested resources          |
+|     Step#      |                                          Description                                          |
+|       1        |                 Client sends the API token in the request for authentication.                 |
+|       2        |                 The system validates the token by checking its authenticity.                  |
+|       3        | If valid, the system grants access to the client and provides the requested data or services. |
+
+#### Scenario 15.2:
+
+- Authentication fails due to invalid token (expired, malformed, or tampered token). The system returns an error or prompts the client to reauthenticate.
+
+---
+
+### Use Case 16, UC16: User Authentication
+
+| Actors Involved  |            User            |
+| :--------------: | :------------------------: |
+|   Precondition   | User has valid credentials |
+|  Post condition  |   Bearer token is issued   |
+| Nominal Scenario |       Scenario 16.1        |
+|    Exceptions    |       Scenario 16.2        |
+
+#### Scenario 16.1:
+
+| Scenario 16.1  |        User authenticates and receives a token        |
+| :------------: | :---------------------------------------------------: |
+|  Precondition  |       User provides valid username and password       |
+| Post condition |         A bearer token is issued to the user          |
+|     Step#      |                      Description                      |
+|       1        |            User submits login credentials             |
+|       2        |               System checks credentials               |
+|       3        | System issues a token if authentication is successful |
+
+#### Scenario 16.2:
+
+- Authentication fails due to invalid credentials
+
+---
+
+### Use Case 17, UC17: Retrieving All Users
+
+| Actors Involved  |           Admin           |
+| :--------------: | :-----------------------: |
+|   Precondition   |  Admin is authenticated   |
+|  Post condition  | List of users is returned |
+| Nominal Scenario |       Scenario 17.1       |
+|    Exceptions    |       Scenario 17.2       |
+
+#### Scenario 17.1:
+
+| Scenario 17.1  |    Admin retrieves all users     |
+| :------------: | :------------------------------: |
+|  Precondition  |        Admin is logged in        |
+| Post condition |  System provides list of users   |
+|     Step#      |           Description            |
+|       1        | Admin requests all user records  |
+|       2        | System returns the list of users |
+
+#### Scenario 17.2:
+
+- Action fails due to insufficient permissions
+
+---
+
+### Use Case 18, UC18: Creating a New User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  | A new user is created  |
+| Nominal Scenario |     Scenario 18.1      |
+|    Exceptions    |     Scenario 18.2      |
+
+#### Scenario 18.1:
+
+| Scenario 18.1  |       Admin creates a new user       |
+| :------------: | :----------------------------------: |
+|  Precondition  | Admin provides required user details |
+| Post condition |  A new user is added to the system   |
+|     Step#      |             Description              |
+|       1        |    Admin enters user information     |
+|       2        |  System checks and stores new user   |
+
+#### Scenario 18.2:
+
+- User creation fails due to username already being in use
+
+---
+
+### Use Case 19, UC19: Retrieving a Specific User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  | User info is returned  |
+| Nominal Scenario |     Scenario 19.1      |
+|    Exceptions    |     Scenario 19.2      |
+
+#### Scenario 19.1:
+
+| Scenario 19.1  | Admin views a specific user's details |
+| :------------: | :-----------------------------------: |
+|  Precondition  |    Admin knows the target username    |
+| Post condition |      System returns user details      |
+|     Step#      |              Description              |
+|       1        |  Admin searches for a specific user   |
+|       2        |  System returns the user information  |
+
+#### Scenario 19.2:
+
+- The user is not found in the system
+
+---
+
+### Use Case 20, UC20: Deleting a User
+
+| Actors Involved  |         Admin          |
+| :--------------: | :--------------------: |
+|   Precondition   | Admin is authenticated |
+|  Post condition  |    User is removed     |
+| Nominal Scenario |     Scenario 20.1      |
+|    Exceptions    |     Scenario 20.2      |
+
+#### Scenario 20.1:
+
+| Scenario 20.1  |       Admin deletes a user        |
+| :------------: | :-------------------------------: |
+|  Precondition  |   The user exists in the system   |
+| Post condition |  User is deleted from the system  |
+|     Step#      |            Description            |
+|       1        | Admin requests deletion of a user |
+|       2        |      System removes the user      |
+
+#### Scenario 20.2:
+
+- Deletion fails because the user does not exist
+
+---
 
 # Glossary
 
