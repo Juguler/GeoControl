@@ -397,7 +397,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |      Actors      |                            Involved Admin                             |
 | :--------------: | :-------------------------------------------------------------------: |
 |   Precondition   |           Admin must have system privileges           |
-|  Post condition  |    User account CRUD with correct access rights    |
+|  Post condition  |    Admin CRUD accounts with correct access rights    |
 | Nominal Scenario |   Scenario 6.1    |
 |     Variants     |      Scenario 6.2, 6.3      |
 |    Exceptions    | Scenario 6.4, 6.5 |
