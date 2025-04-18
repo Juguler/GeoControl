@@ -429,11 +429,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 7, UC7: Detecting and Responding to a Data Anomaly
 
-|      Actors      |                            Involved Analyst                             |
+|      Actors      |                            Viewer                             |
 | :--------------: | :---------------------------------------------------------------------: |
-|   Precondition   |          Sensors are streaming data and accessible to analysts          |
-|  Post condition  |      Anomaly logged and corrected (or flagged for further review)       |
-| Nominal Scenario | Analyst notices a spike in sensor values, flags it, and escalates issue |
+|   Precondition   |          Sensors are streaming data and accessible to viewers          |
+|  Post condition  |      Anomaly logged and appropriate action taken       |
+| Nominal Scenario | Scenario 7.1 |
 |     Variants     |    Data corrected remotely, anomaly confirmed as real, auto-flagging    |
 |    Exceptions    |             False alarm, analyst overlooks critical anomaly             |
 
@@ -444,36 +444,23 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |  Precondition  |          Sensor data visible on analytics dashboard           |
 | Post condition |        Anomaly flagged and logged into issue tracking         |
 |     Step#      |                          Description                          |
-|       1        |          Analyst logs in and views time-series graph          |
+|       1        |          Viewer logs in and views time-series graph          |
 |       2        |       Notices sharp deviation in humidity sensor values       |
 |       3        |            Checks adjacent sensors for validation             |
 |       4        | Marks the reading as anomalous and flags it for investigation |
 |       5        |              Enters a report into issue tracker               |
 
-#### Scenario 7.2: Dispatching field team to investigate
+#### Scenario 7.2: 
+  - Maintenance staff is dispatched to investigate and repair faulty sensor
 
-|  Scenario 7.2  |    Faulty sensor inspection initiated by Analyst     |
-| :------------: | :--------------------------------------------------: |
-|  Precondition  |        Anomaly has been flagged and confirmed        |
-| Post condition |             Sensor replaced or repaired              |
-|     Step#      |                     Description                      |
-|       1        |       Analyst notifies maintenance supervisor        |
-|       2        |      Field staff dispatched to sensor location       |
-|       3        | Technicians check hardware and environmental factors |
-|       4        |              Faulty component replaced               |
-|       5        |           Issue closed in tracking system            |
+#### Scenario 7.3: 
+  - System automatically detects faulty situation and generates alert notification (don't know if we can implement it)
 
-#### Scenario 7.3: System-generated alert and auto-flagging
+#### Scenario 7.4: 
+  - False alarm due to temporary environmental condition
 
-|  Scenario 7.3  |      Platform automatically detects outlier and notifies user      |
-| :------------: | :----------------------------------------------------------------: |
-|  Precondition  |                  Alert thresholds are configured                   |
-| Post condition |                    Alert reviewed and validated                    |
-|     Step#      |                            Description                             |
-|       1        |          Sensor data exceeds configured anomaly threshold          |
-|       2        |              Alert generated and visible in dashboard              |
-|       3        |           Analyst receives notification and investigates           |
-|       4        | If valid, data confirmed as extreme event; else flagged as anomaly |
+#### Scenario 7.5:
+  - Critical anomaly is ignored due to system threshold misconfiguration
 
 ### Use Case 8, UC8: External Collaboration and Data Sharing
 
