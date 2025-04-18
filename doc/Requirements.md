@@ -330,13 +330,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 4, UC4: Performing Historical Data Analysis
 
-| Actors Involved  |                            Analyst, Data Scientist                            |
+| Actors Involved  |                            Viewer                            |
 | :--------------: | :---------------------------------------------------------------------------: |
-|   Precondition   |        System must store historical sensor data for the selected zone         |
-|  Post condition  |          Cleaned dataset extracted and used in third-party analysis           |
-| Nominal Scenario | Analyst exports and cleans data, then imports it into external tool for study |
-|     Variants     |   Analysis may involve different sensors (humidity, temperature, pressure)    |
-|    Exceptions    |                 Missing data, corrupted exports, API failure                  |
+|   Precondition   |        System must store historical sensor data for the selected area of interest         |
+|  Post condition  |          Cleaned dataset extracted and used in third-party analysis (?)          |
+| Nominal Scenario | Scenario 4.1 |
+|     Variants     |   Scenario 4.2    |
+|    Exceptions    |                 Scenario 4.3, 4.4                  |
 
 #### Scenario 4.1: Exporting historical data
 
@@ -351,18 +351,14 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       4        |              Filters out failed or missing entries               |
 |       5        |             Downloads cleaned dataset in CSV format              |
 
-#### Scenario 4.2: Data scientist analyzes trends externally
+#### Scenario 4.2: 
+  - Viewer analyzes trends using external tools like Python and statistical libraries
 
-|  Scenario 4.2  |        Data scientist models temperature trends using external tools        |
-| :------------: | :-------------------------------------------------------------------------: |
-|  Precondition  |                        Cleaned dataset is available                         |
-| Post condition |                         Analytical results prepared                         |
-|     Step#      |                                 Description                                 |
-|       1        |               Imports data into Jupyter notebook with Python                |
-|       2        | Uses statistical libraries (e.g., pandas, matplotlib) to visualize patterns |
-|       3        |               Applies regression to detect long-term changes                |
-|       4        |                 Summarizes findings in a scientific report                  |
-|       5        |            Shares insights with GeoControl and funding agencies             |
+#### Scenario 4.3: 
+  - Missing data gaps in the historical record require interpolation
+
+#### Scenario 4.4:
+  - System timeout (or API failure like old version) prevents automated export to external analysis tool
 
 ### Use Case 5, UC5: Generating and Sharing Periodic Reports
 
