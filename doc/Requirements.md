@@ -537,7 +537,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 10.2:
 
-    - Set of users
+    - Admin asks the log activity of a set of users
 
 ###### Scenario 10.3:
 
@@ -567,13 +567,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 11.2
 
-      - CRUD
+      - CRUD operations on the retriven network
 
 ##### Scenario 11.3
-      - Bulk request
+      - Operator asks to retrieve a set of gateways
 
 ##### Scenario 11.4
-      - Wrong inputs
+      - Operator inserts wrong inputs
 
 ### Use Case 12, UC12: Show Statistics
 
@@ -600,10 +600,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 12.2
 
-    - Filtering statistics
+    - Viewer asks to show only specific statistics
 
 ##### Scenario 12.3
-    - Exceptions
+    - Viewer insert wrong inputs
+
+#### Scenario 12.4
+    - Computing error
 
 # Glossary
 ![Glossary](/doc/images/Glossary.png)
