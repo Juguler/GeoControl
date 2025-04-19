@@ -1,10 +1,19 @@
 # Requirements Document - GeoControl
 
 Date: 19-04-2025
+Version: 1.0
 
-| Version number | Change |
-|:--------------:| :----: |
-|       V1       |        |
+| Version number |                    Change                    |
+|:--------------:|:--------------------------------------------:|
+|    V 0.1.0     |            Defined Business Model            |
+|    V 0.1.1     | Defined Stackholders and a first draft of FR |
+|    V 0.1.2     |            Context Diagram and FR            |
+|    V 0.1.3     |              FR, NFR, Glossary               |
+|    V 0.1.4     |                   Glossary                   |
+|    V 0.1.5     |                  Use Cases                   |
+|    V 0.1.6     |        Use Cases and use case diagram        |
+|    V 0.1.7     |                    Review                    |
+|     V 1.0      |                 Final review                 |
 
 # Contents
 
@@ -27,7 +36,7 @@ Date: 19-04-2025
     - [UC2](#use-case-2-uc2-creating-a-new-network)
     - [UC3](#use-case-3-uc3-attach-a-gateway-to-a-network)
     - [UC4](#use-case-4-uc4-managing-a-sensor)
-    - [UC5](#use-case-5-uc5-retriving-measurment-from-a-sensor)
+    - [UC5](#use-case-5-uc5-retrieving-measurement-from-a-sensor)
     - [UC6](#use-case-6-uc6-an-admin-manages-a-user)
     - [UC7](#use-case-7-uc7-login)
     - [UC8](#use-case-8-uc8-logout)
@@ -50,7 +59,7 @@ GeoControl is a software system built for monitoring a wide range of physical an
 # Stakeholders
 
 |                   Stakeholder Name                   |                                                                     Description                                                                     |
-|:----------------------------------------------------:| :-------------------------------------------------------------------------------------------------------------------------------------------------: |
+|:----------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------:|
 |                        Admin                         |                            A user with full control over all resources, including users, networks, and system settings.                             |
 |                       Operator                       |                  A user with full control over networks, gateways, and sensors, primarily responsible for adding new measurements.                  |
 |                        Viewer                        |                               A user with limited access, able only to consult and view data without making changes.                                |
@@ -58,16 +67,15 @@ GeoControl is a software system built for monitoring a wide range of physical an
 |                       Gateway                        |     A physical device that connects to sensors, uniquely identified on a network, and converts their analog measurements into digital signals.      |
 |                        Sensor                        | Physical devices, each uniquely identified, that measure physical quantities at regular intervals, but require a gateway to connect to the network. |
 |                    Developer Team                    |                                 A group of individuals responsible for developing and maintaining the application.                                  |
-|                    Database Host                     |                                         An external system that manages the database for the web platform.                                          |
 |                  Maintenance Staff                   |                      A team responsible for installing, configuring, and maintaining sensors and gateways in designated areas.                      |
 |                 Advertisement System                 |                                      An external system used to promote the web platform to private entities.                                       |
 |                     Sales Staff                      |                            A team responsible for managing contracts and relationships with public and private entities.                            |
 | Union of Mountain Communities of the Piedmont Region |                                            The commissioning organization or authority for the project.                                             |
 |             Public and Private Entities              |                  The primary clients (both public and private organizations) who use the web platform for monitoring and analysis.                  |
 |                      Suppliers                       |                                  External companies that provide sensors, gateways, and other necessary hardware.                                   |
-|                         Zone                         | A defined geographical area or building that an entity wishes to monitor for internal parameters (e.g., temperature) and conduct related analyses.  |
+|                         Area                         | A defined geographical area or building that an entity wishes to monitor for internal parameters (e.g., temperature) and conduct related analyses.  |
 |                     Measurements                     |                           A collection of data points from a particular sensor, capturing physical quantities over time.                            |
-|                Statistics Analytical                 |                                  insights derived from a collection of measurements for a specific area or sensor.                                  |
+|                 Statistics Analytics                 |                                  Insights derived from a collection of measurements for a specific area or sensor.                                  |
 
 # Context Diagram and interfaces
 
@@ -78,12 +86,12 @@ GeoControl is a software system built for monitoring a wide range of physical an
 ## Interfaces
 
 |  Actor   | Logical Interface | Physical Interface |
-|:--------:|:-----------------:| :----------------: |
+|:--------:|:-----------------:|:------------------:|
 |  Admin   |        GUI        |         PC         |
 | Operator |        GUI        |         PC         |
 |  Viewer  |        GUI        |         PC         |
-| Gateway  |         -         |  Serial Interface  |
-| Sensors  |         -         |  Serial Interface  |
+| Gateway  |   ManageGateway   |  Serial Interface  |
+| Sensors  |   ManageSensor    |  Serial Interface  |
 
 # Stories and personas
 
@@ -160,10 +168,10 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |  FR5.2  |                   Sends measured values to assigned gateway via a serial connection                   |
 | **FR6** |                                        **Manage Measurements**                                        |
 |  FR6.1  |               Convert timestamps from the sensor’s local timezone to UTC and vice versa               |
-|  FR6.2  |                                Manual insertion a set of measurements                                 |
-|  FR6.3  |                                   Retrieve measurments of a gateway                                   |
-|  FR6.4  |                                   Retrieve measurments of a network                                   |
-|  FR6.5  |                                   Retrieve measurments of a sensor                                    |
+|  FR6.2  |                               Manual insertion of a set of measurements                               |
+|  FR6.3  |                                   Retrieve measurement of a gateway                                   |
+|  FR6.4  |                                   Retrieve measurement of a network                                   |
+|  FR6.5  |                                   Retrieve measurement of a sensor                                    |
 | **FR7** |                                       **Statistical Analysis**                                        |
 |  FR7.1  |                         Include start and end timestamps in analysis results                          |
 |  FR7.2  |                Compute the mean (μ) of sensor measurements over the selected time span                |
@@ -213,20 +221,20 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ### Use Case 1, UC1: Managing a Network
 
-| Actors Involved  |                  Operator                   |
-|:----------------:|:-------------------------------------------:|
-|   Precondition   |           Operator must be logged           |
-|  Post condition  | The requested network is correctly retrived |
-| Nominal Scenario |                Scenario 1.1                 |
-|     Variants     |                      -                      |
-|    Exceptions    |                Scenario 1.2                 |
+| Actors Involved  |                   Operator                    |
+|:----------------:|:---------------------------------------------:|
+|   Precondition   |           Operator must be logged.            |
+|  Post condition  | The requested network is correctly retrieved. |
+| Nominal Scenario |                 Scenario 1.1                  |
+|     Variants     |                       -                       |
+|    Exceptions    |                 Scenario 1.2                  |
 
 ##### Scenario 1.1:
 
 |  Scenario 1.1  |              Operator requires a  network               |
 |:--------------:|:-------------------------------------------------------:|
 |  Precondition  |               Operator is authenticated.                |
-| Post condition |      The requested network is correctly retrived.       |
+| Post condition |      The requested network is correctly retrieved.      |
 |     Step#      |                       Description                       |
 |       1        | The operator asks to the system to retrieve a network.  |
 |       2        |      The system requires the name of the network.       |
@@ -239,7 +247,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 ### Use Case 2, UC2: Creating a New Network
 
 | Actors Involved  |         Operator         |
-| :--------------: |:------------------------:|
+|:----------------:|:------------------------:|
 |   Precondition   | Operator must be logged  |
 |  Post condition  | A new network is created |
 | Nominal Scenario |       Scenario 2.1       |
@@ -249,11 +257,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 ##### Scenario 2.1:
 
 |  Scenario 2.1  |                         Operator configures a new network                         |
-|:--------------:| :-------------------------------------------------------------------------------: |
+|:--------------:|:---------------------------------------------------------------------------------:|
 |  Precondition  |                            Operator is authenticated.                             |
 | Post condition |                             A new network is created.                             |
 |     Step#      |                                    Description                                    |
-|       1        |             The operator asks to the system to create a new network,              |
+|       1        |             The operator asks to the system to create a new network.              |
 |       2        |                   The system requires a name and a description.                   |
 |       3        |                  The operator insert the requested information.                   |
 |       4        | The system checks if the name satisfy rules. If success a new network is created. |
@@ -264,19 +272,19 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 2.3:
 
-    - A viewer tries to create a new network
+    - A viewer tries to create a new network.
 
 ##### Scenario 2.4:
 
-    - The name or the description of the network are not compliant with naming rules
+    - The name or the description of the network are not compliant with naming rules.
 
 ##### Scenario 2.5:
 
-    - Communication error
+    - Communication error.
 
 ### Use Case 3, UC3: Attach a gateway to a network
 | Actors Involved  |                                                       Operator                                                        |
-| :--------------: |:---------------------------------------------------------------------------------------------------------------------:|
+|:----------------:|:---------------------------------------------------------------------------------------------------------------------:|
 |   Precondition   | A network must exist; operator has logged in; gateway already deployed in the territory and inserted into the system. |
 |  Post condition  |                                       A new gateway is attached to the network                                        |
 | Nominal Scenario |                                                     Scenario 3.1                                                      |
@@ -295,14 +303,14 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       4        |                                             System checks. If ok attached                                             |
 
 ##### Scenario 3.2: 
-    - Attach multiple gateways to the same network
+    - Attach multiple gateways to the same network.
 ##### Scenario 3.3:
-    - Wrong inputs
+    - Wrong inputs.
 
 ### Use Case 4, UC4: Managing a Sensor
 
 | Actors Involved  |                           Operator                            |
-| :--------------: |:-------------------------------------------------------------:|
+|:----------------:|:-------------------------------------------------------------:|
 |   Precondition   | A network must exist; operator must have configuration rights |
 |  Post condition  | Devices are integrated and transmitting data to the platform  |
 | Nominal Scenario |                         Scenario 4.1                          |
@@ -312,7 +320,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 #### Scenario 4.1:
     - Manual Device Addition
 
-|  Scenario 4.1  |                           |
+|  Scenario 4.1  |                                                                                |
 |:--------------:|:------------------------------------------------------------------------------:|
 |  Precondition  |                Devices are physically installed and powered on                 |
 | Post condition |             Devices registered and communicating with the gateway              |
@@ -328,27 +336,27 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
      - A set of sensors is connected to the same gateway at once.
 
 #### Scenario 4.3
-     - Change newtork
+     - Change network.
 
 #### Scenario 4.4
-    - Change gateway
+    - Change gateway.
   
 ##### Scenario 4.5:
-     - Connection timeout during device registration process
+     - Connection timeout during device registration process.
 
 ##### Scenario 4.6:
-    - Gateway lost the internet connection during device configuration
+    - Gateway lost the internet connection during device configuration.
 
 ##### Scenario 4.7:
-    - The Network does not exists.
+    - The network does not exists.
 
 ##### Scenario 4.8:
-    - The Gateway does not exists.
+    - The gateway does not exists.
 ##### Scenario 4.9:
     - The informations about the sensor are not correct.
 
 
-### Use Case 5, UC5: Retriving Measurment from a Sensor
+### Use Case 5, UC5: Retrieving Measurement from a Sensor
 
 | Actors Involved  |                                   Viewer                                   |
 |:----------------:|:--------------------------------------------------------------------------:|
@@ -359,28 +367,28 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |    Exceptions    |                           Scenario 5.4, 5.5, 5.6                           |
 
 ##### Scenario 5.1:
-     - Retriving Last Measurment from a Sensor
+     - Retriving Last Measurement from a sensor.
 
-|  Scenario 5.1  |                                                                                     |
-|:--------------:|:-----------------------------------------------------------------------------------:|
-|  Precondition  |              Sensors have been operating, the viewer is already logged              |
-| Post condition |                      Data exported and saved in usable format                       |
-|     Step#      |                                     Description                                     |
-|       1        |                     The viewer asks to retrive the last measure                     |
-|       2        |              The system asks to identify network, gateway and sensor.               |
-|       3        |                              The viewer inserts them.                               |
-|       4        | The system checks the inputs, if ok the last measurment of that sensor is retrived. |
+|  Scenario 5.1  |                                                                                      |
+|:--------------:|:------------------------------------------------------------------------------------:|
+|  Precondition  |              Sensors have been operating, the viewer is already logged               |
+| Post condition |                       Data exported and saved in usable format                       |
+|     Step#      |                                     Description                                      |
+|       1        |                     The viewer asks to retrieve the last measure                     |
+|       2        |               The system asks to identify network, gateway and sensor.               |
+|       3        |                               The viewer inserts them.                               |
+|       4        | The system checks the inputs, if ok the last measurement of that sensor is retrived. |
 
 ##### Scenario 5.2: 
-    - Viewer requires a set of measurments from a sensor in range of time
+    - Viewer requires a set of measurements from a sensor in range of time.
 
 ##### Scenario 5.3: 
-    - Viewer requires a set of measurments from a set of sensors placed in the same network in range of time
+    - Viewer requires a set of measurements from a set of sensors placed in the same network in range of time.
 ##### Scenario 5.4:
-     - The server does not respond
+     - The server does not respond.
 
 ##### Scenario 5.5:
-     - The viewer has inserted wrong inputs
+     - The viewer has inserted wrong inputs.
 
 ##### Scenario 5.6:
     - A measurment is missing.
@@ -409,19 +417,19 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       4        |                 System sends email to the new user with password setup link                  |
 
 ##### Scenario 6.2: 
-     - Admin updates an existing user's permissions due to role change
+     - Admin updates an existing user's permissions due to role change.
 
 ##### Scenario 6.3: 
-     - Admin revokes access for a departing employee
+     - Admin revokes access for a departing employee.
 
 ##### Scenario 6.4: 
-     - Email delivery failure prevents user from registering
+     - Email delivery failure prevents user from registering.
 
 ##### Scenario 6.5:
-     - User already created
+     - User already created.
 
 ##### Scenario 6.6:
-      - Wrong inputs
+      - Wrong inputs.
 
 ### Use Case 7, UC7: Login
 
@@ -446,10 +454,10 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |       4        | System checks username and password. If Ok notify success |
 
 ##### Scenario 7.2:
-    - User insert a wrong username
+    - User insert a wrong username.
 
 ##### Scenario 7.3:
-    - User insert a wrong password
+    - User insert a wrong password.
 
 ##### Scenario 7.4:
     - User forgot password, recover password procedure.
@@ -484,7 +492,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |    Exceptions    |         9.3, 9.4, 9.5         |
 
 ##### Scenario 9.1: 
-     - Operator inserts one measurement for one sensor
+     - Operator inserts one measurement for one sensor.
 
 |  Scenario 9.1  |                                                                                       |
 |:--------------:|:-------------------------------------------------------------------------------------:|
@@ -502,13 +510,13 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
      - Operator inserts different measurements for different sensors belonging to the same network and gateway at the same time.
 
 ##### Scenario 9.3:
-    - Operator inserts an invalid input
+    - Operator inserts an invalid input.
 
 ##### Scenario 9.4:
-    - Operator inserts an invalid measurement
+    - Operator inserts an invalid measurement.
 
 ##### Scenario 9.5:
-    - Server does not respond
+    - Server does not respond.
 
 ---
 
@@ -523,7 +531,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 |    Exceptions    |              Scenario 10.3               |
 
 ##### Scenario 10.1: 
-      - Admin views user activity history
+      - Admin views user activity history.
 
 | Scenario 10.1  |                                                              |
 |:--------------:|:------------------------------------------------------------:|
@@ -537,11 +545,11 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 10.2:
 
-    - Admin asks the log activity of a set of users
+    - Admin asks the log activity of a set of users.
 
 ###### Scenario 10.3:
 
-    - Log download fails due to incomplete data or corruption
+    - Log download fails due to incomplete data or corruption.
 
 ### Use Case 11, UC11: Manage Gateway
 
@@ -567,30 +575,30 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 11.2
 
-      - CRUD operations on the retriven network
+      - CRUD operations on the retrieve network.
 
 ##### Scenario 11.3
-      - Operator asks to retrieve a set of gateways
+      - Operator asks to retrieve a set of gateways.
 
 ##### Scenario 11.4
-      - Operator inserts wrong inputs
+      - Operator inserts wrong inputs.
 
 ### Use Case 12, UC12: Show Statistics
 
-| Actors Involved  |              Viewer               |
-|:----------------:|:---------------------------------:|
-|   Precondition   |       Viewer must be logged       |
-|  Post condition  | The requested statitics are shown |
-| Nominal Scenario |           Scenario 12.1           |
-|     Variants     |           Scenario 12.2           |
-|    Exceptions    |        Scenario 12.3, 12.4        |
+| Actors Involved  |               Viewer               |
+|:----------------:|:----------------------------------:|
+|   Precondition   |       Viewer must be logged        |
+|  Post condition  | The requested statistics are shown |
+| Nominal Scenario |           Scenario 12.1            |
+|     Variants     |           Scenario 12.2            |
+|    Exceptions    |        Scenario 12.3, 12.4         |
 
 ##### Scenario 12.1
 
 | Scenario 12.1  |               Viewer requires to view some statitics                |
 |:--------------:|:-------------------------------------------------------------------:|
 |  Precondition  |                      Viewer is authenticated.                       |
-| Post condition |                 The requested statitics are shown.                  |
+| Post condition |                 The requested statistics are shown.                 |
 |     Step#      |                             Description                             |
 |       1        |      The operator asks to the system to show some statistics.       |
 |       2        | The system requires network, gateways, sensors and a range of time. |
@@ -600,27 +608,27 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ##### Scenario 12.2
 
-    - Viewer asks to show only specific statistics
+    - Viewer asks to show only specific statistics.
 
 ##### Scenario 12.3
-    - Viewer insert wrong inputs
+    - Viewer insert wrong inputs.
 
 #### Scenario 12.4
-    - Computing error
+    - Computing error.
 
 # Glossary
 ![Glossary](/doc/images/Glossary.png)
 
 - Authentication: Issued by the system, it will be included in Authorization header of subsequent requests.
-- Viewer: A user who wants to use the GeoControl application in order to retrive some informations, like statistical analysis, about a particular zone of interest like a building or a geographical area.
-- Operator: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, or wants to validate a set of measures
-- Admin: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, validate a set of measures or manage other users
-- Network: A logical representation of a set of gateways belonging to the same zone of interest
-- Digital Measurment: The digital measure, with a UTC format timestamp, produced by a gateway
-- Gateway: A physical device  to whom are attached different sensors, deals with the analog to digital conversion of their measurments and transmit them over a network
-- Analog Measure: The analog measure, with a local format timestamp, produced by a sensor 
-- Sensor: A physical device able to make a particular measure
-- Stats: Statistical analysis computed about on a collection of digital measurment belonging to the same network.
+- Viewer: A user who wants to use the GeoControl application in order to retrieve some information, like statistical analysis, about a particular area of interest like a building or a geographical area.
+- Operator: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, or wants to insert a set of measures.
+- Admin: A user who wants to use the GeoControl application in order to apport some changes, regarding networks. gateways or sensors, insert a set of measures or manage other users.
+- Network: A logical representation of a set of gateways belonging to the same area of interest.
+- Digital Measurement: The digital measure, with a UTC format timestamp, produced by a gateway.
+- Gateway: A physical device  to whom are attached different sensors, deals with the analog to digital conversion of their measurements and transmit them over a network.
+- Analog Measure: The analog measure, with a local format timestamp, produced by a sensor. 
+- Sensor: A physical device able to make a particular measure.
+- Stats: Statistical analysis computed about on a collection of digital measurement belonging to the same network.
 - Area: a geographical area or a building which is monitored trough sensors.
 - User: a physical person who is interested in using GeoControl.
 # System Design
