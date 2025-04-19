@@ -129,79 +129,76 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ## Functional Requirements
 
-|   ID    |                                 Description                                  |
-| :-----: | :--------------------------------------------------------------------------: |
-| **FR1** |                               **Manage Users**                               |
-|  FR1.1  |                   CRUD (create, read, update, delete) user                   |
-|  FR1.2  |                  Change user's role (admin/viewer/operator)                  |
-|  FR1.3  |                            Log all users activity                            |
-|  FR1.4  |                                  Block user                                  |
-| **FR2** |                              **Authentication**                              |
-|  FR2.1  |                                   Sign Up                                    |
-|  FR2.2  |                                    Log In                                    |
-|  FR2.3  |                                   Log Out                                    |
-|  FR2.4  |                               Change password                                |
-|  FR2.5  |                  CRUD (create, read, update, delete) token                   |
-| **FR3** |                  **Manage networks, gateways and sensors**                   |
-|  FR3.1  |                 CRUD (create, read, update, delete) network                  |
-|  FR3.2  |                 CRUD (create, read, update, delete) gateway                  |
-|  FR3.3  |                  CRUD (create, read, update, delete) sensor                  |
-|  FR3.4  |                        Connect a gateway to a network                        |
-|  FR3.5  |                      Disconnect a gateway from network                       |
-|  FR3.6  |                        Connect a sensor to a gateway                         |
-|  FR3.7  |                      Disconnect a sensor from a gateway                      |
-| **FR4** |                          **Network Communication**                           |
-|  FR4.1  |                 Transmit measurements from gateway to server                 |
-| **FR5** |                          **Gateway Functionality**                           |
-|  FR5.1  |          Receives data from connected sensors via serial interfaces          |
-|  FR5.2  |        Digitally converts sensor data (if analog) before transmission        |
-|  FR5.3  |   Sends timestamped measurements to the GeoControl server over the network   |
-| **FR6** |                          **Sensors Functionality**                           |
-|  FR6.1  |                     Takes a measurement every 10 minutes                     |
-|  FR6.2  |      Sends measured values to assigned gateway via a serial connection       |
-| **FR7** |                           **Manage Measurements**                            |
-|  FR7.1  | Record measurements from sensors and associate them with the correct gateway |
-|  FR7.2  |             Store measurement values along with their timestamps             |
-|  FR7.3  |  Convert timestamps from the sensor’s local timezone to UTC and vice versa   |
-|  FR7.4  |               CRUD (create, read, update, delete) measurement                |
-|  FR7.5  |                        Validate a set of measurements                        |
-| **FR8** |                           **Statistical Analysis**                           |
-|  FR8.1  |                  Perform statistical analysis on a dataset                   |
-|  FR8.2  |             Include start and end timestamps in analysis results             |
-|  FR8.3  |   Compute the mean (μ) of sensor measurements over the selected time span    |
-|  FR8.4  |               Compute the variance (σ²) of sensor measurements               |
-|  FR8.5  |                      Compute upper and lower thresholds                      |
-|  FR8.6  |           Identify outlier values that exceed computed thresholds            |
-|  FR8.7  |                         Flag outliers in the dataset                         |
-|  FR8.8  |             Retrieve statistics for a selected group of sensors              |
+|   ID    |                                              Description                                              |
+|:-------:|:-----------------------------------------------------------------------------------------------------:|
+| **FR1** |                                           **Manage Users**                                            |
+|  FR1.1  |                               CRUD (create, read, update, delete) user                                |
+|  FR1.2  |                              Change user's role (admin/viewer/operator)                               |
+|  FR1.3  |                                        Log all users activity                                         |
+|  FR1.4  |                               CRUD (create, read, update, delete) token                               |
+| **FR2** |                                          **Authentication**                                           |
+|  FR2.1  |                                                Log In                                                 |
+|  FR2.2  |                                                Log Out                                                |
+|  FR2.3  |                                            Change password                                            |
+|  FR2.4  |                                          Recover credentials                                          |
+|  FR2.5  |                        Attach token to subsequential requests of a logged user                        |
+| **FR3** |                               **Manage networks, gateways and sensors**                               |
+|  FR3.1  |                              CRUD (create, read, update, delete) network                              |
+|  FR3.2  |                              CRUD (create, read, update, delete) gateway                              |
+|  FR3.3  |                              CRUD (create, read, update, delete) sensor                               |
+|  FR3.4  |                                     Attach a gateway to a network                                     |
+|  FR3.5  |                                     Detach a gateway from network                                     |
+|  FR3.6  |                                     Attach a sensor to a gateway                                      |
+|  FR3.7  |                                    Detach a sensor from a gateway                                     |
+| **FR4** |                                       **Gateway Functionality**                                       |
+|  FR4.1  |                      Receives data from connected sensors via serial interfaces                       |
+|  FR4.2  |                    Digitally converts sensor data (if analog) before transmission                     |
+|  FR4.3  |               Sends timestamped measurements to the GeoControl server over the network                |
+|  FR4.4  | Record measurements from sensors and associate them with the correct gateway and with their timestamp |
+| **FR5** |                                       **Sensors Functionality**                                       |
+|  FR5.1  |                                 Takes a measurement every 10 minutes                                  |
+|  FR5.2  |                   Sends measured values to assigned gateway via a serial connection                   |
+| **FR6** |                                        **Manage Measurements**                                        |
+|  FR6.1  |               Convert timestamps from the sensor’s local timezone to UTC and vice versa               |
+|  FR6.2  |                                Manual insertion a set of measurements                                 |
+|  FR6.3  |                                   Retrieve measurments of a gateway                                   |
+|  FR6.4  |                                   Retrieve measurments of a network                                   |
+|  FR6.5  |                                   Retrieve measurments of a sensor                                    |
+| **FR7** |                                       **Statistical Analysis**                                        |
+|  FR7.1  |                         Include start and end timestamps in analysis results                          |
+|  FR7.2  |                Compute the mean (μ) of sensor measurements over the selected time span                |
+|  FR7.3  |                           Compute the variance (σ²) of sensor measurements                            |
+|  FR7.4  |                                  Compute upper and lower thresholds                                   |
+|  FR7.5  |                        Identify outlier values that exceed computed thresholds                        |
+|  FR7.6  |                                     Flag outliers in the dataset                                      |
+|  FR7.7  |                          Retrieve statistics for a selected group of sensors                          |
 
 ## Table of Rights
 
-| ID  | Name                                  | Admin |     Operator      |      Viewer       | Gateways | Sensors |
-|:---:|:--------------------------------------|:-----:|:-----------------:|:-----------------:|:--------:|:-------:|
-| FR1 | Manage Users                          |   Y   |         N         |         N         |    –     |    –    |
-| FR2 | Authentication                        |   Y   | Login/Logout only | Login/Logout only |    –     |    –    |
-| FR3 | Manage networks, gateways and sensors |   Y   |         Y         |         N         |    –     |    –    |
-| FR4 | Network Communication                 |   –   |         –         |         –         |    –     |    –    |
-| FR5 | Gateway Functionality                 |   –   |         –         |         –         |    Y     |    –    |
-| FR6 | Sensor Functionality                  |   –   |         –         |         –         |    –     |    Y    |
-| FR7 | Manage Measurement                    |   Y   |         Y         |         N         |    –     |    –    |
-| FR8 | Statistical Analysis                  |   Y   |         Y         |     View only     |    –     |    –    |
+| ID  | Name                                  |             Admin              |            Operator            |         Viewer         | Gateways | Sensors |
+|:---:|:--------------------------------------|:------------------------------:|:------------------------------:|:----------------------:|:--------:|:-------:|
+| FR1 | Manage Users                          |               Y                |               N                |           N            |    N     |    N    |
+| FR2 | Authentication                        |               Y                |               Y                |           Y            |    N     |    N    |
+| FR3 | Manage networks, gateways and sensors |               Y                |               Y                |           N            |    N     |    N    |
+| FR4 | Gateway Functionality                 |               N                |               N                |           N            |    Y     |    N    |
+| FR5 | Sensor Functionality                  |               N                |               N                |           N            |    N     |    Y    |
+| FR6 | Manage Measurement                    | FR 6.2, FR 6.3, FR 6.4, FR 6.5 | FR 6.2, FR 6.3, FR 6.4, FR 6.5 | FR 6.3, FR 6.4, FR 6.5 |    N     |    N    |
+| FR7 | Statistical Analysis                  |             FR 7.7             |             FR 7.7             |         FR 7.7         |    N     |    N    |
 
 ## Non Functional Requirements
 
 |  ID   |      Type       | Description                                                                                                                                  |       Refers to       |
-| :---: | :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------: |
-| NFR1  |   Reliability   | No more than six measurements per sensor per year may be lost.                                                                               |       FR6, FR7        |
+|:-----:|:---------------:|:---------------------------------------------------------------------------------------------------------------------------------------------|:---------------------:|
+| NFR1  |   Reliability   | No more than six measurements per sensor per year may be lost.                                                                               |     FR5, FR6, FR7     |
 | NFR2  |   Reliability   | Each sensor must function for at least 5 years without component failure under normal usage.                                                 |    Hardware design    |
 | NFR3  |   Reliability   | System (server) availability of at least 99.99% annually.                                                                                    | All system operations |
 | NFR4  |    Security     | Only Admin users can access or modify other users' data or roles.                                                                            |       FR1, FR2        |
-| NFR5  |    Security     | Each user can only access and modify their own personal information.                                                                         |         FR2.4         |
-| NFR6  |    Security     | The system must prevent unauthorized access and block malicious behavior (e.g., brute-force login attempts, token abuse).                    |     FR2.2, FR2.5      |
-| NFR7  |    Usability    | For experienced users (PC users for >1 year), time to access the system and retrieve statistical analysis for a network must be < 7 minutes. |          FR8          |
+| NFR5  |    Security     | Each user can only access and modify their own personal information.                                                                         |         FR2.3         |
+| NFR6  |    Security     | The system must prevent unauthorized access and block malicious behavior (e.g., brute-force login attempts, token abuse).                    |     FR2.1, FR2.4      |
+| NFR7  |    Usability    | For experienced users (PC users for >1 year), time to access the system and retrieve statistical analysis for a network must be < 7 minutes. |         FR7.7         |
 | NFR8  |    Usability    | User satisfaction (via post-deployment survey) must average at least 4 out of 5 with a minimum of 20 respondents.                            |  General system use   |
-| NFR9  |   Efficiency    | Response time for standard operations (CRUD, login, browsing) should be < 0.5 seconds, except for heavy analytics or batch operations.       |        FR1–FR8        |
-| NFR10 |   Efficiency    | Statistical analysis processes must complete within 30 seconds for datasets under 1 million records.                                         |          FR8          |
+| NFR9  |   Efficiency    | Response time for standard operations (CRUD, login, browsing) should be < 0.5 seconds, except for heavy analytics or batch operations.       |        FR1–FR7        |
+| NFR10 |   Efficiency    | Statistical analysis processes must complete within 30 seconds for datasets under 1 million records.                                         |          FR7          |
 | NFR11 |   Portability   | The system must be deployable on Linux and Windows servers, and compatible with major web browsers (Chrome, Firefox, Edge).                  |      Deployment       |
 | NFR12 | Maintainability | The system should support modular updates with minimal downtime (< 1 hour) and clear documentation for maintainers.                          |    System updates     |
 | NFR13 | Maintainability | Codebase must be documented to allow onboarding of a new developer within 1 week.                                                            |      Development      |
