@@ -214,8 +214,7 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
 
 ## Use cases
 
-### Use Case 1, UC1: 
-    - Managing a Network
+### Use Case 1, UC1: Managing a Network
 
 | Actors Involved  |                  Operator                   |
 |:----------------:|:-------------------------------------------:|
@@ -548,7 +547,66 @@ Franca uses the statistical analysis module to download 3 years’ worth of sens
     - Log download fails due to incomplete data or corruption
 
 ### Use Case 11, UC11: Manage Gateway
+
+| Actors Involved  |                  Operator                   |
+|:----------------:|:-------------------------------------------:|
+|   Precondition   |           Operator must be logged           |
+|  Post condition  | The requested gateway is correctly retrived |
+| Nominal Scenario |                Scenario 11.1                |
+|     Variants     |                Scenario 11.2                |
+|    Exceptions    |             Scenario 11.3, 11.4             |
+
+##### Scenario 11.1:
+
+| Scenario 11.1  |               Operator requires a gateway                |
+|:--------------:|:--------------------------------------------------------:|
+|  Precondition  |                Operator is authenticated.                |
+| Post condition |       The requested gateway is correctly retrived.       |
+|     Step#      |                       Description                        |
+|       1        |  The operator asks to the system to retrieve a gateway.  |
+|       2        |       The system requires the name of the gateway.       |
+|       3        |      The operator insert the requested information.      |
+|       4        | The system checks. If success a new network is retrived. |
+
+##### Scenario 11.2
+
+      - CRUD
+
+##### Scenario 11.3
+      - Bulk request
+
+##### Scenario 11.4
+      - Wrong inputs
+
 ### Use Case 12, UC12: Show Statistics
+
+| Actors Involved  |              Viewer               |
+|:----------------:|:---------------------------------:|
+|   Precondition   |       Viewer must be logged       |
+|  Post condition  | The requested statitics are shown |
+| Nominal Scenario |           Scenario 12.1           |
+|     Variants     |           Scenario 12.2           |
+|    Exceptions    |        Scenario 12.3, 12.4        |
+
+##### Scenario 12.1
+
+| Scenario 12.1  |               Viewer requires to view some statitics                |
+|:--------------:|:-------------------------------------------------------------------:|
+|  Precondition  |                      Viewer is authenticated.                       |
+| Post condition |                 The requested statitics are shown.                  |
+|     Step#      |                             Description                             |
+|       1        |      The operator asks to the system to show some statistics.       |
+|       2        | The system requires network, gateways, sensors and a range of time. |
+|       3        |           The operator insert the requested information.            |
+|       4        |          The system checks. If success starts to compute.           |
+|       5        |           If computed successly the statistics are shown.           |
+
+##### Scenario 12.2
+
+    - Filtering statistics
+
+##### Scenario 12.3
+    - Exceptions
 
 # Glossary
 ![Glossary](/doc/images/Glossary.png)
