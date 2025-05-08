@@ -30,4 +30,13 @@ app.use(CONFIG.ROUTES.V1_SENSORS, sensorRouter);
 app.use(measurementRouter);
 
 //This must always be the last middleware added
-app.use(errorHandler);
+app.use(errorHandler); //this is a middleware
+//another middleware to be developed-> the one to manage the format of the measurments
+//but this is done with SWAGGER DATA VALIDATION
+
+//this is the entry point of the backend
+//we are using the express framework
+
+//routes = endpoint
+
+//all the routes are already defined

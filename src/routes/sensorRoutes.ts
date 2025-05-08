@@ -2,11 +2,13 @@ import AppError from "@models/errors/AppError";
 import { Router } from "express";
 
 const router = Router({ mergeParams: true });
+//mergeParams allows to use parameters and mergeit with the en dpoints?
 
 // Get all sensors (Any authenticated user)
 router.get("", (req, res, next) => {
   throw new AppError("Method not implemented", 500);
 });
+
 
 // Create a new sensor (Admin & Operator)
 router.post("", (req, res, next) => {

@@ -21,3 +21,5 @@ export async function deleteUser(username: string): Promise<void> {
   const userRepo = new UserRepository();
   await userRepo.deleteUser(username);
 }
+
+//the controller uses the repository or the services

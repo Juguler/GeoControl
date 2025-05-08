@@ -1,11 +1,18 @@
 import AppError from "@models/errors/AppError";
 import { Router } from "express";
+import {getAllNetworks} from "@controllers/networkController";
+import {authenticateUser} from "@middlewares/authMiddleware";
+import {UserType} from "@models/UserType";
 
 const router = Router();
 
 // Get all networks (Any authenticated user)
-router.get("", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.get("",authenticateUser([UserType.Operator, UserType.Viewer, UserType.Admin]), async (req, res, next) => {
+  try{
+    res.status(200).json(await getAllNetworks())
+  } catch (error){
+    next(error)
+  }
 });
 
 // Create a new network (Admin & Operator)

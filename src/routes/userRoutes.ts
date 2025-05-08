@@ -58,3 +58,4 @@ router.delete(
 );
 
 export default router;
+//only the user route is fully implemented, the others ar enot

@@ -11,3 +11,4 @@ export function errorHandler(
   let modelError: ErrorDTO = createAppError(err);
   res.status(modelError.code).json(ErrorDTOToJSON(modelError));
 }
+//move the error to the DTO
