@@ -1,5 +1,8 @@
 import AppError from "@models/errors/AppError";
 import { Router } from "express";
+import {authenticateUser} from "@middlewares/authMiddleware";
+import {UserType} from "@models/UserType";
+import {getGatewaysbyNetworkId} from "@controllers/gatewayController";
 
 const router = Router({ mergeParams: true });
 
@@ -27,5 +30,18 @@ router.patch("/:gatewayMac", (req, res, next) => {
 router.delete("/:gatewayMac", (req, res, next) => {
   throw new AppError("Method not implemented", 500);
 });
+
+//Get all the gateways of a specific network
+router.get(
+    "/:networkCode",
+    authenticateUser([UserType.Admin,UserType.Viewer,UserType.Operator]),
+    async(req,res,next)=>{
+      try {
+        res.status(200).json(await getGatewaysbyNetworkId(req.params.networkCode));
+      } catch (e) {
+        next(e);
+      }
+    }
+);
 
 export default router;

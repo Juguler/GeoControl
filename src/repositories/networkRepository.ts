@@ -1,7 +1,8 @@
 import {AppDataSource} from "@database";
 import {NetworkDAO} from "@dao/NetworkDAO";
 import {Repository} from "typeorm";
-import {UserDAO} from "@dao/UserDAO";
+import {GatewayDAO} from "@dao/GatewayDAO";
+import {findOrThrowNotFound} from "@utils";
 
 
 export class NetworkRepository {
@@ -14,5 +15,11 @@ export class NetworkRepository {
         return this.repo.find();
     }
 
-
+    async getGatewayByNetworkId (networkId: string): Promise<GatewayDAO[]> {
+        return findOrThrowNotFound(
+            await this.repo.find({where:{code:networkId}}),
+            ()=>true,
+            'Network ID was not found: ' + networkId,
+        ).gateways;
+    }
 }
