@@ -23,4 +23,14 @@ export class NetworkRepository {
         
         return this.repo.save(network);
     }
+
+    async getNetworkByCode(code: string): Promise<NetworkDAO> {
+        findOrThrowNotFound(
+        await this.repo.find({ where: { code } }),
+        () => true,
+            'Network not found'
+        );
+        const network = await this.repo.findOne({ where: {code } });
+        return network;
+    }
 }

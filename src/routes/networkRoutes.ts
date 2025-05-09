@@ -5,6 +5,7 @@ import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
 import {
   createNetwork,
+  getNetworkByCode
 } from "@controllers/networkController";
 
 const router = Router();
@@ -29,8 +30,14 @@ router.post("", authenticateUser([UserType.Admin, UserType.Operator]), async (re
 });
 
 // Get a specific network (Any authenticated user)
-router.get("/:networkCode", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.get("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
+  try {
+    const networkCode = req.params.networkCode;
+    const network = await getNetworkByCode(networkCode);
+    res.status(200).json(network);
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Update a network (Admin & Operator)

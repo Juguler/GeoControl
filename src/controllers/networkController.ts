@@ -17,3 +17,11 @@ export async function createNetwork(networkDTO: NetworkDTO): Promise<void> {
     
     await networkRepo.createNetwork(networkDAO);
 }
+
+export async function getNetworkByCode(networkCode: string): Promise<NetworkDTO> {
+    const networkRepo = new NetworkRepository();
+    const network = await networkRepo.getNetworkByCode(networkCode);
+    return mapNetworkDAOToDTO(network);
+}
+
+
