@@ -7,6 +7,7 @@ import {
   createNetwork,
   getNetworkByCode,
   deleteNetwork,
+  updateNetwork
 } from "@controllers/networkController";
 
 const router = Router();
@@ -42,8 +43,14 @@ router.get("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator,
 });
 
 // Update a network (Admin & Operator)
-router.patch("/:networkCode", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.patch("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
+  try {
+    const networkCode = req.params.networkCode;
+    const updatedNetwork = await updateNetwork(networkCode, req.body);
+    res.status(200).json(updatedNetwork);
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Delete a network (Admin & Operator)

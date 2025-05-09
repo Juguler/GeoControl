@@ -34,6 +34,20 @@ export class NetworkRepository {
         return network;
     }
 
+    async updateNetwork(code: string, networkData: Partial<NetworkDAO>): Promise<NetworkDAO> {
+        findOrThrowNotFound(
+            await this.repo.find({ where: { code } }),
+            () => true,
+                'Network not found'
+        );
+        const network = await this.getNetworkByCode(code);
+        network.name = networkData.name;
+        if (networkData.description !== undefined) {
+            network.description = networkData.description;
+        }
+        return await this.repo.save(network);
+    }
+
     async deleteNetwork(code: string): Promise<void> {
         const network = await this.getNetworkByCode(code);
         await this.repo.remove(network);

@@ -24,6 +24,17 @@ export async function getNetworkByCode(networkCode: string): Promise<NetworkDTO>
     return mapNetworkDAOToDTO(network);
 }
 
+export async function updateNetwork(networkCode: string, networkDTO: Partial<NetworkDTO>): Promise<NetworkDTO> {
+    const networkRepo = new NetworkRepository();
+    const networkUpdate: Partial<NetworkDAO> = {};
+    networkUpdate.name = networkDTO.name;
+    if (networkDTO.description !== undefined) {
+        networkUpdate.description = networkDTO.description;
+    }
+    const updatedNetwork = await networkRepo.updateNetwork(networkCode, networkUpdate);
+    return mapNetworkDAOToDTO(updatedNetwork);
+}
+
 export async function deleteNetwork(networkCode: string): Promise<void> {
     const networkRepo = new NetworkRepository();
     await networkRepo.deleteNetwork(networkCode);
