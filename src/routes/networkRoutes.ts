@@ -3,6 +3,9 @@ import { Router } from "express";
 import {getAllNetworks} from "@controllers/networkController";
 import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
+import {
+  createNetwork,
+} from "@controllers/networkController";
 
 const router = Router();
 
@@ -16,8 +19,13 @@ router.get("",authenticateUser([UserType.Operator, UserType.Viewer, UserType.Adm
 });
 
 // Create a new network (Admin & Operator)
-router.post("", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.post("", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
+  try {
+    await createNetwork(req.body);
+    res.status(201).send();
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Get a specific network (Any authenticated user)

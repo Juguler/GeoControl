@@ -2,7 +2,7 @@ import {AppDataSource} from "@database";
 import {NetworkDAO} from "@dao/NetworkDAO";
 import {Repository} from "typeorm";
 import {UserDAO} from "@dao/UserDAO";
-
+import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 
 export class NetworkRepository {
     private repo: Repository<NetworkDAO>;
@@ -14,5 +14,13 @@ export class NetworkRepository {
         return this.repo.find();
     }
 
-
+    async createNetwork(network: NetworkDAO): Promise<NetworkDAO> {
+        throwConflictIfFound(
+        await this.repo.find({ where: { code: network.code } }),
+        () => true,
+        `Network with code '${network.code}' already exists`
+        );
+        
+        return this.repo.save(network);
+    }
 }
