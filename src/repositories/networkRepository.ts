@@ -22,4 +22,5 @@ export class NetworkRepository {
             'Network ID was not found: ' + networkId,
         ).gateways;
     }
+
 }

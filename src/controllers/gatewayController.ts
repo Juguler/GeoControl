@@ -11,5 +11,9 @@ export async function getGatewaysbyNetworkId(networkId:string): Promise<Array<Ga
 export async function getAllGateways():Promise<GatewayDTO[]> {
     const gatewayRepo=new GatewayRepository();
     return await gatewayRepo.getAllGateways();
+}
 
+export async function deleteGatewayById(macAddress:string) {
+    const gatewayRepo=new GatewayRepository();
+    await gatewayRepo.deleteGateway(macAddress);
 }

@@ -2,7 +2,7 @@ import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
-import {getAllGateways, getGatewaysbyNetworkId} from "@controllers/gatewayController";
+import {deleteGatewayById, getAllGateways, getGatewaysbyNetworkId} from "@controllers/gatewayController";
 
 const router = Router({ mergeParams: true });
 
@@ -33,8 +33,15 @@ router.patch("/:gatewayMac", (req, res, next) => {
 });
 
 // Delete a gateway (Admin & Operator)
-router.delete("/:gatewayMac", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.delete("/:gatewayMac",
+    authenticateUser([UserType.Admin,UserType.Viewer]),
+    async (req, res, next) => {
+    try{
+        res.status(200).json(await deleteGatewayById(req.params.gatewayMac));
+    } catch (e) {
+        next (e);
+    }
+
 });
 
 //Get all the gateways of a specific network
