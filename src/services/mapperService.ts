@@ -52,7 +52,7 @@ export function createNetworkDTO(
   code: string,
   name: string,
   description?: string,
-  gateways?: Array<GatewayDAO>
+  gateways?: Array<GatewayDTO>
 ): NetworkDTO {
   return removeNullAttributes({
     code,
@@ -67,7 +67,7 @@ export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
     networkDAO.code,
     networkDAO.name,
     networkDAO.description,
-    networkDAO.gateways
+    networkDAO.gateways?.map(mapGatewayDAOToDTO)
   );
 }
 
@@ -76,7 +76,7 @@ export function createGatewayDTO(
   macAddress: string,
   name: string,
   description?: string,
-  sensors?: Array<SensorDAO>
+  sensors?: Array<SensorDTO>
 ): GatewayDTO {
   return removeNullAttributes({
     macAddress,
@@ -91,7 +91,7 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     gatewayDAO.macAddress,
     gatewayDAO.name,
     gatewayDAO.description,
-    gatewayDAO.sensors
+    gatewayDAO.sensors?.map(mapSensorDAOToDTO)
   );
 }
 
