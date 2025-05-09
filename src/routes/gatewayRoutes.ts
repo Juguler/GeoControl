@@ -2,13 +2,19 @@ import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
-import {getGatewaysbyNetworkId} from "@controllers/gatewayController";
+import {getAllGateways, getGatewaysbyNetworkId} from "@controllers/gatewayController";
 
 const router = Router({ mergeParams: true });
 
 // Get all gateways (Any authenticated user)
-router.get("", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.get("",
+            authenticateUser([UserType.Admin,UserType.Viewer,UserType.Operator]),
+   async (req, res, next) => {
+       try{
+           res.status(200).json(getAllGateways());
+       } catch(e){
+           next(e);
+       }
 });
 
 // Create a new gateway (Admin & Operator)

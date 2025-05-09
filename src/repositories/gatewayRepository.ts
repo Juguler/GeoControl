@@ -6,8 +6,12 @@ import {findOrThrowNotFound} from "@utils";
 export class GatewayRepository {
 
     private repo: Repository<GatewayDAO>;
-    constructor(repo: Repository<GatewayDAO>) {
+    constructor() {
         this.repo=AppDataSource.getRepository(GatewayDAO);
+    }
+
+    getAllGateways() {
+        return this.repo.find();
     }
 
 }
