@@ -3,13 +3,13 @@ import { SensorDAO as Sensor } from "./SensorDAO";
 
 @Entity("measurements")
 export class MeasurementDAO {
-  @PrimaryGeneratedColumn("uuid")
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @ManyToOne(() => Sensor, { nullable: false, onDelete: "CASCADE" })
   sensor: Sensor;
 
-  @Column({ type: "timestamptz" })
+  @Column({ type: "datetime" })
   createdAt: Date;
 
   @Column("float", { nullable: false })
