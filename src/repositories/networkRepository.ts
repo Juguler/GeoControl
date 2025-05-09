@@ -33,4 +33,9 @@ export class NetworkRepository {
         const network = await this.repo.findOne({ where: {code } });
         return network;
     }
+
+    async deleteNetwork(code: string): Promise<void> {
+        const network = await this.getNetworkByCode(code);
+        await this.repo.remove(network);
+    }
 }

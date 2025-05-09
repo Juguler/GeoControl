@@ -24,4 +24,7 @@ export async function getNetworkByCode(networkCode: string): Promise<NetworkDTO>
     return mapNetworkDAOToDTO(network);
 }
 
-
+export async function deleteNetwork(networkCode: string): Promise<void> {
+    const networkRepo = new NetworkRepository();
+    await networkRepo.deleteNetwork(networkCode);
+}

@@ -5,7 +5,8 @@ import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
 import {
   createNetwork,
-  getNetworkByCode
+  getNetworkByCode,
+  deleteNetwork,
 } from "@controllers/networkController";
 
 const router = Router();
@@ -46,8 +47,14 @@ router.patch("/:networkCode", (req, res, next) => {
 });
 
 // Delete a network (Admin & Operator)
-router.delete("/:networkCode", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.delete("/:networkCode", authenticateUser([UserType.Admin, UserType.Operator]), async (req, res, next) => {
+  try {
+    const networkCode = req.params.networkCode;
+    await deleteNetwork(networkCode);
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;
