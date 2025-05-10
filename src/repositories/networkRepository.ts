@@ -15,12 +15,8 @@ export class NetworkRepository {
         return this.repo.find();
     }
 
-    async getGatewayByNetworkId (networkId: string): Promise<GatewayDAO[]> {
-        return findOrThrowNotFound(
-            await this.repo.find({where:{code:networkId}}),
-            ()=>true,
-            'Network ID was not found: ' + networkId,
-        ).gateways;
+    async getNetworkById(networkCode:string): Promise<NetworkDAO>{
+        return {code: "", description: "", gateways: [], name: ""};
     }
 
 }
