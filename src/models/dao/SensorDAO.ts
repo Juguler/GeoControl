@@ -21,7 +21,6 @@ export class SensorDAO {
 
   @ManyToOne(() => Gateway, (gateway) => gateway.sensors, {
     nullable: false,
-    onDelete: "CASCADE",
   })
   gateway: Gateway;
 

@@ -15,7 +15,6 @@ export class GatewayDAO {
 
   @ManyToOne(() => Network, (network) => network.gateways, {
     nullable: false,
-    onDelete: "CASCADE",
   })
   network: Network;
 

@@ -1,9 +1,10 @@
 import {Repository} from "typeorm";
 import {GatewayDAO} from "@dao/GatewayDAO";
 import {AppDataSource} from "@database";
-import {findOrThrowNotFound} from "@utils";
-import {NetworkDAO} from "@dao/NetworkDAO";
+import {emptyList, findOrThrowNotFound} from "@utils";
+import {NetworkDAO as Network} from "@dao/NetworkDAO";
 import {NetworkRepository} from "@repositories/networkRepository";
+import {NotFoundError} from "@errors/NotFoundError";
 
 export class GatewayRepository {
 
@@ -24,4 +25,40 @@ export class GatewayRepository {
         await this.repo.remove(await this.getGatewaybyMacAddress(macAddress));
     }
 
+    async getGatewaysByNetworkId(networkCode: string): Promise<GatewayDAO[]> {
+        return emptyList(
+            await this.repo.find({
+                where: {
+                    network: {
+                        code: networkCode,
+                    },
+                },
+                relations: ["network"],
+            }),
+            "No gateway",
+        )
+    }
+
+    async updateGatewayByNetworkAndMac(
+        networkCode: string,
+        gatewayMac: string,
+        updatedData: Partial<GatewayDAO>
+    ): Promise<GatewayDAO> {
+        const gateway = findOrThrowNotFound(await this.repo.find({
+            where: {
+                macAddress: gatewayMac,
+                network: { code: networkCode },
+            },
+            relations: ["network"],
+        }),
+            () => true,
+            "Error",
+            );
+
+        // Update allowed fields only (ignoring nested sensors)
+        Object.assign(gateway, updatedData);
+
+        // Save updated gateway (macAddress can also be changed)
+        return this.repo.save(gateway);
+    }
 }

@@ -2,7 +2,7 @@ import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import {authenticateUser} from "@middlewares/authMiddleware";
 import {UserType} from "@models/UserType";
-import {deleteGatewayById, getAllGateways, getGatewaysbyNetworkId} from "@controllers/gatewayController";
+import {deleteGatewayById, getAllGateways, getGatewaysbyNetworkId, updateGateway} from "@controllers/gatewayController";
 
 const router = Router({ mergeParams: true });
 
@@ -28,8 +28,15 @@ router.get("/:gatewayMac", (req, res, next) => {
 });
 
 // Update a gateway (Admin & Operator)
-router.patch("/:gatewayMac", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.patch("/:gatewayMac", authenticateUser([UserType.Admin,UserType.Viewer]), async (req, res, next) => {
+  try{
+      const { networkCode, gatewayMac } = req.params as {networkCode: string, gatewayMac: string};
+      const { macAddress, name, description } = req.body;
+      res.status(200).json(await updateGateway(networkCode,gatewayMac,macAddress,name,description));
+  } catch (e) {
+      next(e);
+  }
+
 });
 
 // Delete a gateway (Admin & Operator)
