@@ -4,7 +4,7 @@ import { SensorDAO as Sensor } from "./SensorDAO";
 @Entity("measurements")
 export class MeasurementDAO {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: string;
 
   @ManyToOne(() => Sensor, { nullable: false, onDelete: "CASCADE" })
   sensor: Sensor;
