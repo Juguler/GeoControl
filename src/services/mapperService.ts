@@ -9,6 +9,9 @@ import { GatewayDAO } from "@dao/GatewayDAO";
 import { Sensor as SensorDTO } from "@dto/Sensor";
 import { SensorDAO } from "@dao/SensorDAO";
 import { UserType } from "@models/UserType";
+import { Measurement as MeasurementDTO } from "@dto/Measurement";
+import { Stats as StatsDTO } from "@dto/Stats";
+import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 
 // --------------- Error ---------------
 export function createErrorDTO(
@@ -120,6 +123,49 @@ export function mapSensorDAOToDTO(sensorDAO: SensorDAO): SensorDTO {
     sensorDAO.unit,
     sensorDAO.description
   );
+}
+
+// --------------- Measurement ---------------
+export function createMeasurementDTO(
+  createdAt: Date,
+  value: number,
+  isOutlier?: boolean
+): MeasurementDTO {
+  return removeNullAttributes({
+    createdAt,
+    value,
+    isOutlier,
+  }) as MeasurementDTO;
+}
+
+export function createStatsDTO(
+  mean: number,
+  variance: number,
+  upperThreshold: number,
+  lowerThreshold: number,
+  startDate?: Date,
+  endDate?: Date
+): StatsDTO {
+  return removeNullAttributes({
+    startDate,
+    endDate,
+    mean,
+    variance,
+    upperThreshold,
+    lowerThreshold,
+  }) as StatsDTO;
+}
+
+export function createMeasurementsDTO(
+  sensorMacAddress: string,
+  stats?: StatsDTO,
+  measurements?: Array<MeasurementDTO>
+): MeasurementsDTO {
+  return removeNullAttributes({
+    sensorMacAddress,
+    stats,
+    measurements,
+  }) as MeasurementsDTO;
 }
 
 // --------------- Helper Functions ---------------
