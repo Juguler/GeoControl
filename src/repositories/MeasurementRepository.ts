@@ -10,13 +10,10 @@ export class MeasurementRepository {
   }
 
   async createMeasurement(
-    sensorMac: string,
+    sensor: SensorDAO,
     createdAt: Date,
     value: number
   ): Promise<MeasurementDAO> {
-    const sensor = new SensorDAO();
-    sensor.macAddress = sensorMac;
-
     const measurement = new MeasurementDAO();
     measurement.sensor = sensor;
     measurement.createdAt = createdAt;

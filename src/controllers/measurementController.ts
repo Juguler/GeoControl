@@ -6,6 +6,7 @@ import {
 } from "@services/mapperService";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats as StatsDTO } from "@dto/Stats";
+import { SensorRepository } from "@repositories/SensorRepository";
 
 export async function createMeasurements(
   networkCode: string,
@@ -14,13 +15,15 @@ export async function createMeasurements(
   measurements: { createdAt: string; value: number }[]
 ): Promise<void> {
   // check if the networkCode and gatewayMac are valid
+  const sensorRepo = new SensorRepository
+  const sensor = await sensorRepo.getSensorByMacAddress(sensorMac);
   const measurementRepo = new MeasurementRepository();
   for (const measurement of measurements) {
     if (!measurement.createdAt || typeof measurement.value !== "number") {
       throw new Error("Invalid measurement format.");
     }
     await measurementRepo.createMeasurement(
-      sensorMac,
+      sensor,
       new Date(measurement.createdAt),
       measurement.value
     );
