@@ -46,24 +46,19 @@ export class SensorRepository {
 
   async updateSensor(
     sensorMac: string,
-    sensorData: Partial<SensorDAO>
+    updatedData: Partial<SensorDAO>
   ): Promise<SensorDAO> {
     const sensor = await this.getSensorByMacAddress(sensorMac);
-    if (sensorData.macAddress && sensorData.macAddress !== sensor.macAddress) {
+    if (updatedData.macAddress && updatedData.macAddress !== sensor.macAddress) {
       throwConflictIfFound(
-        await this.repo.find({ where: { macAddress: sensorData.macAddress } }),
+        await this.repo.find({ where: { macAddress: updatedData.macAddress } }),
         () => true,
-        `Sensor with MAC address '${sensorData.macAddress}' already exists.`
+        `Sensor with MAC address '${updatedData.macAddress}' already exists.`
       );
     }
-    if (sensorData.macAddress !== undefined)
-      sensor.macAddress = sensorData.macAddress;
-    if (sensorData.name !== undefined) sensor.name = sensorData.name;
-    if (sensorData.description !== undefined)
-      sensor.description = sensorData.description;
-    if (sensorData.variable !== undefined)
-      sensor.variable = sensorData.variable;
-    if (sensorData.unit !== undefined) sensor.unit = sensorData.unit;
+
+    Object.assign(sensor, updatedData);
+
     return this.repo.save(sensor);
   }
 }

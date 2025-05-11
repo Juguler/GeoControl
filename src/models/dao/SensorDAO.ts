@@ -22,7 +22,7 @@ export class SensorDAO {
   @Column({ nullable: false })
   unit: string;
 
-  @ManyToOne(() => Gateway, (gateway) => gateway.sensors, { nullable: false })
+  @ManyToOne(() => Gateway, (gateway) => gateway.sensors, { nullable: false , onDelete: "CASCADE" })
   gateway: Gateway;
 
   @OneToMany(() => Measurement, (measurement) => measurement.sensor)
