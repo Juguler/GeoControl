@@ -74,4 +74,8 @@ export class NetworkRepository {
     const network = await this.getNetworkByCode(code);
     await this.repo.remove(network);
   }
+
+  async getNetworkById(networkCode: string): Promise<NetworkDAO> {
+    return { code: "", description: "", gateways: [], name: "" };
+  }
 }
