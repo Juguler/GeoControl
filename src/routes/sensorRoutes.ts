@@ -1,4 +1,3 @@
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import { createSensor } from "@controllers/sensorController";
 import { authenticateUser } from "@middlewares/authMiddleware";
@@ -11,7 +10,7 @@ import {
 } from "@controllers/sensorController";
 
 const router = Router({ mergeParams: true });
-//mergeParams allows to use parameters and mergeit with the en dpoints?
+//mergeParams allows to use parameters and merge it with the endpoints?
 
 // Get all sensors (Any authenticated user)
 router.get(

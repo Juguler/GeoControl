@@ -1,4 +1,3 @@
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import {getAllNetworks} from "@controllers/networkController";
 import {authenticateUser} from "@middlewares/authMiddleware";
