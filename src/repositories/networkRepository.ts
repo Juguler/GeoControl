@@ -1,55 +1,66 @@
-import {AppDataSource} from "@database";
-import {NetworkDAO} from "@dao/NetworkDAO";
-import {Repository} from "typeorm";
-import {UserDAO} from "@dao/UserDAO";
+import { AppDataSource } from "@database";
+import { NetworkDAO } from "@dao/NetworkDAO";
+import { Repository } from "typeorm";
+import { UserDAO } from "@dao/UserDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 
 export class NetworkRepository {
-    private repo: Repository<NetworkDAO>;
-    constructor() {
-        this.repo = AppDataSource.getRepository(NetworkDAO);
-    }
+  private repo: Repository<NetworkDAO>;
+  constructor() {
+    this.repo = AppDataSource.getRepository(NetworkDAO);
+  }
 
-    getAllNetworks(): Promise<NetworkDAO[]> {
-        return this.repo.find();
-    }
+  getAllNetworks(): Promise<NetworkDAO[]> {
+    return this.repo.find();
+  }
 
-    async createNetwork(network: NetworkDAO): Promise<NetworkDAO> {
-        throwConflictIfFound(
-        await this.repo.find({ where: { code: network.code } }),
+  async createNetwork(network: NetworkDAO): Promise<NetworkDAO> {
+    throwConflictIfFound(
+      await this.repo.find({ where: { code: network.code } }),
+      () => true,
+      `Network with code '${network.code}' already exists`
+    );
+
+    return this.repo.save(network);
+  }
+
+  async getNetworkByCode(code: string): Promise<NetworkDAO> {
+    findOrThrowNotFound(
+      await this.repo.find({ where: { code } }),
+      () => true,
+      "Network not found"
+    );
+    const network = await this.repo.findOne({ where: { code } });
+    return network;
+  }
+
+  async updateNetwork(
+    code: string,
+    networkData: Partial<NetworkDAO>
+  ): Promise<NetworkDAO> {
+    findOrThrowNotFound(
+      await this.repo.find({ where: { code } }),
+      () => true,
+      "Network not found"
+    );
+    const network = await this.getNetworkByCode(code);
+
+    if (networkData.code && networkData.code !== network.code) {
+      throwConflictIfFound(
+        await this.repo.find({ where: { code: networkData.code } }),
         () => true,
-        `Network with code '${network.code}' already exists`
-        );
-        
-        return this.repo.save(network);
+        `Network with code '${networkData.code}' already exists`
+      );
     }
+    network.code = networkData.code;
+    network.name = networkData.name;
+    network.description = networkData.description;
 
-    async getNetworkByCode(code: string): Promise<NetworkDAO> {
-        findOrThrowNotFound(
-        await this.repo.find({ where: { code } }),
-        () => true,
-            'Network not found'
-        );
-        const network = await this.repo.findOne({ where: {code } });
-        return network;
-    }
+    return await this.repo.save(network);
+  }
 
-    async updateNetwork(code: string, networkData: Partial<NetworkDAO>): Promise<NetworkDAO> {
-        findOrThrowNotFound(
-            await this.repo.find({ where: { code } }),
-            () => true,
-                'Network not found'
-        );
-        const network = await this.getNetworkByCode(code);
-        network.name = networkData.name;
-        if (networkData.description !== undefined) {
-            network.description = networkData.description;
-        }
-        return await this.repo.save(network);
-    }
-
-    async deleteNetwork(code: string): Promise<void> {
-        const network = await this.getNetworkByCode(code);
-        await this.repo.remove(network);
-    }
+  async deleteNetwork(code: string): Promise<void> {
+    const network = await this.getNetworkByCode(code);
+    await this.repo.remove(network);
+  }
 }

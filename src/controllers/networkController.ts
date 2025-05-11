@@ -26,11 +26,12 @@ export async function getNetworkByCode(networkCode: string): Promise<NetworkDTO>
 
 export async function updateNetwork(networkCode: string, networkDTO: Partial<NetworkDTO>): Promise<NetworkDTO> {
     const networkRepo = new NetworkRepository();
-    const networkUpdate: Partial<NetworkDAO> = {};
-    networkUpdate.name = networkDTO.name;
-    if (networkDTO.description !== undefined) {
-        networkUpdate.description = networkDTO.description;
-    }
+    const networkUpdate: Partial<NetworkDAO> = {
+        code: networkDTO.code,
+        name: networkDTO.name,
+        description: networkDTO.description
+    };
+    
     const updatedNetwork = await networkRepo.updateNetwork(networkCode, networkUpdate);
     return mapNetworkDAOToDTO(updatedNetwork);
 }
