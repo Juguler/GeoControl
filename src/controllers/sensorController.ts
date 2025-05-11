@@ -4,12 +4,14 @@ import { mapSensorDAOToDTO } from "@services/mapperService";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { SensorDAO } from "@dao/SensorDAO";
 import { NetworkRepository } from "@repositories/networkRepository";
+import { NotFoundError } from "@models/errors/NotFoundError";
+import { InvalidInputError } from "@models/errors/InvalidInputError";
 
 export async function getAllSensors(
   networkCode: string,
   gatewayMac: string
 ): Promise<SensorDTO[]> {
-  // Check if the networkCode is valid and the gatewayMac blongs to the network
+  // Check if the networkCode is valid and the gatewayMac belongs to the network
   const gateway = await findGatewayInNetwork(networkCode, gatewayMac);
   const sensorRepo = new SensorRepository();
   return (await sensorRepo.getAllSensorsByGateway(gateway)).map(
@@ -22,7 +24,7 @@ export async function createSensor(
   gatewayMac: string,
   sensor: SensorDTO
 ): Promise<void> {
-  // Check if the networkCode is valid and the gatewayMac blongs to the network
+  // Check if the networkCode is valid and the gatewayMac belongs to the network
   const gateway = await findGatewayInNetwork(networkCode, gatewayMac);
   const sensorRepo = new SensorRepository();
   const sensorData = new SensorDAO();
@@ -39,7 +41,11 @@ export async function getSensor(
   gatewayMac: string,
   sensorMac: string
 ): Promise<SensorDTO> {
-  await checkIfSessorExists(networkCode, gatewayMac, sensorMac);
+  await findSensorInGatewayOfNetwork(
+    networkCode,
+    gatewayMac,
+    sensorMac
+  );
   const sensorRepo = new SensorRepository();
   const sensor = await sensorRepo.getSensorByMacAddress(sensorMac);
   return mapSensorDAOToDTO(sensor);
@@ -50,7 +56,11 @@ export async function deleteSensor(
   gatewayMac: string,
   sensorMac: string
 ): Promise<void> {
-  await checkIfSessorExists(networkCode, gatewayMac, sensorMac);
+  await findSensorInGatewayOfNetwork(
+    networkCode,
+    gatewayMac,
+    sensorMac
+  );
   const sensorRepo = new SensorRepository();
   await sensorRepo.deleteSensor(sensorMac);
 }
@@ -61,7 +71,11 @@ export async function updateSensor(
   sensorMac: string,
   sensor: Partial<SensorDTO>
 ): Promise<void> {
-  await checkIfSessorExists(networkCode, gatewayMac, sensorMac);
+  await findSensorInGatewayOfNetwork(
+    networkCode,
+    gatewayMac,
+    sensorMac
+  );
   const sensorRepo = new SensorRepository();
   const sensorUpdate: Partial<SensorDAO> = {
     macAddress: sensor.macAddress,
@@ -73,8 +87,7 @@ export async function updateSensor(
   await sensorRepo.updateSensor(sensorMac, sensorUpdate);
 }
 
-
-async function findGatewayInNetwork(
+export async function findGatewayInNetwork(
   networkCode: string,
   gatewayMac: string
 ): Promise<GatewayDAO> {
@@ -84,14 +97,14 @@ async function findGatewayInNetwork(
     (gateway) => gateway.macAddress === gatewayMac
   );
   if (!gateway) {
-    throw new Error(
+    throw new NotFoundError(
       `Gateway with MAC address ${gatewayMac} not found in network ${networkCode}`
     );
   }
   return gateway;
 }
 
-async function findSensorInGatewayOfNetwork(
+export async function findSensorInGatewayOfNetwork(
   networkCode: string,
   gatewayMac: string,
   sensorMac: string
@@ -101,22 +114,47 @@ async function findSensorInGatewayOfNetwork(
     (sensor) => sensor.macAddress === sensorMac
   );
   if (!sensor) {
-    throw new Error(
+    throw new NotFoundError(
       `Sensor with MAC address ${sensorMac} not found in gateway ${gatewayMac} of network ${networkCode}`
     );
   }
   return sensor;
 }
 
-async function checkIfSessorExists(
-  networkCode: string,
-  gatewayMac: string,
-  sensorMac: string
-): Promise<boolean> {
-  try {
-    await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
-    return true;
-  } catch (error) {
-    return false;
+export async function findSensorsOfNetwork(
+  networkCode: string
+): Promise<SensorDTO[]> {
+  const networkRepo = new NetworkRepository();
+  const network = await networkRepo.getNetworkByCode(networkCode);
+  const sensors: SensorDTO[] = [];
+  for (const gateway of network.gateways) {
+    sensors.push(...(await getAllSensors(networkCode, gateway.macAddress)));
   }
+  return sensors;
+}
+
+export async function validateSensorMacsInNetwork(
+  networkCode: string,
+  sensorMacs?: string[]
+): Promise<string[]> {
+  const allSensorsInNetwork = await findSensorsOfNetwork(networkCode);
+  const networkSensorMacs = allSensorsInNetwork.map(
+    (sensor) => sensor.macAddress
+  );
+
+  if (!sensorMacs || sensorMacs.length === 0) {
+    return networkSensorMacs;
+  }
+
+  const invalidSensorMacs = sensorMacs.filter(
+    (mac) => !networkSensorMacs.includes(mac)
+  );
+
+  if (invalidSensorMacs.length > 0) {
+    throw new InvalidInputError(
+      `Invalid sensor MAC addresses: ${invalidSensorMacs.join(", ")}`
+    );
+  }
+
+  return sensorMacs;
 }

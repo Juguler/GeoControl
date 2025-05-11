@@ -6,7 +6,12 @@ import {
 } from "@services/mapperService";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats as StatsDTO } from "@dto/Stats";
-import { SensorRepository } from "@repositories/SensorRepository";
+import {
+  findSensorInGatewayOfNetwork,
+  validateSensorMacsInNetwork,
+} from "@controllers/sensorController";
+import { computeStatistics } from "@services/measurementService";
+import { InvalidInputError } from "@models/errors/InvalidInputError";
 
 export async function createMeasurements(
   networkCode: string,
@@ -14,13 +19,15 @@ export async function createMeasurements(
   sensorMac: string,
   measurements: { createdAt: string; value: number }[]
 ): Promise<void> {
-  // check if the networkCode and gatewayMac are valid
-  const sensorRepo = new SensorRepository
-  const sensor = await sensorRepo.getSensorByMacAddress(sensorMac);
+  const sensor = await findSensorInGatewayOfNetwork(
+    networkCode,
+    gatewayMac,
+    sensorMac
+  );
   const measurementRepo = new MeasurementRepository();
   for (const measurement of measurements) {
     if (!measurement.createdAt || typeof measurement.value !== "number") {
-      throw new Error("Invalid measurement format.");
+      throw new InvalidInputError("Invalid measurement format.");
     }
     await measurementRepo.createMeasurement(
       sensor,
@@ -31,10 +38,17 @@ export async function createMeasurements(
 }
 
 export async function getSensorMeasurements(
+  networkCode: string,
+  gatewayMac: string,
   sensorMac: string,
   startDate?: Date,
   endDate?: Date
 ): Promise<MeasurementsDTO> {
+  // Check if the networkCode is valid and the gateway belongs to the network and the sensor belongs to the gateway
+  if (gatewayMac !== "") {
+    await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
+  }
+
   const measurementRepo = new MeasurementRepository();
   const rawMeasurements = await measurementRepo.getMeasurementsBySensorMac(
     sensorMac,
@@ -55,7 +69,7 @@ export async function getSensorMeasurements(
   rawMeasurements.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
   // Calculate mean, variance, and thresholds
-  const { mean, variance, upperThreshold, lowerThreshold } = computeStats(
+  const { mean, variance, upperThreshold, lowerThreshold } = computeStatistics(
     rawMeasurements.map((m) => m.value),
     2
   );
@@ -84,10 +98,17 @@ export async function getSensorMeasurements(
 }
 
 export async function getSensorOutlierMeasurements(
+  networkCode: string,
+  gatewayMac: string,
   sensorMac: string,
   startDate?: Date,
   endDate?: Date
 ): Promise<MeasurementsDTO> {
+  // Check if the networkCode is valid and the gateway belongs to the network and the sensor belongs to the gateway
+  if (gatewayMac !== "") {
+    await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
+  }
+
   const measurementRepo = new MeasurementRepository();
   const rawMeasurements = await measurementRepo.getMeasurementsBySensorMac(
     sensorMac,
@@ -108,7 +129,7 @@ export async function getSensorOutlierMeasurements(
   rawMeasurements.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
   // Calculate mean, variance, and thresholds
-  const { mean, variance, upperThreshold, lowerThreshold } = computeStats(
+  const { mean, variance, upperThreshold, lowerThreshold } = computeStatistics(
     rawMeasurements.map((m) => m.value),
     2
   );
@@ -133,10 +154,17 @@ export async function getSensorOutlierMeasurements(
 }
 
 export async function getSensorStats(
+  networkCode: string,
+  gatewayMac: string,
   sensorMac: string,
   startDate?: Date,
   endDate?: Date
 ): Promise<StatsDTO> {
+  // Check if the networkCode is valid and the gateway belongs to the network and the sensor belongs to the gateway
+  if (gatewayMac !== "") {
+    await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
+  }
+
   const measurementRepo = new MeasurementRepository();
   const rawMeasurements = await measurementRepo.getMeasurementsBySensorMac(
     sensorMac,
@@ -153,7 +181,7 @@ export async function getSensorStats(
   rawMeasurements.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
   // Calculate mean, variance, and thresholds
-  const { mean, variance, upperThreshold, lowerThreshold } = computeStats(
+  const { mean, variance, upperThreshold, lowerThreshold } = computeStatistics(
     rawMeasurements.map((m) => m.value),
     2
   );
@@ -169,34 +197,62 @@ export async function getSensorStats(
   );
 }
 
-function roundTo(num: number, digits: number = 2): number {
-  return parseFloat(num.toFixed(digits));
+export async function getNetworkSensorsStats(
+  networkCode: string,
+  sensorMacs?: string[],
+  startDate?: Date,
+  endDate?: Date
+): Promise<StatsDTO[]> {
+  const validSensorMacs = await validateSensorMacsInNetwork(
+    networkCode,
+    sensorMacs
+  );
+
+  return Promise.all(
+    validSensorMacs.map((sensorMac) =>
+      getSensorStats(networkCode, "", sensorMac, startDate, endDate)
+    )
+  );
 }
 
-function computeStats(
-  values: number[],
-  round?: number
-): {
-  mean: number;
-  variance: number;
-  upperThreshold: number;
-  lowerThreshold: number;
-} {
-  const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
-  const variance =
-    values.reduce((sum, v) => sum + Math.pow(v - mean, 2), 0) / values.length;
-  const stdDev = Math.sqrt(variance);
-  const upperThreshold = mean + 2 * stdDev;
-  const lowerThreshold = mean - 2 * stdDev;
+export async function getNetworkSensorsMeasurements(
+  networkCode: string,
+  sensorMacs?: string[],
+  startDate?: Date,
+  endDate?: Date
+): Promise<MeasurementsDTO[]> {
+  const validSensorMacs = await validateSensorMacsInNetwork(
+    networkCode,
+    sensorMacs
+  );
 
-  if (round) {
-    return {
-      mean: roundTo(mean, round),
-      variance: roundTo(variance, round),
-      upperThreshold: roundTo(upperThreshold, round),
-      lowerThreshold: roundTo(lowerThreshold, round),
-    };
-  }
+  return Promise.all(
+    validSensorMacs.map((sensorMac) =>
+      getSensorMeasurements(networkCode, "", sensorMac, startDate, endDate)
+    )
+  );
+}
 
-  return { mean, variance, upperThreshold, lowerThreshold };
+export async function getNetworkSensorsOutlierMeasurements(
+  networkCode: string,
+  sensorMacs?: string[],
+  startDate?: Date,
+  endDate?: Date
+): Promise<MeasurementsDTO[]> {
+  const validSensorMacs = await validateSensorMacsInNetwork(
+    networkCode,
+    sensorMacs
+  );
+
+  return Promise.all(
+    validSensorMacs.map((sensorMac) =>
+      getSensorOutlierMeasurements(
+        networkCode,
+        "",
+        sensorMac,
+        startDate,
+        endDate
+      )
+    )
+  );
 }

@@ -1,5 +1,4 @@
 import { CONFIG } from "@config";
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
@@ -8,7 +7,11 @@ import {
   getSensorMeasurements,
   getSensorOutlierMeasurements,
   getSensorStats,
+  getNetworkSensorsMeasurements,
+  getNetworkSensorsOutlierMeasurements,
+  getNetworkSensorsStats,
 } from "@controllers/measurementController";
+import { parseISODateParamToUTC, parseStringArrayParam } from "@utils";
 
 const router = Router();
 
@@ -17,14 +20,12 @@ router.post(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params;
-    const measurements = req.body;
     try {
       await createMeasurements(
-        networkCode,
-        gatewayMac,
-        sensorMac,
-        measurements
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.body
       );
       res.status(201).send({ message: "Measurements created successfully." });
     } catch (error) {
@@ -37,13 +38,13 @@ router.post(
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params;
-    const { startDate, endDate } = req.query;
     try {
       const measurements = await getSensorMeasurements(
-        sensorMac,
-        startDate ? new Date(startDate as string) : undefined,
-        endDate ? new Date(endDate as string) : undefined
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
       );
       res.status(200).send(measurements);
     } catch (error) {
@@ -56,13 +57,13 @@ router.get(
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params;
-    const { startDate, endDate } = req.query;
     try {
       const measurements = await getSensorStats(
-        sensorMac,
-        startDate ? new Date(startDate as string) : undefined,
-        endDate ? new Date(endDate as string) : undefined
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
       );
       res.status(200).send(measurements);
     } catch (error) {
@@ -75,13 +76,13 @@ router.get(
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params;
-    const { startDate, endDate } = req.query;
     try {
       const measurements = await getSensorOutlierMeasurements(
-        sensorMac,
-        startDate ? new Date(startDate as string) : undefined,
-        endDate ? new Date(endDate as string) : undefined
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
       );
       res.status(200).send(measurements);
     } catch (error) {
@@ -93,24 +94,53 @@ router.get(
 // Retrieve measurements for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    try {
+      const measurements = await getNetworkSensorsMeasurements(
+        req.params.networkCode,
+        parseStringArrayParam(req.query.sensorMacs),
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
+      );
+      res.status(200).json(measurements);
+    } catch (err) {
+      next(err);
+    }
   }
 );
-
 // Retrieve statistics for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    try {
+      const measurements = await getNetworkSensorsStats(
+        req.params.networkCode,
+        parseStringArrayParam(req.query.sensorMacs),
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
+      );
+      res.status(200).json(measurements);
+    } catch (err) {
+      next(err);
+    }
   }
 );
 
 // Retrieve only outliers for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    try {
+      const measurements = await getNetworkSensorsOutlierMeasurements(
+        req.params.networkCode,
+        parseStringArrayParam(req.query.sensorMacs),
+        parseISODateParamToUTC(req.query.startDate),
+        parseISODateParamToUTC(req.query.endDate)
+      );
+      res.status(200).json(measurements);
+    } catch (err) {
+      next(err);
+    }
   }
 );
 
