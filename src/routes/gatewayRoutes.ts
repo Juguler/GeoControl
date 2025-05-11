@@ -41,7 +41,8 @@ router.delete("/:gatewayMac",
     async (req, res, next) => {
         try{
             const { networkCode, gatewayMac } = req.params as {networkCode: string, gatewayMac: string};
-            res.status(200).json(await deleteGateway(networkCode,gatewayMac));
+            await deleteGateway(networkCode,gatewayMac);
+            res.status(204).send();
         } catch (e) {
             next (e);
         }
@@ -62,8 +63,8 @@ router.patch("/:gatewayMac", authenticateUser([UserType.Admin,UserType.Viewer]),
 router.post("", authenticateUser([UserType.Admin,UserType.Viewer]),async (req, res, next) => {
     try{
         const {networkCode} = req.params as {networkCode:string};
-        const gateway  = GatewayFromJSON(req.body);
-        res.status(200).json(await createGateway(networkCode,gateway));
+        await createGateway(networkCode, GatewayFromJSON(req.body));
+        res.status(201).send();
     } catch (e){
         next(e);
     }
