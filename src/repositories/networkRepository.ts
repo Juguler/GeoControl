@@ -47,7 +47,7 @@ export class NetworkRepository {
 
   async updateNetwork(
     code: string,
-    networkData: Partial<NetworkDAO>
+    updatedData: Partial<NetworkDAO>
   ): Promise<NetworkDAO> {
     findOrThrowNotFound(
       await this.repo.find({ where: { code } }),
@@ -56,16 +56,15 @@ export class NetworkRepository {
     );
     const network = await this.getNetworkByCode(code);
 
-    if (networkData.code && networkData.code !== network.code) {
+    if (updatedData.code && updatedData.code !== network.code) {
       throwConflictIfFound(
-        await this.repo.find({ where: { code: networkData.code } }),
+        await this.repo.find({ where: { code: updatedData.code } }),
         () => true,
-        `Network with code '${networkData.code}' already exists`
+        `Network with code '${updatedData.code}' already exists`
       );
     }
-    network.code = networkData.code;
-    network.name = networkData.name;
-    network.description = networkData.description;
+    
+    Object.assign(network, updatedData)
 
     return await this.repo.save(network);
   }
@@ -75,7 +74,4 @@ export class NetworkRepository {
     await this.repo.remove(network);
   }
 
-  async getNetworkById(networkCode: string): Promise<NetworkDAO> {
-    return { code: "", description: "", gateways: [], name: "" };
-  }
 }

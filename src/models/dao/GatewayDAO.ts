@@ -1,10 +1,19 @@
-import { Entity, PrimaryColumn, Column, OneToMany, ManyToOne } from "typeorm";
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  ManyToOne,
+} from "typeorm";
 import { SensorDAO as Sensor } from "./SensorDAO";
 import { NetworkDAO as Network } from "./NetworkDAO";
 
 @Entity("gateways")
 export class GatewayDAO {
-  @PrimaryColumn({ nullable: false })
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({ nullable: false, unique: true })
   macAddress: string;
 
   @Column({ nullable: false })
@@ -15,6 +24,7 @@ export class GatewayDAO {
 
   @ManyToOne(() => Network, (network) => network.gateways, {
     nullable: false,
+    onDelete: "CASCADE",
   })
   network: Network;
 
