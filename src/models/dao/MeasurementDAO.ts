@@ -14,7 +14,4 @@ export class MeasurementDAO {
 
   @Column("float", { nullable: false })
   value: number;
-
-  @Column({ type: "boolean", default: false })
-  isOutlier: boolean;
 }
