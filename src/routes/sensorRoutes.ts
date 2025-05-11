@@ -18,12 +18,12 @@ router.get(
   "",
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac } = req.params as {
-      networkCode: string;
-      gatewayMac: string;
-    };
     try {
-      res.status(200).json(await getAllSensors(networkCode, gatewayMac));
+      res
+        .status(200)
+        .json(
+          await getAllSensors(req.params.networkCode, req.params.gatewayMac)
+        );
     } catch (error) {
       next(error);
     }
@@ -35,20 +35,11 @@ router.post(
   "",
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac } = req.params as {
-      networkCode: string;
-      gatewayMac: string;
-    };
-    const { macAddress, name, description, variable, unit } = req.body;
     try {
       await createSensor(
-        networkCode,
-        gatewayMac,
-        macAddress,
-        name,
-        description,
-        variable,
-        unit
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.body
       );
       res.status(201).send("Sensor created successfully.");
     } catch (error) {
@@ -62,13 +53,16 @@ router.get(
   "/:sensorMac",
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params as {
-      networkCode: string;
-      gatewayMac: string;
-      sensorMac: string;
-    };
     try {
-      res.status(200).json(await getSensor(networkCode, gatewayMac, sensorMac));
+      res
+        .status(200)
+        .json(
+          await getSensor(
+            req.params.networkCode,
+            req.params.gatewayMac,
+            req.params.sensorMac
+          )
+        );
     } catch (error) {
       next(error);
     }
@@ -80,22 +74,12 @@ router.patch(
   "/:sensorMac",
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params as {
-      networkCode: string;
-      gatewayMac: string;
-      sensorMac: string;
-    };
-    const { macAddress, name, description, variable, unit } = req.body;
     try {
       await updateSensor(
-        networkCode,
-        gatewayMac,
-        sensorMac,
-        macAddress,
-        name,
-        description,
-        variable,
-        unit
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.body
       );
       res.status(204).send("Sensor updated successfully.");
     } catch (error) {
@@ -109,13 +93,12 @@ router.delete(
   "/:sensorMac",
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
-    const { networkCode, gatewayMac, sensorMac } = req.params as {
-      networkCode: string;
-      gatewayMac: string;
-      sensorMac: string;
-    };
     try {
-      await deleteSensor(networkCode, gatewayMac, sensorMac);
+      await deleteSensor(
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac
+      );
       res.status(204).send("Sensor deleted successfully.");
     } catch (error) {
       next(error);
