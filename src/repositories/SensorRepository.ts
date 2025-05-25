@@ -38,6 +38,7 @@ export class SensorRepository {
     sensor.gateway = gateway;
     return this.repo.save(sensor);
   }
+  
 
   async deleteSensor(sensorMac: string): Promise<void> {
     const sensor = await this.getSensorByMacAddress(sensorMac);
