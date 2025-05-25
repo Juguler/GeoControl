@@ -166,6 +166,4 @@ describe("SensorRepository: mocked database", () => {
       repo.updateSensor(fakeSensorDAO.macAddress, updatedSensor)
     ).rejects.toThrow(ConflictError);
   });
-
-  
 });
