@@ -70,7 +70,7 @@ describe("mapperService - Network part", () => {
       expect(dto).toEqual({ code: "NET100", name: "Test Network" });
     });
 
-    it("should map a NetworkDAO with gateways and sensors to DTO", () => {
+    it("should map a NetworkDAO with gateways and sensors to DTO", () => {          //may be unnecessary
       const dao: NetworkDAO = {
         id: 1,
         code: "NET100",
