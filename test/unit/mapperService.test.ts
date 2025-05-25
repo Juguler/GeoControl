@@ -54,12 +54,12 @@ describe("mapperService - Network part", () => {
         name: "Test Network",
         description: "desc",
         gateways: [
-          { macAddress: "MAC1", name: "GW1", description: "desc1", sensors: [] }
+          { macAddress: "MAC1", name: "GW1", description: "desc1" }
         ]
       });
     });
 
-    it(" map a NetworkDAO without optional fields", () => { //can be deleted later
+    it("map a NetworkDAO without optional fields", () => { //can be deleted later
       const dao: NetworkDAO = {
         id: 1,
         code: "NET100",
@@ -69,5 +69,57 @@ describe("mapperService - Network part", () => {
       const dto = mapNetworkDAOToDTO(dao);
       expect(dto).toEqual({ code: "NET100", name: "Test Network" });
     });
+
+    it("should map a NetworkDAO with gateways and sensors to DTO", () => {
+      const dao: NetworkDAO = {
+        id: 1,
+        code: "NET100",
+        name: "Test Network",
+        description: "desc",
+        gateways: [
+          { 
+            id: 2, 
+            macAddress: "MAC1", 
+            name: "GW1", 
+            description: "desc1", 
+            network: undefined as any, 
+            sensors: [
+              { 
+                id: 1, 
+                macAddress: "SENSOR1", 
+                name: "Temperature Sensor", 
+                description: "Outdoor temp", 
+                variable: "temperature", 
+                unit: "°C", 
+                gateway: undefined as any, 
+                measurements: [] 
+              }
+            ] 
+          }
+        ]
+      };
+      const dto = mapNetworkDAOToDTO(dao);
+      expect(dto).toEqual({
+        code: "NET100",
+        name: "Test Network",
+        description: "desc",
+        gateways: [
+          { 
+            macAddress: "MAC1", 
+            name: "GW1", 
+            description: "desc1",
+            sensors: [
+              {
+                macAddress: "SENSOR1",
+                name: "Temperature Sensor",
+                description: "Outdoor temp",
+                variable: "temperature",
+                unit: "°C"
+              }
+            ]
+          }
+        ]
+      });
+    });
   });
-}); 
+});
