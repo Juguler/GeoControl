@@ -13,7 +13,6 @@ import { ConflictError } from "@models/errors/ConflictError";
 jest.mock("@services/authService");
 jest.mock("@controllers/sensorController");
 
-//TODO: remove commented tests
 describe("SensorRoutes integration", () => {
   const token = "Bearer faketoken";
   const networkCode = "net123";
@@ -86,20 +85,6 @@ describe("SensorRoutes integration", () => {
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Entity not found/);
   });
-
-  /*it("Get all sensors: 500 internal error", async () => {
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.getAllSensors as jest.Mock).mockImplementation(() => {
-      throw new Error("Generic controller failure");
-    });
-
-    const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", token);
-
-    expect(response.status).toBe(500);
-    expect(response.body.message).toMatch(/Generic controller failure/);
-  });*/
 
   it("Create sensor", async () => {
     const newSensor = {
@@ -203,21 +188,6 @@ describe("SensorRoutes integration", () => {
     );
   });
 
-  /*
-  it("Create sensor: 500 internal error", async () => {
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.createSensor as jest.Mock).mockImplementation(() => {
-      throw new Error("Generic controller failure");
-    });
-
-    const response = await request(app)
-      .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", token);
-
-    expect(response.status).toBe(500);
-    expect(response.body.message).toMatch(/Generic controller failure/);
-  });*/
-
   it("Get specific sensor", async () => {
     const mockSensor: SensorDTO = {
       macAddress: "00:00:00:00:00:01",
@@ -281,23 +251,6 @@ describe("SensorRoutes integration", () => {
     expect(response.body.message).toMatch(/Entity not found/);
   });
 
-  /*
-  it("Get specific sensor: 500 internal error", async () => {
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.getSensor as jest.Mock).mockImplementation(() => {
-      throw new Error("Generic controller failure");
-    });
-
-    const response = await request(app)
-      .get(
-        `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
-      )
-      .set("Authorization", token);
-
-    expect(response.status).toBe(500);
-    expect(response.body.message).toMatch(/Generic controller failure/);
-  });*/
-
   it("Update sensor", async () => {
     const updatedSensor = {
       name: "Updated Sensor",
@@ -331,7 +284,7 @@ describe("SensorRoutes integration", () => {
   });
 
 
-  it("Update sensor: 400 BadRequestError", async () => {
+  it("Update sensor: 400 BadRequest", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
         throw new InvalidInputError("/body/xxx' must have required property 'xxx'");
@@ -390,24 +343,6 @@ describe("SensorRoutes integration", () => {
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Entity not found/);
   });
-
-  /*
-  it("Update sensor: 500 internal error", async () => {
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
-      throw new Error("Generic controller failure");
-    });
-
-    const response = await request(app)
-      .patch(
-        `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
-      )
-      .set("Authorization", token);
-
-    expect(response.status).toBe(500);
-    expect(response.body.message).toMatch(/Generic controller failure/);
-  });
-  */
 
   it("Delete sensor", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
@@ -476,21 +411,4 @@ describe("SensorRoutes integration", () => {
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Entity not found/);
   });
-
-  /*
-  it("Delete sensor: 500 internal error", async () => {
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.deleteSensor as jest.Mock).mockImplementation(() => {
-      throw new Error("Generic controller failure");
-    });
-
-    const response = await request(app)
-      .delete(
-        `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
-      )
-      .set("Authorization", token);
-
-    expect(response.status).toBe(500);
-    expect(response.body.message).toMatch(/Generic controller failure/);
-  });*/
 });
