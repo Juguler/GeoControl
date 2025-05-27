@@ -64,7 +64,7 @@ router.patch(
   async (req, res, next) => {
     try {
       res
-        .status(200)
+        .status(204)
         .json(
           await updateGateway(
             req.params.networkCode,

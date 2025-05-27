@@ -7,6 +7,7 @@ import { UnauthorizedError } from "@models/errors/UnauthorizedError";
 import { InsufficientRightsError } from "@models/errors/InsufficientRightsError";
 import {UserType} from "@models/UserType";
 import {NotFoundError} from "@errors/NotFoundError";
+import {ConflictError} from "@errors/ConflictError";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/gatewayController");
@@ -274,8 +275,59 @@ describe("GatewayRoutes integration", () => {
         expect(gatewayController.createGateway).toHaveBeenCalledWith(networkCode,gateway);
     });
     it("create a gateway: 400 BadRequest", async () => {});
-    it("create a gateway: 401 UnauthorizedError", async () => {});
-    it("create a gateway: 403 InsufficientRightsError", async () => {});
-    it("create a gateway: 404 NotFoundError", async () => {});
-    it("create a gateway: 409 ConflictError", async () => {});
+    it("create a gateway: 401 UnauthorizedError", async () => {
+        (authService.processToken as jest.Mock).mockImplementation(() => {
+            throw new UnauthorizedError("Unauthorized: No token provided");
+        });
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", "Bearer invalid")
+            .send(null);
+
+        expect(response.status).toBe(401);
+        expect(response.body.message).toMatch(/Unauthorized/);
+
+    });
+    it("create a gateway: 403 InsufficientRightsError", async () => {
+        (authService.processToken as jest.Mock).mockImplementation(() => {
+            throw new UnauthorizedError("Insufficient rights to create a gateway");
+        });
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", token)
+            .send(null);
+
+        expect(response.status).toBe(403);
+        expect(response.body.message).toMatch(/Unauthorized/);
+    });
+    it("create a gateway: 404 NotFoundError", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{
+            throw new NotFoundError("Entity not found");
+        });
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", token)
+            .send(null);
+
+        expect(response.status).toBe(404);
+        expect(response.body.message).toMatch(/Entity not found/);
+    });
+    it("create a gateway: 409 ConflictError", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{
+            throw new ConflictError("Conflict");
+        });
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", token)
+            .send(null);
+
+        expect(response.status).toBe(409);
+        expect(response.body.message).toMatch(/Conflict/);
+    });
 });
