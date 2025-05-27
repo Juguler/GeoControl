@@ -8,6 +8,7 @@ import { InsufficientRightsError } from "@models/errors/InsufficientRightsError"
 import {UserType} from "@models/UserType";
 import {NotFoundError} from "@errors/NotFoundError";
 import {ConflictError} from "@errors/ConflictError";
+import {getGateways} from "@controllers/gatewayController";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/gatewayController");
