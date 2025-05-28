@@ -25,14 +25,14 @@ app.use(
 );
 
 //validator
-/*
+
 app.use(
   OpenApiValidator.middleware({
     apiSpec: CONFIG.SWAGGER_V1_FILE_PATH,
     validateRequests: true, // (default)
     validateResponses: true, // false by default
   }),
-);*/
+);
 
 app.use(CONFIG.ROUTES.V1_AUTH, authenticationRouter);
 app.use(CONFIG.ROUTES.V1_USERS, userRouter);
