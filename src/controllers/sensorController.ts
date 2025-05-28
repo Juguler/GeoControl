@@ -26,6 +26,14 @@ export async function createSensor(
 ): Promise<void> {
   // Check if the networkCode is valid and the gatewayMac belongs to the network
   const gateway = await findGatewayInNetwork(networkCode, gatewayMac);
+
+  // Check if the sensor MAC address is in the correct format (e.g., "00:11:22:33:44:55")
+  if (!/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(sensor.macAddress)) {
+    throw new InvalidInputError(
+      `Invalid MAC address format: ${sensor.macAddress}`
+    );
+  }
+
   const sensorRepo = new SensorRepository();
   const sensorData = new SensorDAO();
   sensorData.macAddress = sensor.macAddress;
@@ -41,11 +49,7 @@ export async function getSensor(
   gatewayMac: string,
   sensorMac: string
 ): Promise<SensorDTO> {
-  await findSensorInGatewayOfNetwork(
-    networkCode,
-    gatewayMac,
-    sensorMac
-  );
+  await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
   const sensorRepo = new SensorRepository();
   const sensor = await sensorRepo.getSensorByMacAddress(sensorMac);
   return mapSensorDAOToDTO(sensor);
@@ -56,11 +60,7 @@ export async function deleteSensor(
   gatewayMac: string,
   sensorMac: string
 ): Promise<void> {
-  await findSensorInGatewayOfNetwork(
-    networkCode,
-    gatewayMac,
-    sensorMac
-  );
+  await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
   const sensorRepo = new SensorRepository();
   await sensorRepo.deleteSensor(sensorMac);
 }
@@ -71,11 +71,7 @@ export async function updateSensor(
   sensorMac: string,
   sensor: Partial<SensorDTO>
 ): Promise<void> {
-  await findSensorInGatewayOfNetwork(
-    networkCode,
-    gatewayMac,
-    sensorMac
-  );
+  await findSensorInGatewayOfNetwork(networkCode, gatewayMac, sensorMac);
   const sensorRepo = new SensorRepository();
   const sensorUpdate: Partial<SensorDAO> = {
     macAddress: sensor.macAddress,
@@ -92,7 +88,8 @@ export async function findGatewayInNetwork(
   gatewayMac: string
 ): Promise<GatewayDAO> {
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
+  const network =  await networkRepo.getNetworkByCode(networkCode);
+
   const gateway = network.gateways.find(
     (gateway) => gateway.macAddress === gatewayMac
   );
