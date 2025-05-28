@@ -14,7 +14,6 @@ jest.mock("@repositories/SensorRepository");
 jest.mock("@repositories/NetworkRepository");
 jest.mock("@repositories/GatewayRepository");
 
-//TODO: probably here you should test all the possible errors that are not tested at repository level
 
 describe("SensorController integration", () => {
   const fakeSensorDAO: SensorDAO = {

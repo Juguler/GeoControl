@@ -27,13 +27,6 @@ export async function createSensor(
   // Check if the networkCode is valid and the gatewayMac belongs to the network
   const gateway = await findGatewayInNetwork(networkCode, gatewayMac);
 
-  // Check if the sensor MAC address is in the correct format (e.g., "00:11:22:33:44:55")
-  if (!/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/.test(sensor.macAddress)) {
-    throw new InvalidInputError(
-      `Invalid MAC address format: ${sensor.macAddress}`
-    );
-  }
-
   const sensorRepo = new SensorRepository();
   const sensorData = new SensorDAO();
   sensorData.macAddress = sensor.macAddress;
