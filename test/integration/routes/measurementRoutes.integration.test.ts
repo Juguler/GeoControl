@@ -22,13 +22,16 @@ describe("MeasurementRoutes integration", () => {
     jest.clearAllMocks();
   });
 
+  
   describe("POST /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements", () => {
     const url =
       "/api/v1/networks/NET001/gateways/AA:BB:CC:DD:EE:FF/sensors/11:22:33:44:55:66/measurements";
-    const measurementData = {
-      createdAt: "2025-05-24T16:00:00Z",
-      value: 25.5,
-    };
+    const measurementData = [
+      {
+        createdAt: "2025-05-24T16:00:00Z",
+        value: 25.5,
+      },
+    ];
 
     it("should create measurements successfully for admin user", async () => {
       // Mock successful authentication for admin user (processToken resolves without error)
@@ -44,9 +47,7 @@ describe("MeasurementRoutes integration", () => {
         .send(measurementData)
         .expect(201);
 
-      expect(response.body).toEqual({
-        message: "Measurements created successfully.",
-      });
+      expect(response.text).toBe("Measurements created successfully.");
       expect(
         mockedMeasurementController.createMeasurements
       ).toHaveBeenCalledWith(
@@ -71,9 +72,7 @@ describe("MeasurementRoutes integration", () => {
         .send(measurementData)
         .expect(201);
 
-      expect(response.body).toEqual({
-        message: "Measurements created successfully.",
-      });
+      expect(response.text).toBe("Measurements created successfully.");
     });
 
     it("should return 401 for unauthorized user", async () => {
@@ -130,7 +129,10 @@ describe("MeasurementRoutes integration", () => {
         mockMeasurements
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response, not Date objects
       const expectedResponse = {
@@ -170,6 +172,7 @@ describe("MeasurementRoutes integration", () => {
 
       const response = await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           startDate: startDate,
           endDate: endDate,
@@ -225,7 +228,10 @@ describe("MeasurementRoutes integration", () => {
     it("should retrieve sensor statistics successfully", async () => {
       mockedMeasurementController.getSensorStats.mockResolvedValue(mockStats);
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response
       const expectedResponse = {
@@ -254,6 +260,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           startDate: startDate,
           endDate: endDate,
@@ -298,7 +305,10 @@ describe("MeasurementRoutes integration", () => {
         mockOutliers
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response
       const expectedResponse = {
@@ -338,6 +348,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           startDate: startDate,
           endDate: endDate,
@@ -402,7 +413,10 @@ describe("MeasurementRoutes integration", () => {
         mockNetworkMeasurements
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response
       const expectedResponse = [
@@ -462,6 +476,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           sensorMacs: sensorMacs.join(","),
         })
@@ -483,6 +498,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           sensorMacs: sensorMacs.join(","),
           startDate: startDate,
@@ -500,25 +516,31 @@ describe("MeasurementRoutes integration", () => {
       );
     });
   });
-
+  
   describe("GET /api/v1/networks/:networkCode/stats", () => {
     const url = "/api/v1/networks/NET001/stats";
-    const mockNetworkStats: StatsDTO[] = [
+    const mockNetworkStats: { sensorMacAddress: string; stats: StatsDTO }[] = [
       {
-        startDate: new Date("2025-05-24T00:00:00Z"),
-        endDate: new Date("2025-05-24T23:59:59Z"),
-        mean: 25.75,
-        variance: 0.0625,
-        upperThreshold: 26.25,
-        lowerThreshold: 25.25,
+        sensorMacAddress: "11:22:33:44:55:66",
+        stats: {
+          startDate: new Date("2025-05-24T00:00:00Z"),
+          endDate: new Date("2025-05-24T23:59:59Z"),
+          mean: 25.75,
+          variance: 0.0625,
+          upperThreshold: 26.25,
+          lowerThreshold: 25.25,
+        },
       },
       {
-        startDate: new Date("2025-05-24T00:00:00Z"),
-        endDate: new Date("2025-05-24T23:59:59Z"),
-        mean: 24.8,
-        variance: 0.04,
-        upperThreshold: 25.2,
-        lowerThreshold: 24.4,
+        sensorMacAddress: "11:22:33:44:55:77",
+        stats: {
+          startDate: new Date("2025-05-24T00:00:00Z"),
+          endDate: new Date("2025-05-24T23:59:59Z"),
+          mean: 24.8,
+          variance: 0.04,
+          upperThreshold: 25.2,
+          lowerThreshold: 24.4,
+        },
       },
     ];
 
@@ -531,25 +553,34 @@ describe("MeasurementRoutes integration", () => {
         mockNetworkStats
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response
       const expectedResponse = [
         {
-          startDate: "2025-05-24T00:00:00.000Z",
-          endDate: "2025-05-24T23:59:59.000Z",
-          mean: 25.75,
-          variance: 0.0625,
-          upperThreshold: 26.25,
-          lowerThreshold: 25.25,
+          sensorMacAddress: "11:22:33:44:55:66",
+          stats: {
+            startDate: "2025-05-24T00:00:00.000Z",
+            endDate: "2025-05-24T23:59:59.000Z",
+            mean: 25.75,
+            variance: 0.0625,
+            upperThreshold: 26.25,
+            lowerThreshold: 25.25,
+          },
         },
         {
-          startDate: "2025-05-24T00:00:00.000Z",
-          endDate: "2025-05-24T23:59:59.000Z",
-          mean: 24.8,
-          variance: 0.04,
-          upperThreshold: 25.2,
-          lowerThreshold: 24.4,
+          sensorMacAddress: "11:22:33:44:55:77",
+          stats: {
+            startDate: "2025-05-24T00:00:00.000Z",
+            endDate: "2025-05-24T23:59:59.000Z",
+            mean: 24.8,
+            variance: 0.04,
+            upperThreshold: 25.2,
+            lowerThreshold: 24.4,
+          },
         },
       ];
 
@@ -568,6 +599,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           startDate: startDate,
           endDate: endDate,
@@ -614,7 +646,10 @@ describe("MeasurementRoutes integration", () => {
         mockNetworkOutliers
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       // Expect ISO string dates in the response
       const expectedResponse = [
@@ -652,6 +687,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({
           sensorMacs: sensorMacs.join(","),
           startDate: startDate,
@@ -686,8 +722,6 @@ describe("MeasurementRoutes integration", () => {
         .send("{ invalid json }")
         .expect(400);
     });
-
-    
   });
 
   describe("Query parameter parsing", () => {
@@ -695,7 +729,7 @@ describe("MeasurementRoutes integration", () => {
       mockedAuthService.processToken.mockResolvedValue(undefined);
     });
 
-    it("should handle invalid date formats gracefully", async () => {
+    it("should return 400 for invalid date query parameters", async () => {
       const url = "/api/v1/networks/NET001/measurements";
       mockedMeasurementController.getNetworkSensorsMeasurements.mockResolvedValue(
         []
@@ -703,24 +737,24 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
-        .query({
-          startDate: "invalid-date",
-          endDate: "2025-05-24T23:59:59Z",
-        })
-        .expect(200);
+        .set("Authorization", "Bearer valid-token")
+        .query([
+          {
+            startDate: "invalid-date",
+            endDate: "2025-05-24T23:59:59Z",
+          },
+        ])
+        .expect(400);
     });
 
-    it("should handle empty sensorMacs parameter", async () => {
+    it("should return 400 for empty sensorMacs query parameter", async () => {
       const url = "/api/v1/networks/NET001/measurements";
-      mockedMeasurementController.getNetworkSensorsMeasurements.mockResolvedValue(
-        []
-      );
 
-      await request(app).get(url).query({ sensorMacs: "" }).expect(200);
-
-      expect(
-        mockedMeasurementController.getNetworkSensorsMeasurements
-      ).toHaveBeenCalledWith("NET001", expect.any(Array), undefined, undefined);
+      await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .query({ sensorMacs: "" })
+        .expect(400);
     });
 
     it("should handle multiple sensor MAC addresses", async () => {
@@ -736,6 +770,7 @@ describe("MeasurementRoutes integration", () => {
 
       await request(app)
         .get(url)
+        .set("Authorization", "Bearer valid-token")
         .query({ sensorMacs: sensorMacs.join(",") })
         .expect(200);
 
@@ -767,7 +802,10 @@ describe("MeasurementRoutes integration", () => {
         measurements
       );
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       expect(response.body).toHaveProperty("sensorMacAddress");
       expect(response.body).toHaveProperty("measurements");
@@ -789,7 +827,10 @@ describe("MeasurementRoutes integration", () => {
       };
       mockedMeasurementController.getSensorStats.mockResolvedValue(stats);
 
-      const response = await request(app).get(url).expect(200);
+      const response = await request(app)
+        .get(url)
+        .set("Authorization", "Bearer valid-token")
+        .expect(200);
 
       expect(response.body).toHaveProperty("mean", 25.0);
       expect(response.body).toHaveProperty("variance", 4.0);
@@ -811,7 +852,7 @@ describe("MeasurementRoutes integration", () => {
       await request(app)
         .post(url)
         .set("Authorization", "Bearer expired-token")
-        .send({ value: 25.5, createdAt: new Date() })
+        .send([{ value: 25.5, createdAt: new Date() }])
         .expect(401);
     });
 

@@ -496,8 +496,8 @@ describe("MeasurementController Integration Tests", () => {
         expect(result).toHaveLength(2);
 
         // Verify calculations for both sensors
-        expect(result[0].mean).toBeCloseTo(10, 2);
-        expect(result[1].mean).toBeCloseTo(25, 2);
+        expect(result[0].stats.mean).toBeCloseTo(10, 2);
+        expect(result[1].stats.mean).toBeCloseTo(25, 2);
       });
 
       it("should handle date range for network stats", async () => {
