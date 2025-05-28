@@ -19,11 +19,10 @@ describe("UserRoutes integration", () => {
     jest.clearAllMocks();
   });
 
-  
   it("get all users", async () => {
     const mockUsers: UserDTO[] = [
       { username: "admin", type: UserType.Admin },
-      { username: "viewer", type: UserType.Viewer }
+      { username: "viewer", type: UserType.Viewer },
     ];
 
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
@@ -36,7 +35,7 @@ describe("UserRoutes integration", () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(mockUsers);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
-      UserType.Admin
+      UserType.Admin,
     ]);
     expect(userController.getAllUsers).toHaveBeenCalled();
   });
@@ -68,7 +67,11 @@ describe("UserRoutes integration", () => {
   });
 
   it("create user", async () => {
-    const newUser: UserDTO = { username: "newuser", type: UserType.Viewer };
+    const newUser: UserDTO = {
+      username: "newuser",
+      password: "password",
+      type: UserType.Viewer,
+    };
 
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (userController.createUser as jest.Mock).mockResolvedValue(undefined);
@@ -80,7 +83,7 @@ describe("UserRoutes integration", () => {
 
     expect(response.status).toBe(201);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
-      UserType.Admin
+      UserType.Admin,
     ]);
     expect(userController.createUser).toHaveBeenCalledWith(newUser);
   });
@@ -93,7 +96,11 @@ describe("UserRoutes integration", () => {
     const response = await request(app)
       .post("/api/v1/users")
       .set("Authorization", "Bearer invalid")
-      .send({ username: "newuser", type: UserType.Viewer });
+      .send({
+        username: "newuser",
+        password: "password",
+        type: UserType.Viewer,
+      });
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
@@ -107,14 +114,22 @@ describe("UserRoutes integration", () => {
     const response = await request(app)
       .post("/api/v1/users")
       .set("Authorization", token)
-      .send({ username: "newuser", type: UserType.Viewer });
+      .send({
+        username: "newuser",
+        password: "password",
+        type: UserType.Viewer,
+      });
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
   });
 
   it("create user: 409 username already in use", async () => {
-    const newUser: UserDTO = { username: "existinguser", type: UserType.Viewer };
+    const newUser: UserDTO = {
+      username: "existinguser",
+      password: "password",
+      type: UserType.Viewer,
+    };
 
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (userController.createUser as jest.Mock).mockImplementation(() => {
@@ -143,7 +158,7 @@ describe("UserRoutes integration", () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(mockUser);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
-      UserType.Admin
+      UserType.Admin,
     ]);
     expect(userController.getUser).toHaveBeenCalledWith("admin");
   });
@@ -198,7 +213,7 @@ describe("UserRoutes integration", () => {
 
     expect(response.status).toBe(204);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
-      UserType.Admin
+      UserType.Admin,
     ]);
     expect(userController.deleteUser).toHaveBeenCalledWith("admin");
   });
