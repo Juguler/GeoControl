@@ -27,7 +27,7 @@ router.post(
         req.params.sensorMac,
         req.body
       );
-      res.status(201).send({ message: "Measurements created successfully." });
+      res.status(201).send("Measurements created successfully.");
     } catch (error) {
       next(error);
     }

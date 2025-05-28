@@ -54,9 +54,7 @@ describe("Measurement Routes E2E", () => {
         .send(measurementData);
 
       expect(res.status).toBe(201);
-      expect(res.body).toEqual({
-        message: "Measurements created successfully.",
-      });
+      expect(res.text).toBe("Measurements created successfully.");
     });
 
     it("should create measurements successfully as operator", async () => {
@@ -73,9 +71,7 @@ describe("Measurement Routes E2E", () => {
         .send(measurementData);
 
       expect(res.status).toBe(201);
-      expect(res.body).toEqual({
-        message: "Measurements created successfully.",
-      });
+      expect(res.text).toBe("Measurements created successfully.");
     });
 
     it("should reject measurements from viewer user (403)", async () => {
@@ -403,13 +399,15 @@ describe("Measurement Routes E2E", () => {
 
       // Check structure of statistics if any exist
       if (res.body.length > 0) {
-        res.body.forEach((stats: any) => {
-          expect(stats).toHaveProperty("startDate");
-          expect(stats).toHaveProperty("endDate");
-          expect(stats).toHaveProperty("mean");
-          expect(stats).toHaveProperty("variance");
-          expect(stats).toHaveProperty("upperThreshold");
-          expect(stats).toHaveProperty("lowerThreshold");
+        res.body.forEach((sensorStats: any) => {
+          expect(sensorStats).toHaveProperty("sensorMacAddress");
+          expect(sensorStats).toHaveProperty("stats");
+          expect(sensorStats.stats).toHaveProperty("startDate");
+          expect(sensorStats.stats).toHaveProperty("endDate");
+          expect(sensorStats.stats).toHaveProperty("mean");
+          expect(sensorStats.stats).toHaveProperty("variance");
+          expect(sensorStats.stats).toHaveProperty("upperThreshold");
+          expect(sensorStats.stats).toHaveProperty("lowerThreshold");
         });
       }
     });
@@ -461,7 +459,7 @@ describe("Measurement Routes E2E", () => {
           `/api/v1/networks/${createdNetworkCode}/gateways/${createdGatewayMac}/sensors/${createdSensorMacs[0]}/measurements`
         )
         .set("Authorization", "Bearer invalid-token")
-        .send({ createdAt: "2025-05-24T19:00:00Z", value: 25.0 });
+        .send([{ createdAt: "2025-05-24T19:00:00Z", value: 25.0 }]);
 
       expect(res.status).toBe(401);
     });
@@ -475,7 +473,7 @@ describe("Measurement Routes E2E", () => {
           `/api/v1/networks/${createdNetworkCode}/gateways/${createdGatewayMac}/sensors/${createdSensorMacs[0]}/measurements`
         )
         .set("Authorization", `Bearer ${expiredToken}`)
-        .send({ createdAt: "2025-05-24T19:00:00Z", value: 25.0 });
+        .send([{ createdAt: "2025-05-24T19:00:00Z", value: 25.0 }]);
 
       expect(res.status).toBe(401);
     });

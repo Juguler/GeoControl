@@ -206,16 +206,26 @@ export async function getNetworkSensorsStats(
   sensorMacs?: string[],
   startDate?: Date,
   endDate?: Date
-): Promise<StatsDTO[]> {
+): Promise<{ sensorMacAddress: string; stats: StatsDTO }[]> {
   const validSensorMacs = await validateSensorMacsInNetwork(
     networkCode,
     sensorMacs
   );
 
   return Promise.all(
-    validSensorMacs.map((sensorMac) =>
-      getSensorStats(networkCode, "", sensorMac, startDate, endDate)
-    )
+    validSensorMacs.map(async (sensorMac) => {
+      const stats = await getSensorStats(
+        networkCode,
+        "",
+        sensorMac,
+        startDate,
+        endDate
+      );
+      return {
+        sensorMacAddress: sensorMac,
+        stats,
+      };
+    })
   );
 }
 
