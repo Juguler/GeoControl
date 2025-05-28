@@ -119,15 +119,19 @@ describe("SensorRoutes integration", () => {
   it("Create sensor: 400 BadRequestError", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.createSensor as jest.Mock).mockImplementation(() => {
-      throw new InvalidInputError("/body/xxx' must have required property 'xxx'");
+      throw new InvalidInputError(
+        "request/body must have required property 'macAddress'"
+      );
     });
-   
+
     const response = await request(app)
       .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
       .set("Authorization", token)
       .send({}); // Sending empty body to trigger BadRequestError
     expect(response.status).toBe(400);
-    expect(response.body.message).toMatch("/body/xxx' must have required property 'xxx'");
+    expect(response.body.message).toMatch(
+      "request/body must have required property 'macAddress'"
+    );
   });
 
   it("Create sensor: 401 UnauthorizedError", async () => {
@@ -135,9 +139,18 @@ describe("SensorRoutes integration", () => {
       throw new UnauthorizedError("Unauthorized: No token provided");
     });
 
+    const validSensor = {
+      macAddress: "00:00:00:00:00:03",
+      name: "Test",
+      description: "desc",
+      variable: "humidity",
+      unit: "Percentage",
+    };
+
     const response = await request(app)
       .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", "Bearer invalid");
+      .set("Authorization", "Bearer invalid")
+      .send(validSensor);
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
@@ -148,9 +161,19 @@ describe("SensorRoutes integration", () => {
       throw new InsufficientRightsError("Insufficient rights to create sensor");
     });
 
+    const validSensor = {
+      macAddress: "00:00:00:00:00:03",
+      name: "Test",
+      description: "desc",
+      variable: "humidity",
+      unit: "Percentage",
+    };
+
     const response = await request(app)
       .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json")
+      .send(validSensor);
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
@@ -162,9 +185,19 @@ describe("SensorRoutes integration", () => {
       throw new NotFoundError("Entity not found");
     });
 
+    const validSensor = {
+      macAddress: "00:00:00:00:00:03",
+      name: "Test",
+      description: "desc",
+      variable: "humidity",
+      unit: "Percentage",
+    };
+
     const response = await request(app)
       .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json")
+      .send(validSensor);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Entity not found/);
@@ -178,9 +211,19 @@ describe("SensorRoutes integration", () => {
       );
     });
 
+    const validSensor = {
+      macAddress: "00:00:00:00:00:03",
+      name: "Test",
+      description: "desc",
+      variable: "humidity",
+      unit: "Percentage",
+    };
+
     const response = await request(app)
       .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`)
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json")
+      .send(validSensor);
 
     expect(response.status).toBe(409);
     expect(response.body.message).toMatch(
@@ -283,19 +326,24 @@ describe("SensorRoutes integration", () => {
     );
   });
 
-
   it("Update sensor: 400 BadRequest", async () => {
-      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
-        throw new InvalidInputError("/body/xxx' must have required property 'xxx'");
-      });
-    
-      const response = await request(app)
-        .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`)
-        .set("Authorization", token)
-        .send({}); // Sending empty body to trigger BadRequestError
-      expect(response.status).toBe(400);
-      expect(response.body.message).toMatch("/body/xxx' must have required property 'xxx'");
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
+      throw new InvalidInputError(
+        "/body/xxx' must have required property 'xxx'"
+      );
+    });
+
+    const response = await request(app)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
+      )
+      .set("Authorization", token)
+      .send({}); // Sending empty body to trigger BadRequestError
+    expect(response.status).toBe(400);
+    expect(response.body.message).toMatch(
+      "/body/xxx' must have required property 'xxx'"
+    );
   });
 
   it("Update sensor: 401 UnauthorizedError", async () => {
@@ -307,7 +355,8 @@ describe("SensorRoutes integration", () => {
       .patch(
         `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
       )
-      .set("Authorization", "Bearer invalid");
+      .set("Authorization", "Bearer invalid")
+      .set("Content-Type", "application/json");
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
@@ -322,7 +371,8 @@ describe("SensorRoutes integration", () => {
       .patch(
         `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
       )
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json");
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Forbidden: Insufficient rights/);
@@ -338,7 +388,8 @@ describe("SensorRoutes integration", () => {
       .patch(
         `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
       )
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json");
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Entity not found/);
@@ -352,7 +403,8 @@ describe("SensorRoutes integration", () => {
       .delete(
         `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/00:00:00:00:00:01`
       )
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json");
 
     expect(response.status).toBe(204);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
