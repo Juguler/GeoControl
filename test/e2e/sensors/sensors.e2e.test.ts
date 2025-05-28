@@ -10,9 +10,12 @@ import { NetworkRepository } from "@repositories/networkRepository";
 import { GatewayRepository } from "@repositories/gatewayRepository";
 
 let gateway: GatewayDAO;
+let gatewayNoSensors: GatewayDAO;
+let gatewayOneSensor: GatewayDAO;
 let network: NetworkDAO;
 let sensor: SensorDAO;
 let sensor2: SensorDAO;
+let sensor3: SensorDAO;
 
 let token: string;
 let tokenViewer: string;
@@ -38,6 +41,20 @@ beforeAll(async () => {
   gateway.network = network;
   await gatewayRepo.createGateway(gateway);
 
+  gatewayNoSensors = new GatewayDAO();
+  gatewayNoSensors.macAddress = "00:00:00:00:00:04";
+  gatewayNoSensors.name = "Gateway without sensors";
+  gatewayNoSensors.description = "Gateway without sensors Description";
+  gatewayNoSensors.network = network;
+  await gatewayRepo.createGateway(gatewayNoSensors);
+
+  gatewayOneSensor = new GatewayDAO();
+  gatewayOneSensor.macAddress = "00:00:00:00:00:05";
+  gatewayOneSensor.name = "Gateway with one sensor";
+  gatewayOneSensor.description = "Gateway with one sensor Description";
+  gatewayOneSensor.network = network;
+  await gatewayRepo.createGateway(gatewayOneSensor);
+
   sensor = new SensorDAO();
   sensor.macAddress = "00:00:00:00:00:02";
   sensor.name = "Sensor 1";
@@ -53,6 +70,14 @@ beforeAll(async () => {
   sensor2.variable = "humidity";
   sensor2.unit = "Percent";
   await sensorRepo.createSensor(gateway, sensor2);
+
+  sensor3 = new SensorDAO();
+  sensor3.macAddress = "00:00:00:00:00:06";
+  sensor3.name = "Sensor 3";
+  sensor3.description = "Description 3";
+  sensor3.variable = "pressure";
+  sensor3.unit = "Pascal";
+  await sensorRepo.createSensor(gatewayOneSensor, sensor3);
 });
 
 afterAll(async () => {
@@ -60,7 +85,22 @@ afterAll(async () => {
 });
 
 describe("GET /sensors (e2e)", () => {
-  it("Get all sensors of a gateway", async () => {
+  it("Get all sensors of a gateway - 0 iterations", async () => {
+    const res = await request(app)
+      .get(
+        `/api/v1/networks/${network.code}/gateways/${gatewayNoSensors.macAddress}/sensors`
+      )
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.length).toBe(0);
+
+    const names = res.body.map((s: any) => s.name);
+
+    expect(names).toEqual([]);
+  });
+
+  it("Get all sensors of a gateway - N iterations", async () => {
     const res = await request(app)
       .get(
         `/api/v1/networks/${network.code}/gateways/${gateway.macAddress}/sensors`
@@ -73,6 +113,21 @@ describe("GET /sensors (e2e)", () => {
     const names = res.body.map((s: any) => s.name).sort();
 
     expect(names).toEqual(["Sensor 1", "Sensor 2"]);
+  });
+
+  it("Get all sensors of a gateway - 1 iterations", async () => {
+    const res = await request(app)
+      .get(
+        `/api/v1/networks/${network.code}/gateways/${gatewayOneSensor.macAddress}/sensors`
+      )
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.length).toBe(1);
+
+    const names = res.body.map((s: any) => s.name).sort();
+
+    expect(names).toEqual(["Sensor 3"]);
   });
 
   it("Get all sensors of a gateway: Unauthorized", async () => {
@@ -186,7 +241,7 @@ describe("POST /sensors (e2e)", () => {
       .send(newSensor);
 
     expect(res.status).toBe(400);
-    expect(res.body.name).toMatch(/BadRequest/);
+    expect(res.body.name).toMatch(/Bad Request/);
   });
 
   it("Create a sensor: Unauthorized", async () => {
@@ -291,19 +346,26 @@ describe("PATCH /sensors (e2e)", () => {
     expect(res.body).toEqual({});
   });
 
-  //TODO: check this case (telegram)
- /* it("Update a sensor: BadRequest", async () => {
+
+ it("Update a sensor: BadRequest", async () => {
+    const updatedSensor = {
+      macAddress: "",
+      name: "Bad Request Sensor",
+      description: "Bad Request Sensor Description",
+      variable: "voltage",
+      unit: "Volt",
+    };
     const res = await request(app)
       .patch(
         `/api/v1/networks/${network.code}/gateways/${gateway.macAddress}/sensors/${sensor.macAddress}`
       )
       .set("Authorization", `Bearer ${token}`)
-      .send({}); //sending empty body to trigger BadRequestError
+      .send(updatedSensor);
 
     expect(res.status).toBe(400);
-    expect(res.body.name).toMatch(/BadRequest/);
+    expect(res.body.name).toMatch(/Bad Request/);
   }
-  );*/
+  );
   
   it("Update a sensor: Unauthorized", async () => {
     const updatedSensor = {
