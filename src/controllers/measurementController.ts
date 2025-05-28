@@ -29,9 +29,13 @@ export async function createMeasurements(
     if (!measurement.createdAt || typeof measurement.value !== "number") {
       throw new InvalidInputError("Invalid measurement format.");
     }
+    const measurementDate = new Date(measurement.createdAt);
+    if (measurementDate > new Date()) {
+      throw new InvalidInputError("Measurement date cannot be in the future.");
+    }
     await measurementRepo.createMeasurement(
       sensor,
-      new Date(measurement.createdAt),
+      measurementDate,
       measurement.value
     );
   }
