@@ -62,6 +62,7 @@ describe ("GatewayController Integration", ()=>{
     });
     it("getGatewaysByMacAddress: network not found", async()=>{
 
+
     });
     it("getGatewaysByMacAddress: macAddress not valid", async()=>{
 

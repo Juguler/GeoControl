@@ -3,10 +3,13 @@ import { NetworkRepository } from "@repositories/networkRepository";
 import { mapGatewayDAOToDTO } from "@services/mapperService";
 import { GatewayRepository } from "@repositories/gatewayRepository";
 import { GatewayDAO } from "@dao/GatewayDAO";
+import {throwConflictIfFound} from "@utils";
 
 //retrieve all the gateways of a specific network
 export async function getGateways(networkCode: string): Promise<GatewayDTO[]> {
   const gatewayRepo = new GatewayRepository();
+  const networkRepository = new NetworkRepository();
+  const net=await networkRepository.getNetworkByCode(networkCode);
   return (await gatewayRepo.getAllGateways(networkCode)).map(mapGatewayDAOToDTO);
 }
 
@@ -16,6 +19,8 @@ export async function getGatewayByMacAddress(
   macAddress: string
 ): Promise<GatewayDTO> {
   const gatewayRepo = new GatewayRepository();
+  const networkRepository = new NetworkRepository();
+  const net=await networkRepository.getNetworkByCode(networkCode);
   return mapGatewayDAOToDTO(
     await gatewayRepo.getGatewayByMacAddress(networkCode, macAddress)
   );
@@ -24,6 +29,8 @@ export async function getGatewayByMacAddress(
 //delete gateway
 export async function deleteGateway(networkCode: string, macAddress: string) {
   const gatewayRepo = new GatewayRepository();
+  const networkRepository = new NetworkRepository();
+  await networkRepository.deleteNetwork(networkCode);
   await gatewayRepo.deleteGateway(networkCode, macAddress);
 }
 
@@ -34,11 +41,13 @@ export async function updateGateway(
   gatewayDto: GatewayDTO
 ): Promise<void> {
   const gatewayRepo = new GatewayRepository();
+  const networkRepository = new NetworkRepository();
   const gateway: Partial<GatewayDAO> = {
     name: gatewayDto.name,
     description: gatewayDto.description,
     macAddress: gatewayDto.macAddress,
   };
+  await networkRepository.getNetworkByCode(networkCode);
   await gatewayRepo.updateGateway(networkCode, gatewayMac, gateway);
 }
 

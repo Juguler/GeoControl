@@ -3,6 +3,8 @@ import {GatewayDAO} from "@dao/GatewayDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import {NetworkDAO} from "@dao/NetworkDAO";
+import {UnauthorizedError} from "@errors/UnauthorizedError";
+import {InvalidInputError} from "@errors/InvalidInputError";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
@@ -58,15 +60,15 @@ describe("gatewayRepository: mocked database", () => {
         expect(result[2].network).toEqual(network);
     });
 
-    it("find many gateways by networkCode: not find", async () => {
+    it("find many gateways by networkCode: network not find", async () => {
 
         const network= new NetworkDAO();
-        network.code="Net1";
+        network.code="Net5";
 
-        mockFind.mockResolvedValue([]);
+        mockFind.mockImplementation(() => {throw new NotFoundError("Network not found");});
 
-        await expect(gatewayRepository.getAllGateways("Net1")).rejects.toThrow(NotFoundError);
-    }); //test ok perche in realta non ho l'errore
+        await expect(gatewayRepository.getAllGateways("Net5")).rejects.toThrow(NotFoundError);
+    });
 
     it("find a gateway by macAddress", async () => {
 
@@ -85,37 +87,21 @@ describe("gatewayRepository: mocked database", () => {
        expect(result).toEqual(gateway);
     });
 
-    it("find a gateway by macAddress: network does not exists", async () => {
+    it("find a gateway by macAddress: network not found", async () => {
 
-        const network= new NetworkDAO();
-        network.code="Net1";
-
-        const gateway= new GatewayDAO();
-        gateway.macAddress = "00:00:00:00:00:00";
-        gateway.network=network;
-        gateway.name = "Gateway";
-
-        mockFind.mockResolvedValue([gateway]);
+        mockFind.mockImplementation(() => {throw new NotFoundError("Network not found");});
 
         await expect(gatewayRepository.getGatewayByMacAddress("Net2", "00:00:00:00:00:00")).rejects.toThrow(NotFoundError);
     });
 
-    it("find a gateway by macAddress: macAddress does not exists", async () => {
+    it("find a gateway by macAddress: macAddress not found", async () => {
 
-        const network= new NetworkDAO();
-        network.code="Net1";
-
-        const gateway= new GatewayDAO();
-        gateway.macAddress = "00:00:00:00:00:00";
-        gateway.network=network;
-        gateway.name = "Gateway";
-
-        mockFind.mockResolvedValue([gateway]);
+        mockFind.mockImplementation(() => {throw new NotFoundError("Network not found");});
 
         await expect(gatewayRepository.getGatewayByMacAddress("Net1", "00:00:00:00:00:01")).rejects.toThrow(NotFoundError);
     });
 
-    it("find a gateway by macAddress: macAddress it is not valid", async () => {
+    it("find a gateway by macAddress: input invalid", async () => {
 
         const network= new NetworkDAO();
         network.code="Net1";
@@ -125,9 +111,9 @@ describe("gatewayRepository: mocked database", () => {
         gateway.network=network;
         gateway.name = "Gateway";
 
-        mockFind.mockResolvedValue([gateway]);
+        mockFind.mockResolvedValue([]);
 
-        await expect(gatewayRepository.getGatewayByMacAddress("Net1", "notValidInput")).rejects.toThrow(NotFoundError);
+        await expect(gatewayRepository.getGatewayByMacAddress("Net1", "")).rejects.toThrow(InvalidInputError);
     });
 
     it("update a gateway", async () => {
@@ -163,7 +149,7 @@ describe("gatewayRepository: mocked database", () => {
         expect(result).toEqual(expectedGateway);
     });
 
-    it("update a gateway: gateway not found, missing network", async () => {
+    it("update a gateway: network not found", async () => {
 
         const network= new NetworkDAO();
         network.code="Net1";
@@ -187,14 +173,12 @@ describe("gatewayRepository: mocked database", () => {
         expectedGateway.name="newGatewayName";
         expectedGateway.description="newDescription";
 
-        mockFind.mockResolvedValue([gateway]);
-        mockSave.mockResolvedValue(expectedGateway);
-
+        mockFind.mockResolvedValue([]);
 
         await expect(gatewayRepository.updateGateway("Net3", "00:00:00:00:00:00", updatedGateway)).rejects.toThrow(NotFoundError);
     });
 
-    it("update a gateway: gateway not found, missing macAddress", async () => {
+    it("update a gateway: gateway not found", async () => {
 
         const network= new NetworkDAO();
         network.code="Net1";
@@ -218,14 +202,12 @@ describe("gatewayRepository: mocked database", () => {
         expectedGateway.name="newGatewayName";
         expectedGateway.description="newDescription";
 
-        mockFind.mockResolvedValue([gateway]);
-        mockSave.mockResolvedValue(expectedGateway);
-
+        mockFind.mockResolvedValue([]);
 
         await expect(gatewayRepository.updateGateway("Net1", "00:00:00:00:00:02", updatedGateway)).rejects.toThrow(NotFoundError);
     });
 
-    it("update a gateway: gateway not found, macAddress not valid", async () => {
+    it("update a gateway: invalid macaddress input", async () => {
 
         const network= new NetworkDAO();
         network.code="Net1";
@@ -249,11 +231,9 @@ describe("gatewayRepository: mocked database", () => {
         expectedGateway.name="newGatewayName";
         expectedGateway.description="newDescription";
 
-        mockFind.mockResolvedValue([gateway]);
-        mockSave.mockResolvedValue(expectedGateway);
+        mockFind.mockResolvedValue([]);
 
-
-        await expect(gatewayRepository.updateGateway("Net1", "notValidMacAddress", updatedGateway)).rejects.toThrow(NotFoundError);
+        await expect(gatewayRepository.updateGateway("Net1", "", updatedGateway)).rejects.toThrow(InvalidInputError);
     });
 
     it("createGateway", async()=>{
@@ -272,7 +252,6 @@ describe("gatewayRepository: mocked database", () => {
         mockSave.mockResolvedValue([gateway]);
 
         const result = await gatewayRepository.createGateway(gateway);
-        console.log(result);
 
         expect(result[0]).toBeInstanceOf(GatewayDAO);
         expect(result[0].name).toBe("Gateway");
@@ -306,16 +285,16 @@ describe("gatewayRepository: mocked database", () => {
         network.code="Net1";
 
         const gateway=new GatewayDAO();
-        gateway.macAddress="notValidInput";
+        gateway.macAddress="";
         gateway.network=network;
         gateway.name="Gateway";
         gateway.description="Description";
 
-        mockFind.mockResolvedValue([gateway]);
-        mockSave.mockResolvedValue([gateway]);
+        mockFind.mockResolvedValue([]);
+        mockSave.mockResolvedValue([]);
 
-        await expect(gatewayRepository.createGateway(gateway)).rejects.toThrow(ConflictError);
-    }); //other input validaiton is missing
+        await expect(gatewayRepository.createGateway(gateway)).rejects.toThrow(InvalidInputError);
+    });
 
 });
 

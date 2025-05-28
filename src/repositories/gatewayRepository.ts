@@ -3,6 +3,9 @@ import { GatewayDAO } from "@dao/GatewayDAO";
 import { AppDataSource } from "@database";
 import { emptyList, findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { NetworkDAO } from "@models/dao/NetworkDAO";
+import * as net from "node:net";
+import {NotFoundError} from "@errors/NotFoundError";
+import {createDefaultEsmLegacyPreset} from "ts-jest";
 
 export class GatewayRepository {
   private repo: Repository<GatewayDAO>;
@@ -12,15 +15,15 @@ export class GatewayRepository {
 
   //retrieve all the gateways of a specific network
   async getAllGateways(networkCode: string): Promise<Array<GatewayDAO>> {
-    return await this.repo.find({
-    where: {
-      network: {
-        code: networkCode,
-      },
-    },
-    relations: ["network"],
-  });
-  }
+      return await this.repo.find({
+        where: {
+          network: {
+            code: networkCode,
+          },
+        },
+        relations: ["network"],
+      });
+    }
 
   //retrieve a specific gateway of a specific network
   async getGatewayByMacAddress(
@@ -28,26 +31,34 @@ export class GatewayRepository {
     macAddress: string
   ): Promise<GatewayDAO> {
     return findOrThrowNotFound(
-      await this.repo.find({
-        where: {
-          macAddress: macAddress,
-          network: {
-            code: networkCode,
+        await this.repo.find({
+          where: {
+            macAddress: macAddress,
+            network: { code: networkCode },
           },
-        },
-        relations: ["network"],
-      }),
-      () => true,
-      `Network with MAC address '${macAddress}' not found.`
+          relations: ["network"],
+        }),
+        () => true,
+        `Gateway not found`
     );
   }
-
   //update a specific gateway
   async updateGateway(
     networkCode: string,
     gatewayMac: string,
     updatedData: Partial<GatewayDAO>
   ): Promise<GatewayDAO> {
+    throwConflictIfFound(
+        await this.repo.find({
+          where: {
+            macAddress: updatedData.macAddress,
+            network: { code: networkCode },
+          },
+          relations: ["network"],
+        }),
+        () => true,
+        `Gateway MacAddress already in use`
+    );
     const gateway = findOrThrowNotFound(
       await this.repo.find({
         where: {
@@ -57,7 +68,7 @@ export class GatewayRepository {
         relations: ["network"],
       }),
       () => true,
-      `Network with MAC address '${gatewayMac}' not found.`
+        `Gateway not found`
     );
 
     // Update allowed fields only (ignoring nested sensors)
@@ -78,8 +89,17 @@ export class GatewayRepository {
   }
   //delete a gateway
   async deleteGateway(networkCode: string, macAddress: string) {
-    await this.repo.remove(
-      await this.getGatewayByMacAddress(networkCode, macAddress)
-    );
+      const gateway = findOrThrowNotFound(
+          await this.repo.find({
+              where: {
+                  macAddress: macAddress,
+                  network: { code: networkCode },
+              },
+              relations: ["network"],
+          }),
+          () => true,
+          `Gateway not found`
+      );
+      await this.repo.delete(gateway);
   }
 }

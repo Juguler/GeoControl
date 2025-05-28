@@ -30,12 +30,11 @@ router.get(
 router.get(
   "/:gatewayMac",
   authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
-  (req, res, next) => {
+  async (req, res, next) => {
     try {
       res
         .status(200)
-        .json(
-          getGatewayByMacAddress(req.params.networkCode, req.params.gatewayMac)
+        .json(await getGatewayByMacAddress(req.params.networkCode, req.params.gatewayMac)
         );
     } catch (error) {
       next(error);

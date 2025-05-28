@@ -71,7 +71,6 @@ describe("GatewayRoutes integration", () => {
         expect(response.body.message).toMatch(/Unauthorized: Invalid token format/);
 
     });
-
     it("Get all gateways: 404 NotFoundError", async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (gatewayController.getGateways as jest.Mock).mockImplementation(() => {
@@ -110,7 +109,6 @@ describe("GatewayRoutes integration", () => {
         ]);
         expect(gatewayController.getGatewayByMacAddress).toHaveBeenCalledWith(networkCode,"00:00:00:00:00");
     }); //does not work evn on postman -> fix later
-
     it ("get a gateway by its MacAddress: 401 UnauthorizedError" , async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
             throw new UnauthorizedError("Unauthorized: Invalid token format");
@@ -186,7 +184,6 @@ describe("GatewayRoutes integration", () => {
         expect(response.body.message).toMatch(/Unauthorized/);
 
     });
-
     it ("delete gateway: 404 EntityNotFoundError", async () => {
 
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
