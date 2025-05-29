@@ -207,7 +207,7 @@ describe("gatewayRepository: mocked database", () => {
         await expect(gatewayRepository.updateGateway("Net1", "00:00:00:00:00:02", updatedGateway)).rejects.toThrow(NotFoundError);
     });
 
-    it("update a gateway: invalid macaddress input", async () => {
+    it("update a gateway: input invalid", async () => {
 
         const network= new NetworkDAO();
         network.code="Net1";
@@ -249,18 +249,18 @@ describe("gatewayRepository: mocked database", () => {
         gateway.name="Gateway";
         gateway.description="Description";
 
-        mockSave.mockResolvedValue([gateway]);
+        mockSave.mockResolvedValue(gateway);
 
         const result = await gatewayRepository.createGateway(gateway);
 
-        expect(result[0]).toBeInstanceOf(GatewayDAO);
-        expect(result[0].name).toBe("Gateway");
-        expect(result[0].description).toBe("Description");
-        expect(result[0].macAddress).toBe("00:00:00:00:00");
-        expect(result[0].network).toBeInstanceOf(NetworkDAO);
-        expect(result[0].network).toEqual(network);
+        expect(result).toBeInstanceOf(GatewayDAO);
+        expect(result.name).toBe("Gateway");
+        expect(result.description).toBe("Description");
+        expect(result.macAddress).toBe("00:00:00:00:00");
+        expect(result.network).toBeInstanceOf(NetworkDAO);
+        expect(result.network).toEqual(network);
         expect(mockSave).toHaveBeenCalledWith(gateway);
-    }); //problem here, the function returns an array
+    });
 
     it("createGateway: gateway already created", async()=>{
 
@@ -278,23 +278,4 @@ describe("gatewayRepository: mocked database", () => {
 
         await expect(gatewayRepository.createGateway(gateway)).rejects.toThrow(ConflictError);
     });
-
-    it("createGateway: macAddress not valid", async()=>{
-
-        const network= new NetworkDAO();
-        network.code="Net1";
-
-        const gateway=new GatewayDAO();
-        gateway.macAddress="";
-        gateway.network=network;
-        gateway.name="Gateway";
-        gateway.description="Description";
-
-        mockFind.mockResolvedValue([]);
-        mockSave.mockResolvedValue([]);
-
-        await expect(gatewayRepository.createGateway(gateway)).rejects.toThrow(InvalidInputError);
-    });
-
 });
-

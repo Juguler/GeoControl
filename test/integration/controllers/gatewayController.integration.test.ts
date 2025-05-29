@@ -1,12 +1,16 @@
 import * as gatewayController from "@controllers/gatewayController";
 import {NetworkDAO as Network} from "@dao/NetworkDAO";
-import {GatewayDAO as Gateway} from "@dao/GatewayDAO";
+import {GatewayDAO, GatewayDAO as Gateway} from "@dao/GatewayDAO";
 import {GatewayRepository} from "@repositories/gatewayRepository";
 import {Gateway as GatewayDTO} from "@models/dto/Gateway"
 import {mapGatewayDAOToDTO} from "@services/mapperService";
-import {deleteGateway, getGateways} from "@controllers/gatewayController";
+import {deleteGateway, getGateways, updateGateway} from "@controllers/gatewayController";
+import {NotFoundError} from "@errors/NotFoundError";
+import {NetworkRepository} from "@repositories/networkRepository";
+import {InvalidInputError} from "@errors/InvalidInputError";
 
 jest.mock("@repositories/gatewayRepository");
+jest.mock("@repositories/networkRepository");
 
 
 describe ("GatewayController Integration", ()=>{
@@ -14,6 +18,13 @@ describe ("GatewayController Integration", ()=>{
     const network: Network={
         id:1,
         code:"Net01",
+        name:"My Network",
+        description:"Network",
+        gateways:[],
+    }
+    const network1: Network={
+        id:2,
+        code:"Net02",
         name:"My Network",
         description:"Network",
         gateways:[],
@@ -48,6 +59,9 @@ describe ("GatewayController Integration", ()=>{
         (GatewayRepository as jest.Mock).mockImplementation(()=>({
             getGatewayByMacAddress: jest.fn().mockResolvedValue(gateway),
         }));
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockResolvedValue(network),
+        }));
 
         const result= await gatewayController.getGatewayByMacAddress(network.code,gateway.macAddress);
 
@@ -61,18 +75,20 @@ describe ("GatewayController Integration", ()=>{
         expect(result).not.toHaveProperty("network");
     });
     it("getGatewaysByMacAddress: network not found", async()=>{
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockRejectedValue(new NotFoundError("Network not found")),
+        }));
 
-
-    });
-    it("getGatewaysByMacAddress: macAddress not valid", async()=>{
-
-    });
-    it("getGatewaysByMacAddress: not found", async()=>{
+        await expect(gatewayController.getGatewayByMacAddress("FakeNet", gateway.macAddress)).rejects.toThrow(NotFoundError);
 
     });
+
     it("getAllGateways",async()=>{
         (GatewayRepository as jest.Mock).mockImplementation(()=>({
             getAllGateways: jest.fn().mockResolvedValue([gateway,gateway1]),
+        }));
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockResolvedValue(network),
         }));
 
         const result= await gatewayController.getGateways(network.code);
@@ -96,9 +112,26 @@ describe ("GatewayController Integration", ()=>{
         expect(result[1]).not.toHaveProperty("network");
 
     });
+    it("getAllGateways: network not found", async()=>{
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockRejectedValue(new NotFoundError("Network not found")),
+        }));
 
-    it("getAllGateways: network not found", async()=>{});
-    it("getAllGateways: empty list", async()=>{});
+        await expect(gatewayController.getGateways("FakeNet")).rejects.toThrow(NotFoundError);
+
+    });
+    it("getAllGateways: empty list", async()=>{
+        (GatewayRepository as jest.Mock).mockImplementation(()=>({
+            getAllGateways: jest.fn().mockResolvedValue([]),
+        }));
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockResolvedValue(network1),
+        }));
+        const result= await gatewayController.getGateways(network.code);
+
+        expect(result).toHaveLength(0);
+    });
+
     it("deleteGateway", async()=>{
         const mockDelete = jest.fn().mockResolvedValue(undefined);
         (GatewayRepository as jest.Mock).mockImplementation(()=>({
@@ -109,14 +142,38 @@ describe ("GatewayController Integration", ()=>{
 
         expect(mockDelete).toHaveBeenCalledWith(network.code,gateway.macAddress);
     })
-    it ("deleteGateway: network not found", async()=>{});
-    it("deleteGateways: macAddress not found", async()=>{});
-    it("deleteGateways: macAddress invalid", async()=>{});
-    it("createGateway", async()=>{});
-    it("updateGateway", async()=>{});
+    it ("deleteGateway: network not found", async()=>{
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockRejectedValue(new NotFoundError("Network not found")),
+        }));
+
+        await expect(gatewayController.deleteGateway("FakeNet","00:00:00:00:00:00")).rejects.toThrow(NotFoundError);
+    });
+    it("deleteGateways: macAddress not found", async()=>{
+        (GatewayRepository as jest.Mock).mockImplementation(()=>({
+            deleteGateway: jest.fn().mockRejectedValue(new NotFoundError("Gateway not found")),
+        }));
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockResolvedValue(network),
+        }));
+
+        await expect(gatewayController.deleteGateway("FakeNet","00:00:00:00:00:00")).rejects.toThrow(NotFoundError);
 
 
+    });
+    it("deleteGateways: macAddress invalid", async()=>{
+        (NetworkRepository as jest.Mock).mockImplementation(()=>({
+            getNetworkByCode: jest.fn().mockResolvedValue(network),
+        }));
+        (GatewayRepository as jest.Mock).mockImplementation(()=>({
+            deleteGateway: jest.fn().mockRejectedValue(new InvalidInputError("Mac address not valid")),
+        }));
 
 
+        await expect(gatewayController.deleteGateway("FakeNet","")).rejects.toThrow(InvalidInputError);
 
+
+    });
+
+    //MISSING UPDATE AND CREATE
 })

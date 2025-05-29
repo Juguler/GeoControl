@@ -30,7 +30,7 @@ export async function getGatewayByMacAddress(
 export async function deleteGateway(networkCode: string, macAddress: string) {
   const gatewayRepo = new GatewayRepository();
   const networkRepository = new NetworkRepository();
-  await networkRepository.deleteNetwork(networkCode);
+  await networkRepository.getNetworkByCode(networkCode);
   await gatewayRepo.deleteGateway(networkCode, macAddress);
 }
 
@@ -38,7 +38,7 @@ export async function deleteGateway(networkCode: string, macAddress: string) {
 export async function updateGateway(
   networkCode: string,
   gatewayMac: string,
-  gatewayDto: GatewayDTO
+  gatewayDto: Partial<GatewayDTO>
 ): Promise<void> {
   const gatewayRepo = new GatewayRepository();
   const networkRepository = new NetworkRepository();
@@ -47,6 +47,7 @@ export async function updateGateway(
     description: gatewayDto.description,
     macAddress: gatewayDto.macAddress,
   };
+
   await networkRepository.getNetworkByCode(networkCode);
   await gatewayRepo.updateGateway(networkCode, gatewayMac, gateway);
 }

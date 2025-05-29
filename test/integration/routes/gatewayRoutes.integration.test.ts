@@ -8,7 +8,7 @@ import { InsufficientRightsError } from "@models/errors/InsufficientRightsError"
 import {UserType} from "@models/UserType";
 import {NotFoundError} from "@errors/NotFoundError";
 import {ConflictError} from "@errors/ConflictError";
-import {getGateways} from "@controllers/gatewayController";
+import {InvalidInputError} from "@errors/InvalidInputError";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/gatewayController");
@@ -71,7 +71,7 @@ describe("GatewayRoutes integration", () => {
         expect(response.body.message).toMatch(/Unauthorized: Invalid token format/);
 
     });
-    it("Get all gateways: 404 NotFoundError", async () => {
+    it("Get all gateways: 404 EntityNotFoundError", async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (gatewayController.getGateways as jest.Mock).mockImplementation(() => {
             throw new NotFoundError("Entity not found");
@@ -108,7 +108,7 @@ describe("GatewayRoutes integration", () => {
             UserType.Operator,
         ]);
         expect(gatewayController.getGatewayByMacAddress).toHaveBeenCalledWith(networkCode,"00:00:00:00:00");
-    }); //does not work evn on postman -> fix later
+    });
     it ("get a gateway by its MacAddress: 401 UnauthorizedError" , async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
             throw new UnauthorizedError("Unauthorized: Invalid token format");
@@ -121,9 +121,9 @@ describe("GatewayRoutes integration", () => {
         expect(response.status).toBe(401);
         expect(response.body.message).toMatch(/Unauthorized: Invalid token format/);
     });
-    it ("404: get a gateway by its MacAddress, NotFoundError" , async () => {
+    it ("get a gateway by its MacAddress: 404 EntityNotFoundError" , async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-        (gatewayController.getGateways as jest.Mock).mockImplementation(() => {
+        (gatewayController.getGatewayByMacAddress as jest.Mock).mockImplementation(() => {
             throw new NotFoundError("Entity not found");
         });
 
@@ -153,7 +153,7 @@ describe("GatewayRoutes integration", () => {
         expect(response.status).toBe(204);
         expect(authService.processToken).toHaveBeenCalledWith(token, [
             UserType.Admin,
-            UserType.Viewer,
+            UserType.Operator,
         ]);
         expect(gatewayController.deleteGateway).toHaveBeenCalledWith(networkCode,"00:00:00:00:00");
     });
@@ -173,7 +173,7 @@ describe("GatewayRoutes integration", () => {
     });
     it("delete gateway: 403 InsufficientRightsError", async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
-            throw new UnauthorizedError("Insufficient rights to delete a gateway");
+            throw new InsufficientRightsError("Unauthorized");
         });
 
         const response = await request(app)
@@ -184,7 +184,7 @@ describe("GatewayRoutes integration", () => {
         expect(response.body.message).toMatch(/Unauthorized/);
 
     });
-    it ("delete gateway: 404 EntityNotFoundError", async () => {
+    it ("delete gateway: 404 NotFoundError", async () => {
 
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (gatewayController.deleteGateway as jest.Mock).mockImplementation(() => {
@@ -216,37 +216,53 @@ describe("GatewayRoutes integration", () => {
         expect(response.status).toBe(204);
         expect(authService.processToken).toHaveBeenCalledWith(token, [
             UserType.Admin,
-            UserType.Viewer,
+            UserType.Operator,
         ]);
         expect(gatewayController.updateGateway).toHaveBeenCalledWith(networkCode,"00:00:00:00:00:00",updatedGateway);
 
     });
-    it ("update gateway: 400 BadRequest", async () => {});
-    it ("update gateway: 403 UnauthorizedError", async () => {
+    it ("update gateway: 400 BadRequest", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.updateGateway as jest.Mock).mockImplementation(()=>{throw new InvalidInputError("/body/xxx' must have required property 'xxx'");});
+        const updatedGateway: Partial<GatewayDTO> = {};
+        const response = await request(app)
+            .patch(`/api/v1/networks/${networkCode}/gateways/00:00:00:00:00:00`)
+            .set("Authorization", token)
+            .send({});
+
+        expect(response.status).toBe(400);
+        expect(response.body.message).toMatch("/body/xxx' must have required property 'xxx'");
+    });
+    it ("update gateway: 401 UnauthorizedError", async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
-            throw new UnauthorizedError("Insufficient rights to delete a gateway");
+            throw new UnauthorizedError("Unauthorized");
         });
+        const updatedGateway: Partial<GatewayDTO> = {};
 
         const response = await request(app)
             .patch(`/api/v1/networks/${networkCode}/gateways/00:00:00:00:00:00`)
             .set("Authorization", token)
-            .send(null);
+            .send(updatedGateway);
 
-        expect(response.status).toBe(403);
+        expect(response.status).toBe(401);
         expect(response.body.message).toMatch(/Unauthorized/);
     });
     it ("update gateway: 404 NotFoundError", async () => {
-        (authService.processToken as jest.Mock).mockImplementation(() => {
-            throw new NotFoundError("Entity not found");
-        });
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.updateGateway as jest.Mock).mockImplementation(()=>{ throw new NotFoundError("Entity not found")});
+
+        const updatedGateway: Partial<GatewayDTO> = {
+            name:"New Gateway 1",
+            description:"New description 1",
+        };
 
         const response = await request(app)
             .patch(`/api/v1/networks/${networkCode}/gateways/00:00:00:00:00:00`)
             .set("Authorization", token)
-            .send(null);
+            .send(updatedGateway);
 
         expect(response.status).toBe(404);
-        expect(response.body.message).toMatch(/Unauthorized/);
+        expect(response.body.message).toMatch(/ntity not found/);
     });
 
     it("create a gateway: 201", async () => {
@@ -272,16 +288,51 @@ describe("GatewayRoutes integration", () => {
         ]);
         expect(gatewayController.createGateway).toHaveBeenCalledWith(networkCode,gateway);
     });
-    it("create a gateway: 400 BadRequest", async () => {});
+    it("create a gateway: 400 BadRequest", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{throw  new InvalidInputError("request/body must have required property 'macAddress'")});
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", token)
+            .send({});
+
+        expect(response.status).toBe(400);
+        expect(response.body.message).toMatch("request/body must have required property 'macAddress'");
+    });
+    it("create a gateway: 400 BadRequest", async () => {
+        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+        (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{throw  new InvalidInputError("request/body/macAddress must NOT have fewer than 1 characters")});
+
+        const gateway: GatewayDTO = {
+            name: "Gateway",
+            description: "Description",
+            macAddress:"",
+            sensors:[],
+        };
+
+        const response = await request(app)
+            .post(`/api/v1/networks/${networkCode}/gateways`)
+            .set("Authorization", token)
+            .send(gateway);
+
+        expect(response.status).toBe(400);
+        expect(response.body.message).toMatch("request/body/macAddress must NOT have fewer than 1 characters");
+    });
     it("create a gateway: 401 UnauthorizedError", async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
             throw new UnauthorizedError("Unauthorized: No token provided");
         });
-
+        const gateway: GatewayDTO = {
+            name: "Gateway",
+            description: "Description",
+            macAddress:"00:00:00:00",
+            sensors:[],
+        };
         const response = await request(app)
             .post(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", "Bearer invalid")
-            .send(null);
+            .send(gateway);
 
         expect(response.status).toBe(401);
         expect(response.body.message).toMatch(/Unauthorized/);
@@ -289,27 +340,37 @@ describe("GatewayRoutes integration", () => {
     });
     it("create a gateway: 403 InsufficientRightsError", async () => {
         (authService.processToken as jest.Mock).mockImplementation(() => {
-            throw new UnauthorizedError("Insufficient rights to create a gateway");
+            throw new InsufficientRightsError("Insufficient rights to create a gateway");
         });
-
+        const gateway: GatewayDTO = {
+            name: "Gateway",
+            description: "Description",
+            macAddress:"00:00:00:00",
+            sensors:[],
+        };
         const response = await request(app)
             .post(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", token)
-            .send(null);
+            .send(gateway);
 
         expect(response.status).toBe(403);
-        expect(response.body.message).toMatch(/Unauthorized/);
+        expect(response.body.message).toMatch(/Insufficient rights to create a gateway/);
     });
     it("create a gateway: 404 NotFoundError", async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{
             throw new NotFoundError("Entity not found");
         });
-
+        const gateway: GatewayDTO = {
+            name: "Gateway",
+            description: "Description",
+            macAddress:"00:00:00:00",
+            sensors:[],
+        };
         const response = await request(app)
             .post(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", token)
-            .send(null);
+            .send(gateway);
 
         expect(response.status).toBe(404);
         expect(response.body.message).toMatch(/Entity not found/);
@@ -319,11 +380,16 @@ describe("GatewayRoutes integration", () => {
         (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{
             throw new ConflictError("Conflict");
         });
-
+        const gateway: GatewayDTO = {
+            name: "Gateway",
+            description: "Description",
+            macAddress:"00:00:00:00",
+            sensors:[],
+        };
         const response = await request(app)
             .post(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", token)
-            .send(null);
+            .send(gateway);
 
         expect(response.status).toBe(409);
         expect(response.body.message).toMatch(/Conflict/);
