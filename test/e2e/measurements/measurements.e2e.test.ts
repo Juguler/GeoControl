@@ -251,6 +251,16 @@ describe("Measurement Routes E2E", () => {
       expect(res.body).toHaveProperty("startDate");
       expect(res.body).toHaveProperty("endDate");
     });
+
+    it("should handle non-existent sensor (404)", async () => {
+      const nonExistentUrl = `/api/v1/networks/${createdNetworkCode}/gateways/${createdGatewayMac}/sensors/FF:FF:FF:FF:FF:FF/stats`;
+
+      const res = await request(app)
+        .get(nonExistentUrl)
+        .set("Authorization", `Bearer ${viewerToken}`);
+
+      expect(res.status).toBe(404);
+    });
   });
 
   describe("GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers", () => {
@@ -290,6 +300,16 @@ describe("Measurement Routes E2E", () => {
           expect(measurement.isOutlier).toBe(true);
         });
       }
+    });
+
+    it("should handle non-existent sensor (404)", async () => {
+      const nonExistentUrl = `/api/v1/networks/${createdNetworkCode}/gateways/${createdGatewayMac}/sensors/FF:FF:FF:FF:FF:FF/outliers`;
+
+      const res = await request(app)
+        .get(nonExistentUrl)
+        .set("Authorization", `Bearer ${viewerToken}`);
+
+      expect(res.status).toBe(404);
     });
   });
 
@@ -384,6 +404,16 @@ describe("Measurement Routes E2E", () => {
         });
       }
     });
+
+    it("should return 404 for non-existent network", async () => {
+      const invalidNetworkCode = "INVALID_NETWORK_CODE";
+
+      const res = await request(app)
+        .get(`/api/v1/networks/${invalidNetworkCode}/measurements`)
+        .set("Authorization", `Bearer ${viewerToken}`);
+
+      expect(res.status).toBe(404);
+    });
   });
 
   describe("GET /api/v1/networks/:networkCode/stats", () => {
@@ -410,6 +440,16 @@ describe("Measurement Routes E2E", () => {
           expect(sensorStats.stats).toHaveProperty("lowerThreshold");
         });
       }
+    });
+
+    it("should return 404 for non-existent network", async () => {
+      const invalidNetworkCode = "INVALID_NETWORK_CODE";
+
+      const res = await request(app)
+        .get(`/api/v1/networks/${invalidNetworkCode}/stats`)
+        .set("Authorization", `Bearer ${viewerToken}`);
+
+      expect(res.status).toBe(404);
     });
   });
 
@@ -438,6 +478,16 @@ describe("Measurement Routes E2E", () => {
           }
         }
       });
+    });
+
+    it("should return 404 for non-existent network", async () => {
+      const invalidNetworkCode = "INVALID_NETWORK_CODE";
+
+      const res = await request(app)
+        .get(`/api/v1/networks/${invalidNetworkCode}/outliers`)
+        .set("Authorization", `Bearer ${viewerToken}`);
+
+      expect(res.status).toBe(404);
     });
   });
 
