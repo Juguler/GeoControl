@@ -1,12 +1,7 @@
 import request from "supertest";
 import { app } from "@app";
-import * as authService from "@services/authService";
 import * as authController from "@controllers/authController";
-import { UserType } from "@models/UserType";
-import { UserDAO } from "@dao/UserDAO";
 import { UnauthorizedError } from "@models/errors/UnauthorizedError";
-import { InsufficientRightsError } from "@models/errors/InsufficientRightsError";
-import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 
 jest.mock("@controllers/authController");
