@@ -66,6 +66,28 @@ describe("UserRoutes integration", () => {
     expect(response.body.message).toMatch(/Insufficient rights/);
   });
 
+  it("get all users: error handler", async () => {
+  const error = new Error("Errore simulato");
+  (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+  (userController.getAllUsers as jest.Mock).mockImplementation(() => {
+    throw error;
+  });
+
+
+  const appWithErrorHandler = require("express")();
+  appWithErrorHandler.use("/api/v1/users", require("@routes/userRoutes").default);
+  appWithErrorHandler.use((err, req, res, next) => {
+    res.status(555).json({ message: err.message });
+  });
+
+  const response = await request(appWithErrorHandler)
+    .get("/api/v1/users")
+    .set("Authorization", "Bearer faketoken");
+
+  expect(response.status).toBe(555);
+  expect(response.body.message).toBe("Errore simulato");
+});
+
   it("create user", async () => {
     const newUser: UserDTO = {
       username: "newuser",
