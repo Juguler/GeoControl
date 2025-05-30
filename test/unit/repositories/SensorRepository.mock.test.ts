@@ -2,7 +2,6 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import { SensorDAO } from "@dao/SensorDAO";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { GatewayDAO } from "@dao/GatewayDAO";
-import { UserType } from "@models/UserType";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 

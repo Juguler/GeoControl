@@ -1,10 +1,8 @@
 import * as gatewayController from "@controllers/gatewayController";
 import {NetworkDAO as Network} from "@dao/NetworkDAO";
-import {GatewayDAO, GatewayDAO as Gateway} from "@dao/GatewayDAO";
+import {GatewayDAO as Gateway} from "@dao/GatewayDAO";
 import {GatewayRepository} from "@repositories/gatewayRepository";
-import {Gateway as GatewayDTO} from "@models/dto/Gateway"
 import {mapGatewayDAOToDTO} from "@services/mapperService";
-import {deleteGateway, getGateways, updateGateway} from "@controllers/gatewayController";
 import {NotFoundError} from "@errors/NotFoundError";
 import {NetworkRepository} from "@repositories/networkRepository";
 import {InvalidInputError} from "@errors/InvalidInputError";

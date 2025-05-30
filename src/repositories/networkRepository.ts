@@ -1,7 +1,6 @@
 import { AppDataSource } from "@database";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { Repository } from "typeorm";
-import { UserDAO } from "@dao/UserDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 
 export class NetworkRepository {

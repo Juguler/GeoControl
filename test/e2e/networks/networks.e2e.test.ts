@@ -328,7 +328,7 @@ describe("Network API (e2e)", () => {
 
     it("allows access to operator role", async () => {
       const network = new NetworkDAO();
-      network.code = "NET001";
+      network.code = "NET01";
       network.name = "Test Network";
       network.description = "A test network";
       network.gateways = [];

@@ -3,7 +3,6 @@ import {GatewayDAO} from "@dao/GatewayDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import {NetworkDAO} from "@dao/NetworkDAO";
-import {UnauthorizedError} from "@errors/UnauthorizedError";
 import {InvalidInputError} from "@errors/InvalidInputError";
 
 const mockFind = jest.fn();

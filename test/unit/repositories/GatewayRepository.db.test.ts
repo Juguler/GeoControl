@@ -6,11 +6,8 @@ import {
     TestDataSource
 } from "@test/setup/test-datasource";
 import { NotFoundError } from "@models/errors/NotFoundError";
-import { ConflictError } from "@models/errors/ConflictError";
-import {createGateway} from "@controllers/gatewayController";
 import {NetworkDAO} from "@dao/NetworkDAO";
 import {NetworkRepository} from "@repositories/networkRepository";
-import * as net from "node:net";
 
 beforeEach(async () => {
     await initializeTestDataSource();
@@ -55,7 +52,6 @@ describe("GatewayRepository: SQLite in-memory", () => {
         const name = res.map((u:any) => u.name).sort();
         const description = res.map((u:any) => u.description).sort();
         const sensors = res.map((u:any) => u.sensors).sort();
-        const network = res.map((u:any) => u.network).sort();
 
         expect(macAddress).toEqual(["00:00:00:00:00:01", "00:00:00:00:00:02"]);
         expect(name).toEqual(["Test Gateway 1","Test Gateway 2"]);

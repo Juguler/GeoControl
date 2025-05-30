@@ -1,4 +1,3 @@
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
@@ -9,7 +8,6 @@ import {
   getGateways,
   updateGateway,
 } from "@controllers/gatewayController";
-import { GatewayFromJSON } from "@dto/Gateway";
 
 const router = Router({ mergeParams: true });
 

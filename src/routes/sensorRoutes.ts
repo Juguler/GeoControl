@@ -10,7 +10,6 @@ import {
 } from "@controllers/sensorController";
 
 const router = Router({ mergeParams: true });
-//mergeParams allows to use parameters and merge it with the endpoints?
 
 // Get all sensors (Any authenticated user)
 router.get(

@@ -2,10 +2,6 @@ import { Repository } from "typeorm";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { AppDataSource } from "@database";
 import {findOrThrowNotFound, throwConflictIfFound } from "@utils";
-import { NetworkDAO } from "@models/dao/NetworkDAO";
-import * as net from "node:net";
-import {NotFoundError} from "@errors/NotFoundError";
-import {createDefaultEsmLegacyPreset} from "ts-jest";
 
 export class GatewayRepository {
   private repo: Repository<GatewayDAO>;
