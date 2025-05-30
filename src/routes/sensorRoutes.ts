@@ -80,7 +80,7 @@ router.patch(
         req.params.sensorMac,
         req.body
       );
-      res.status(204).send("Sensor updated successfully.");
+      res.status(204).send();
     } catch (error) {
       next(error);
     }

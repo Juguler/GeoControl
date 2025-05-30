@@ -29,9 +29,13 @@ export async function createMeasurements(
     if (!measurement.createdAt || typeof measurement.value !== "number") {
       throw new InvalidInputError("Invalid measurement format.");
     }
+    const measurementDate = new Date(measurement.createdAt);
+    if (measurementDate > new Date()) {
+      throw new InvalidInputError("Measurement date cannot be in the future.");
+    }
     await measurementRepo.createMeasurement(
       sensor,
-      new Date(measurement.createdAt),
+      measurementDate,
       measurement.value
     );
   }
@@ -202,16 +206,26 @@ export async function getNetworkSensorsStats(
   sensorMacs?: string[],
   startDate?: Date,
   endDate?: Date
-): Promise<StatsDTO[]> {
+): Promise<{ sensorMacAddress: string; stats: StatsDTO }[]> {
   const validSensorMacs = await validateSensorMacsInNetwork(
     networkCode,
     sensorMacs
   );
 
   return Promise.all(
-    validSensorMacs.map((sensorMac) =>
-      getSensorStats(networkCode, "", sensorMac, startDate, endDate)
-    )
+    validSensorMacs.map(async (sensorMac) => {
+      const stats = await getSensorStats(
+        networkCode,
+        "",
+        sensorMac,
+        startDate,
+        endDate
+      );
+      return {
+        sensorMacAddress: sensorMac,
+        stats,
+      };
+    })
   );
 }
 

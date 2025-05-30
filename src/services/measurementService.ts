@@ -1,5 +1,4 @@
-
-function roundTo(num: number, digits: number = 2): number {
+function roundTo(num: number, digits: number): number {
   return parseFloat(num.toFixed(digits));
 }
 
@@ -19,7 +18,7 @@ export function computeStatistics(
   const upperThreshold = mean + 2 * stdDev;
   const lowerThreshold = mean - 2 * stdDev;
 
-  if (round) {
+  if (typeof round === "number") {
     return {
       mean: roundTo(mean, round),
       variance: roundTo(variance, round),
