@@ -44,13 +44,8 @@ describe ("GET", () => {
     it ("get all gateways: one gateway", async () => {
         const networkCode = "NET02";
         const res =  await request(app)
-            .get(`/api/v1"/${networkCode}/gateways`)
+            .get(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", `Bearer ${adminToken}`);
-        const resNet =  await request(app)
-            .get(`/api/v1"/${networkCode}`)
-            .set("Authorization", `Bearer ${adminToken}`);
-        console.log(resNet.status);
-        console.log(resNet.body);
         expect(res.status).toBe(200);
         expect(res.body.length).toBe(1);
 
@@ -67,7 +62,7 @@ describe ("GET", () => {
     it ("get all gateways: empty list", async () => {
         const networkCode = "NET03";
         const res =  await request(app)
-            .get(`/api/v1"/${networkCode}/gateways`)
+            .get(`/api/v1/networks/${networkCode}/gateways`)
             .set("Authorization", `Bearer ${adminToken}`);
 
         expect(res.status).toBe(200);
@@ -81,7 +76,7 @@ describe ("GET", () => {
         expect(macAddress).toEqual([]);
         expect(name).toEqual([]);
         expect(description).toEqual([]);
-        expect(sensors).toEqual([[]]);
+        expect(sensors).toEqual([]);
     });
     it ("get all gateways: unauthorized", async () => {
         const networkCode = "NET01";
@@ -511,9 +506,6 @@ describe("DELETE /macAddress", () => {
 
         expect(res.status).toBe(404);
     })
-
-
-
 })
 
 

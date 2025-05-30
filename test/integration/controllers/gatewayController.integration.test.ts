@@ -174,6 +174,4 @@ describe ("GatewayController Integration", ()=>{
 
 
     });
-
-    //MISSING UPDATE AND CREATE
 })

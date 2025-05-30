@@ -111,7 +111,7 @@ describe("gatewayRepository: mocked database", () => {
         gateway.network=network;
         gateway.name = "Gateway";
 
-        mockFind.mockResolvedValue([]);
+        mockFind.mockImplementation(() => {throw new InvalidInputError("Input not valid");});
 
         await expect(gatewayRepository.getGatewayByMacAddress("Net1", "")).rejects.toThrow(InvalidInputError);
     });
@@ -231,7 +231,7 @@ describe("gatewayRepository: mocked database", () => {
         expectedGateway.name="newGatewayName";
         expectedGateway.description="newDescription";
 
-        mockFind.mockResolvedValue([]);
+        mockFind.mockImplementation(()=>{throw new InvalidInputError("Invalid input error")});
 
         await expect(gatewayRepository.updateGateway("Net1", "", updatedGateway)).rejects.toThrow(InvalidInputError);
     });

@@ -32,10 +32,10 @@ describe("mapper service", () => {
             macAddress:gateway.macAddress,
             description:gateway.description,
             name:gateway.name,
-            sensors:gateway.sensors,
         });
         expect(gatewayDTO).not.toHaveProperty("network");
         expect(gatewayDTO).not.toHaveProperty("id");
+        expect(gatewayDTO).not.toHaveProperty("sensor");
     })
 
 })
