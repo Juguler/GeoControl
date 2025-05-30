@@ -231,15 +231,15 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
         .set("Authorization", `Bearer ${adminToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
-      expect(res.status).toBe(200);
-      expect(res.body.name).toBe("Updated Network");
-      expect(res.body.description).toBe("Updated description");
+      expect(res.status).toBe(204);
 
       // Verify network was updated
       const updated = await repo.getNetworkByCode("NET001");
       expect(updated.name).toBe("Updated Network");
+      expect(updated.description).toBe("Updated description");
     });
 
     it("updates network code", async () => {
@@ -258,10 +258,10 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
         .set("Authorization", `Bearer ${adminToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
-      expect(res.status).toBe(200);
-      expect(res.body.code).toBe("NEWCODE");
+      expect(res.status).toBe(204);
       
       const updated = await repo.getNetworkByCode("NEWCODE");
       expect(updated.name).toBe("Updated Network");
@@ -282,6 +282,7 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NONEXISTENT")
         .set("Authorization", `Bearer ${adminToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
       expect(res.status).toBe(404);
@@ -309,6 +310,7 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
         .set("Authorization", `Bearer ${adminToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
       expect(res.status).toBe(409);
@@ -321,6 +323,7 @@ describe("Network API (e2e)", () => {
 
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
+        .set("Content-Type", "application/json")
         .send(updateData);
 
       expect(res.status).toBe(401);
@@ -341,9 +344,10 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
         .set("Authorization", `Bearer ${operatorToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
-      expect(res.status).toBe(200);
+      expect(res.status).toBe(204);
     });
 
     it("denies access to viewer role", async () => {
@@ -361,6 +365,7 @@ describe("Network API (e2e)", () => {
       const res = await request(app)
         .patch("/api/v1/networks/NET001")
         .set("Authorization", `Bearer ${viewerToken}`)
+        .set("Content-Type", "application/json")
         .send(updateData);
 
       expect(res.status).toBe(403);

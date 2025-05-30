@@ -64,7 +64,7 @@ export class NetworkRepository {
       );
     }
     
-    Object.assign(network, updatedData)
+    Object.assign(network, updatedData);
 
     return await this.repo.save(network);
   }

@@ -60,8 +60,8 @@ router.patch(
   async (req, res, next) => {
     try {
       const networkCode = req.params.networkCode;
-      const updatedNetwork = await updateNetwork(networkCode, req.body);
-      res.status(200).json(updatedNetwork);
+      await updateNetwork(networkCode, req.body);
+      res.status(204).send();
     } catch (error) {
       next(error);
     }

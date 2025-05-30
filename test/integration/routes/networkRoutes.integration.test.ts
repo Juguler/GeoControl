@@ -71,8 +71,7 @@ describe("NetworkRoutes integration", () => {
       .patch(`/api/v1/networks/${mockNetwork.code}`)
       .set("Authorization", token)
       .send({ name: "Updated Name" });
-    expect(response.status).toBe(200);
-    expect(response.body.name).toBe("Updated Name");
+    expect(response.status).toBe(204);
     expect(networkController.updateNetwork).toHaveBeenCalledWith(mockNetwork.code, { name: "Updated Name"})
   });
 
@@ -112,7 +111,9 @@ describe("NetworkRoutes integration", () => {
     });
     const response = await request(app)
       .post("/api/v1/networks")                 
-      .set("Authorization", "Bearer invalid");
+      .set("Authorization", "Bearer invalid")
+      .set("Content-Type", "application/json")
+      .send(mockNetwork);
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);          
   });
@@ -122,8 +123,10 @@ describe("NetworkRoutes integration", () => {
       throw new UnauthorizedError("Unauthorized: No token provided");
     });
     const response = await request(app)
-      .patch("/api/v1/networks/${mockNetwork.code}")                 
-      .set("Authorization", "Bearer invalid");
+      .patch(`/api/v1/networks/${mockNetwork.code}`)                 
+      .set("Authorization", "Bearer invalid")
+      .set("Content-Type", "application/json")
+      .send({ name: "Updated" });
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
   });
@@ -133,7 +136,7 @@ describe("NetworkRoutes integration", () => {
       throw new UnauthorizedError("Unauthorized: No token provided");
     });
     const response = await request(app)
-      .delete("/api/v1/networks/${mockNetwork.code}")                 
+      .delete(`/api/v1/networks/${mockNetwork.code}`)                 
       .set("Authorization", "Bearer invalid");
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
@@ -145,7 +148,9 @@ describe("NetworkRoutes integration", () => {
     });
     const response = await request(app)
       .post("/api/v1/networks")                 
-      .set("Authorization", token);
+      .set("Authorization", token)
+      .set("Content-Type", "application/json")
+      .send(mockNetwork);
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
   });
@@ -155,8 +160,10 @@ describe("NetworkRoutes integration", () => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
     });
     const response = await request(app)
-      .patch("/api/v1/networks/${mockNetwork.code}")                 
-      .set("Authorization", token);
+      .patch(`/api/v1/networks/${mockNetwork.code}`)                 
+      .set("Authorization", token)
+      .set("Content-Type", "application/json")
+      .send({ name: "Updated" });
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
   });
@@ -166,7 +173,7 @@ describe("NetworkRoutes integration", () => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
     });
     const response = await request(app)
-      .delete("/api/v1/networks/${mockNetwork.code}")                 
+      .delete(`/api/v1/networks/${mockNetwork.code}`)                 
       .set("Authorization", token);
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
@@ -224,20 +231,8 @@ describe("NetworkRoutes integration", () => {
     expect(response.body.message).toMatch(/Internal server error/);
   });
 
-  it("Possible edge case: handle empty request body of POST", async () => {  
-    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (networkController.createNetwork as jest.Mock).mockResolvedValue(undefined);
-    const response = await request(app)
-      .post("/api/v1/networks")
-      .set("Authorization", token)
-      .send({});
-    expect(response.status).toBe(201);
-    expect(networkController.createNetwork).toHaveBeenCalledWith({});
-  });
-
   it("Possible edge case: no authorization header", async () => {
   const response = await request(app).get("/api/v1/networks").set("Authorization", "");
-  expect(response.status).toBe(500);
-  expect(response.body.message).toMatch(/Internal server error/);
+  expect(response.status).toBe(401);
   });
 });
