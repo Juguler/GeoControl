@@ -120,15 +120,88 @@ Gateway table:
 
 Sensor table:
 
+SensorController integration:
+
 | Test case name | Object(s) tested | Test level | Technique used |
 | :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+| Get all sensors | SensorController | Integration | WB/ Statement Coverage |
+| Get all sensors: network/gateway not found | SensorController | Integration | BB/ Exception Partitioning |
+| Get sensor | SensorController | Integration | BB/ Equivalence Partitioning |
+| Get sensor: sensor/gateway/network not found | SensorController | Integration | Exception Partitioning |
+| Find Sensors of Network | SensorController | Integration  | WB/ Statement Coverage |
+| Validate Sensor MACs in Network | SensorController | Integration | BB/ Equivalence partitioning |
+| Validate Sensor MACs in Network: InvalidInputError | SensorController | Integration | BB/ Boundary |
+
+SensorRoutes integration:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Get all sensors | SensorRoutes | Integration | WB/ Statement Coverage |
+| Get all sensors: 401/404 errors | SensorRoutes | Integration | BB/ Exception Partitioning |
+| Create sensor | SensorRoutes | Integration | WB/ Statement Coverage |
+| Create sensor: 400/401/403/404/409 errors | SensorRoutes | Integration | WB/ Statement Coverage |
+| Get specific sensor | SensorRoutes | Integration | WB/ statement coverage |
+| Get specific sensor: 401/404 errors | SensorRoutes | Integration | BB/ Exception Partitioning |
+| Update Sensor | SensorRoutes | Integration | WB/ Statement Coverage |
+| Update Sensor:400/401/403/404 errors | SensorRoutes | Integration | BB/ Exception Partitioning |
+| Delete Sensor | SensorRoutes | Integration | WB/ Statement Coverage |
+| Delete Sensor: 401/403/404 errors | SensorRoutes | Integration | BB/ Exception Partitioning |
+
+SensorRepository: SQLite in-memory / SensorRepository: mocked database:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Get all sensors/all sensors of a gateway | SensorRepository | Unit | WB/ Statement Coverage |
+| Get sensor by MAC address | SensorRepository | Unit | WB/ Statement Coverage |
+| Get sensor by MAC address: NotFound | SensorRepository | Unit | BB/ Exception Partitioning |
+| Create sensor | SensorRepository | Unit | WB/ Statement Coverage |
+| Create sensor: ConflictError | SensorRepository | Unit | BB/ Exception Partitioning |
+| Delete sensor | SensorRepository | Unit | WB/ Statement Coverage |
+| Update sensor | SensorRepository | Unit | WB/ Statement Coverage |
+| Update sensor: ConflictError | SensorRepository | Unit | BB/ Exception Partitioning |
+
+GET /sensors (e2e):
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Get all sensors of a gateway: 0,1,N iterations | SensorController, SensorRepository, SensorRoutes | API | WB/ Loop Coverage |
+| Get all sensors of a gateway: 401/404 errors | SensorController, SensorRepository, SensorRoutes | API | BB/ Exception Partitioning |
+| Get a sensor by MAC address | SensorController, SensorRepository, SensorRoutes | API | WB/ Statement Coverage |
+| Get a sensor by MAC address: 401/404 errors | SensorController, SensorRepository, SensorRoutes | API | BB/ Exception Partitioning |
+
+POST /sensors (e2e):
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Create a sensor | SensorController, SensorRepository, SensorRoutes | API | WB/ Statement Coverage |
+| Create a sensor: 400/401/403/404/409 errors | SensorController, SensorRepository, SensorRoutes | API | BB/ Exception Partitioning |
+
+PATCH /sensors (e2e):
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Update a sensor | SensorController, SensorRepository, SensorRoutes | API | WB/ Statement Coverage |
+| Update a sensor: 400/401/403/404/409 errors | SensorController, SensorRepository, SensorRoutes | API | BB/ Exception Partitioning |
+
+DELETE /sensors (e2e):
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Delete a sensor | SensorController, SensorRepository, SensorRoutes | API | WB/ Statement Coverage |
+| Create a sensor: 401/403/404 errors | SensorController, SensorRepository, SensorRoutes | API | BB/ Exception Partitioning |
+
 
 Measure table:
 
 | Test case name | Object(s) tested | Test level | Technique used |
 | :------------: | :--------------: | :--------: | :------------: |
 |                |                  |            |                |
+
+Mapper Service table:
+
+User table:
+
+Authentication table:
 
 # Coverage
 
