@@ -31,7 +31,7 @@ describe("mapperService - Network part", () => {
       });
     });
 
-    it("omit undefined optional fields", () => {        //can be deleted later
+    it("omit undefined optional fields", () => {        
       const dto = createNetworkDTO("NET100", "Test Network");
       expect(dto).toEqual({ code: "NET100", name: "Test Network" });
     });
@@ -59,7 +59,7 @@ describe("mapperService - Network part", () => {
       });
     });
 
-    it("map a NetworkDAO without optional fields", () => { //can be deleted later
+    it("map a NetworkDAO without optional fields", () => {
       const dao: NetworkDAO = {
         id: 1,
         code: "NET100",
@@ -70,7 +70,7 @@ describe("mapperService - Network part", () => {
       expect(dto).toEqual({ code: "NET100", name: "Test Network" });
     });
 
-    it("should map a NetworkDAO with gateways and sensors to DTO", () => {          //may be unnecessary
+    it("map a NetworkDAO with gateways and sensors to DTO", () => { 
       const dao: NetworkDAO = {
         id: 1,
         code: "NET100",

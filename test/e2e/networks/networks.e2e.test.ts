@@ -33,7 +33,7 @@ describe("Network API (e2e)", () => {
   });
 
   describe("GET /networks (e2e)", () => {
-    it("get all networks: returns empty array when no networks exist", async () => { //for 0 iteration, continues with 1 and multiple(?)
+    it("get all networks: returns empty array when no networks exist", async () => { 
       const res = await request(app)
         .get("/api/v1/networks")
         .set("Authorization", `Bearer ${adminToken}`);
@@ -78,7 +78,6 @@ describe("Network API (e2e)", () => {
       expect(res.status).toBe(200);
       expect(res.body).toHaveLength(3);
       
-      // Verify all networks are returned
       const codes = res.body.map((n: any) => n.code).sort();
       expect(codes).toEqual(["NET001", "NET002", "NET003"]);
     });
@@ -97,10 +96,8 @@ describe("Network API (e2e)", () => {
     });
   });
 
-  // Test GET /networks/:networkCode endpoint
   describe("GET /networks/:networkCode", () => {
     it("get network by code", async () => {
-      // Create a test network
       const network = new NetworkDAO();
       network.code = "NET001";
       network.name = "Test Network";
@@ -131,7 +128,6 @@ describe("Network API (e2e)", () => {
     });
   });
 
-  // Test POST /networks endpoint
   describe("POST /networks", () => {
     it("create network", async () => {
       const newNetwork = {
@@ -152,7 +148,6 @@ describe("Network API (e2e)", () => {
     });
 
     it("create network: 409 ConflictError", async () => {
-      // Create a test network
       const network = new NetworkDAO();
       network.code = "NET001";
       network.name = "Test Network";
@@ -293,7 +288,6 @@ describe("Network API (e2e)", () => {
     });
 
     it("update network: 409 ConflictError", async () => {
-      // Create test networks
       const network1 = new NetworkDAO();
       network1.code = "NET001";
       network1.name = "Network 1";
@@ -353,7 +347,6 @@ describe("Network API (e2e)", () => {
     });
 
     it("denies access to viewer role", async () => {
-      // Create a test network
       const network = new NetworkDAO();
       network.code = "NET001";
       network.name = "Test Network";

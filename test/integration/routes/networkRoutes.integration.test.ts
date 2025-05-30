@@ -106,7 +106,7 @@ describe("NetworkRoutes integration", () => {
     expect(response.body.message).toMatch(/Network not found/);
   });
 
-  it("create a network: 401 UnauthorizedError", async () => { //Adding three of them separately for 401 may be unnecessary, can't found a better way(?)
+  it("create a network: 401 UnauthorizedError", async () => { 
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new UnauthorizedError("Unauthorized: No token provided");
     });
@@ -114,7 +114,7 @@ describe("NetworkRoutes integration", () => {
       .post("/api/v1/networks")                 
       .set("Authorization", "Bearer invalid");
     expect(response.status).toBe(401);
-    expect(response.body.message).toMatch(/Unauthorized/);          //Confused the professor's use of response body match, can be changed later(?)
+    expect(response.body.message).toMatch(/Unauthorized/);          
   });
 
   it("update a network: 401 UnauthorizedError", async () => { 
@@ -224,7 +224,7 @@ describe("NetworkRoutes integration", () => {
     expect(response.body.message).toMatch(/Internal server error/);
   });
 
-  it("Possible edge case: handle empty request body of POST", async () => {   //Name can be changed later
+  it("Possible edge case: handle empty request body of POST", async () => {  
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (networkController.createNetwork as jest.Mock).mockResolvedValue(undefined);
     const response = await request(app)

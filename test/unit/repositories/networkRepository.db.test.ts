@@ -174,7 +174,6 @@ describe("NetworkRepository: SQLite in-memory", () => {
 
         await repo.deleteNetwork("NET100");
 
-        // Verify cascade deletion
         expect(await networkRepo.count()).toBe(0);
         expect(await gatewayRepo.count()).toBe(0);
         expect(await sensorRepo.count()).toBe(0);

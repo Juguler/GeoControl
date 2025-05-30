@@ -182,9 +182,9 @@ describe("NetworkRepository: mocked database", () => {
 
       it("throws ConflictError if new code already exists (real logic)", async () => {
         mockRepo.find
-          .mockResolvedValueOnce([mockNetwork]) // updateNetwork initial check
-          .mockResolvedValueOnce([mockNetwork]) // getNetworkByCode call
-          .mockResolvedValueOnce([{ code: "NET999" } as NetworkDAO]); // conflict check
+          .mockResolvedValueOnce([mockNetwork]) 
+          .mockResolvedValueOnce([mockNetwork]) 
+          .mockResolvedValueOnce([{ code: "NET999" } as NetworkDAO]); 
         
         await expect(repo.updateNetwork("NET100", { code: "NET999" }))
           .rejects.toThrow(ConflictError);
@@ -232,7 +232,7 @@ describe("NetworkRepository: mocked database", () => {
 
     describe("delete network", () => {
       it("throws NotFoundError if network does not exist (real logic)", async () => {
-        mockRepo.find.mockResolvedValue([]); // Network not found
+        mockRepo.find.mockResolvedValue([]); 
         
         await expect(repo.deleteNetwork("DOESNOTEXIST"))
           .rejects.toThrow(NotFoundError);
