@@ -4,11 +4,7 @@ import { NetworkDAO } from "@dao/NetworkDAO";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { SensorRepository } from "@repositories/SensorRepository";
 import { NetworkRepository } from "@repositories/networkRepository";
-import { UnauthorizedError } from "@models/errors/UnauthorizedError";
-import { InsufficientRightsError } from "@models/errors/InsufficientRightsError";
 import { NotFoundError } from "@models/errors/NotFoundError";
-import { InvalidInputError } from "@models/errors/InvalidInputError";
-import { ConflictError } from "@models/errors/ConflictError";
 
 jest.mock("@repositories/SensorRepository");
 jest.mock("@repositories/NetworkRepository");

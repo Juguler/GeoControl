@@ -2,8 +2,6 @@ import request from "supertest";
 import { app } from "@app";
 import * as authService from "@services/authService";
 import * as measurementController from "@controllers/measurementController";
-import { UserType } from "@models/UserType";
-import { Measurement as MeasurementDTO } from "@models/dto/Measurement";
 import { Stats as StatsDTO } from "@models/dto/Stats";
 import { Measurements as MeasurementsDTO } from "@models/dto/Measurements";
 import { UnauthorizedError } from "@models/errors/UnauthorizedError";

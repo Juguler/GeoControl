@@ -2,6 +2,7 @@ import * as userController from "@controllers/userController";
 import { UserDAO } from "@dao/UserDAO";
 import { UserType } from "@models/UserType";
 import { UserRepository } from "@repositories/UserRepository";
+import {InvalidInputError} from "@errors/InvalidInputError";
 
 jest.mock("@repositories/UserRepository");
 
@@ -52,6 +53,36 @@ describe("UserController integration", () => {
       fakeUserDTO.type
     );
   });
+  it ("create User: invalid user", async () => {
+    const fakeUserDTO = {
+      username: "",
+      password: "newpassword",
+      type: UserType.Operator,
+    };
+
+    const createUserMock = jest.fn().mockResolvedValue(undefined);
+
+    (UserRepository as jest.Mock).mockImplementation(() => ({
+      createUser: createUserMock,
+    }));
+
+    await expect(userController.createUser(fakeUserDTO)).rejects.toThrow(InvalidInputError)
+  })
+  it ("create User: invalid password", async () => {
+    const fakeUserDTO = {
+      username: "newuser",
+      password: "",
+      type: UserType.Operator,
+    };
+
+    const createUserMock = jest.fn().mockResolvedValue(undefined);
+
+    (UserRepository as jest.Mock).mockImplementation(() => ({
+      createUser: createUserMock,
+    }));
+
+    await expect(userController.createUser(fakeUserDTO)).rejects.toThrow(InvalidInputError)
+  })
 
   it("delete User", async () => {
     const usernameToDelete = "deleteuser";
