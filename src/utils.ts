@@ -13,14 +13,6 @@ export function findOrThrowNotFound<T>(
   }
   return item;
 }
-
-export function emptyList <T>(array: T[],errorMessage: string):T[]{
-  if(array.length == 0){
-    throw new NotFoundError(errorMessage);
-  }
-  return array;
-}
-
 export function throwConflictIfFound<T>(
   array: T[],
   predicate: (item: T) => boolean,
