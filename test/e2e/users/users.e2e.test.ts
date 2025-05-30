@@ -37,4 +37,11 @@ describe("GET /users (e2e)", () => {
 
     expect(res.status).toBe(403);
   });
+  it("get all users: unauthorized", async () => {
+    const res = await request(app)
+        .get("/api/v1/users")
+        .set("Authorization", `Bearer invalid`);
+
+    expect(res.status).toBe(401);
+  });
 });
