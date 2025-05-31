@@ -37,7 +37,7 @@
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
 |:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |      get all networks: returns empty array when no networks exist       |           NetworkRoutes, NetworkController, NetworkRepository            |     API     |         WB/ Boundary         |
-|   get all networks: returns single network when one network exists      |           NetworkRoutes, NetworkController, NetworkRepository            |     API     | BB/ Equivalence Partitioning |
+|    get all networks: returns single network when one network exists     |           NetworkRoutes, NetworkController, NetworkRepository            |     API     | BB/ Equivalence Partitioning |
 | get all networks: returns multiple networks when multiple network exist |           NetworkRoutes, NetworkController, NetworkRepository            |     API     | BB/ Equivalence Partitioning |
 |                             authentication                              |                              NetworkRoutes                               |     API     |      BB/ Error Testing       |
 |                      allows access to viewer role                       |                              NetworkRoutes                               |     API     |  BB/ Authorization Testing   |
@@ -171,29 +171,29 @@
 |                   delete a gateway: network not found                   |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |  BB/ Exception Partitioning  |
 ### GatewayRoutes Integration:
 
-|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|                          get all gateways: 200                          |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
-|                          get all gateways: 401                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          get all gateways: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                  get a gateway by its macAddress: 200                   |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
-|                  get a gateway by its macAddress: 401                   |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                  get a gateway by its macAddress: 404                   |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          delete a gateway: 204                          |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
-|                          delete a gateway: 401                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          delete a gateway: 403                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          delete a gateway: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          update a gateway: 204                          |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
-|                          delete a gateway: 400                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          delete a gateway: 401                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          delete a gateway: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          create a gateway: 201                          |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
-|                          create a gateway: 400                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                    create a gateway: 400, empty body                    |                              GatewayRoutes                               | Integration |         BB/ Boundary         |
-|                          create a gateway: 401                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          create a gateway: 403                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          create a gateway: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                          create a gateway: 409                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|            Test case name            |                             Object(s) tested                             | Test level  |        Technique used        |
+|:------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|        get all gateways: 200         |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
+|        get all gateways: 401         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        get all gateways: 404         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+| get a gateway by its macAddress: 200 |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
+| get a gateway by its macAddress: 401 |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+| get a gateway by its macAddress: 404 |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        delete a gateway: 204         |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
+|        delete a gateway: 401         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        delete a gateway: 403         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        delete a gateway: 404         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        update a gateway: 204         |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
+|        update a gateway: 400         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        update a gateway: 401         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        update a gateway: 404         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        create a gateway: 201         |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
+|        create a gateway: 400         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|  create a gateway: 400, empty body   |                              GatewayRoutes                               | Integration |         BB/ Boundary         |
+|        create a gateway: 401         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        create a gateway: 403         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        create a gateway: 404         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+|        create a gateway: 409         |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
 ### GatewayController Integration:
 
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
@@ -235,18 +235,18 @@
 ## Sensor table:
 ### Sensor E2E:
 
-|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|             Get all sensors of a gateway: 0,1,N iterations              |             SensorController, SensorRepository, SensorRoutes             |     API     |      WB/ Loop Coverage       |
-|              Get all sensors of a gateway: 401/404 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
-|                       Get a sensor by MAC address                       |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
-|               Get a sensor by MAC address: 401/404 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
-|                             Create a sensor                             |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
-|               Create a sensor: 400/401/403/404/409 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
-|                             Update a sensor                             |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
-|               Update a sensor: 400/401/403/404/409 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
-|                             Delete a sensor                             |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
-|                   Create a sensor: 401/403/404 errors                   |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+|                 Test case name                 |                             Object(s) tested                             | Test level  |        Technique used        |
+|:----------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+| Get all sensors of a gateway: 0,1,N iterations |             SensorController, SensorRepository, SensorRoutes             |     API     |      WB/ Loop Coverage       |
+|  Get all sensors of a gateway: 401/404 errors  |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+|          Get a sensor by MAC address           |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
+|  Get a sensor by MAC address: 401/404 errors   |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+|                Create a sensor                 |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
+|  Create a sensor: 400/401/403/404/409 errors   |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+|                Update a sensor                 |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
+|  Update a sensor: 400/401/403/404/409 errors   |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+|                Delete a sensor                 |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
+|      Delete a sensor: 401/403/404 errors       |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
 ### SensorRoutes Integration:
 
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
@@ -577,13 +577,45 @@
 
 ## Coverage of FR
 
-<Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
 
 | Functional Requirement or scenario | Test(s) |
-| :--------------------------------: | :-----: |
-|                FRx                 |         |
-|                FRy                 |         |
-|                ...                 |         |
+|:----------------------------------:|:-------:|
+|               FR 1.1               |   15    |
+|               FR 2.1               |    8    |
+|               FR 2.2               |   14    |
+|               FR 2.3               |    9    |
+|               FR 2.4               |    6    |
+|               FR 3.1               |    5    |
+|               FR 3.2               |   14    |
+|               FR 3.3               |    7    |
+|               FR 3.4               |   19    |
+|               FR 3.5               |   13    |
+|               FR 4.1               |   14    |
+|               FR 4.2               |   19    |
+|               FR 4.3               |   15    |
+|               FR 4.4               |   18    |
+|               FR 4.5               |   13    |
+|               FR 5.1               |   11    |
+|               FR 5.2               |   13    |
+|               FR 5.3               |   12    |
+|               FR 5.4               |   13    |
+|               FR 5.5               |    9    | 
+|               FR 6.1               |   10    |
+|               FR 6.2               |    7    |
+|               FR 6.3               |    7    |
+|               FR 6.4               |   34    |
+|               FR 6.5               |   19    |
+|               FR 6.6               |   12    |
+|               FR 6.7               |    7    |
+
+These tests are not covering any functional requirements, but they are needed to properly cover all the project:
+
+|  Extra tests  | Test(s) |
+|:-------------:|:-------:|
+| MapperService |    6    |
+| ErrorService  |    2    |
+
+More over, there are others 58 tests needed to cover all the remaining minor functions.
 
 ## Coverage white box
 
