@@ -252,7 +252,7 @@
 |                         Find Sensors of Network                         |                             SensorController                             | Integration |    WB/ Statement Coverage    |
 |                     Validate Sensor MACs in Network                     |                             SensorController                             | Integration | BB/ Equivalence partitioning |
 |           Validate Sensor MACs in Network: InvalidInputError            |                             SensorController                             | Integration |         BB/ Boundary         |
-### SensorRepository: mocked database
+### SensorRepository: mocked database and SQLite
 
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
 |:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
@@ -264,330 +264,294 @@
 |                              Delete sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                              Update sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                      Update sensor: ConflictError                       |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
-### SensorRepository: SQLite in-memory
-## User table:
-### User E2E:
-### UserRoutes Integration:
-### UserController Integration:
-### UserRepository: mocked database
-### UserRepository: SQLite in-memory
-## Authentication table:
-
-|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|                             Generate token                              | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |    WB/ Statement Coverage    |
-|                      Generate token: unauthorized                       | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |  BB/ Exception Partitioning  |
-|                     Generate token: user not found                      | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |  BB/ Exception Partitioning  |
-|                       Generate token: bad request                       | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |  BB/ Exception Partitioning  |
-|                            POST /api/v1/auth                            |                           authenticationRoutes                           | Integration |    WB/ Statement Coverage    |
-|                     POST /api/v1/auth, unauthorized                     |                           authenticationRoutes                           | Integration |  BB/ Exception Partitioning  |
-|                    POST /api/v1/auth, user not found                    |                           authenticationRoutes                           | Integration |  BB/ Exception Partitioning  |
-|                         process token, default                          |                              authMiddleware                              |    Unit     |    WB/ Statement Coverage    |
-|                              process token                              |                              authMiddleware                              |    Unit     |    WB/ Statement Coverage    |
-|                         process token, rejected                         |                              authMiddleware                              |    Unit     |  BB/ Exception Partitioning  |
-|                             generate token                              |                               authService                                |    Unit     |    WB/ Statement Coverage    |
-|                              process token                              |                               authService                                |    Unit     |    WB/ Statement Coverage    |
-|                      process token, user not found                      |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-|                   process token, insufficient rights                    |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-|                       process token, unauthorized                       |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-|                   process token, insufficient rights                    |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-|                       process token, unauthorized                       |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-|                            process token, ??                            |                               authService                                |    Unit     |                              |
-|                        process token, app error                         |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
-## Error table:
-
-|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|                 Create app error: internal server error                 |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
-|                     Create app error: Invalid input                     |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
-## Mapper
-
-|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
-|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|                           gatewayFromDAOtoDTO                           |                              mapperService                               |    Unit     |    WB/ Statement Coverage    |
-
 ## Measurement table:
 
 ### Measurement E2E:
 
 **POST /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should create measurements successfully as admin | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should create measurements successfully as operator | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | BB/ Equivalence Partitioning |
-| should reject measurements from viewer user (403) | MeasurementRoutes, AuthService | API | BB/ Authorization Testing |
-| should reject unauthorized requests (401) | MeasurementRoutes, AuthService | API | BB/ Authorization Testing |
-| should validate measurement data | MeasurementRoutes, MeasurementController | API | BB/ Error Testing |
-| should handle future timestamps | MeasurementRoutes, MeasurementController | API | BB/ Boundary |
+|                   Test case name                    |                               Object(s) tested                               | Test level |        Technique used        |
+|:---------------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------------:|
+|  should create measurements successfully as admin   | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     |    WB/ Statement Coverage    |
+| should create measurements successfully as operator | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | BB/ Equivalence Partitioning |
+|  should reject measurements from viewer user (403)  |                        MeasurementRoutes, AuthService                        |    API     |  BB/ Authorization Testing   |
+|      should reject unauthorized requests (401)      |                        MeasurementRoutes, AuthService                        |    API     |  BB/ Authorization Testing   |
+|          should validate measurement data           |                   MeasurementRoutes, MeasurementController                   |    API     |      BB/ Error Testing       |
+|           should handle future timestamps           |                   MeasurementRoutes, MeasurementController                   |    API     |         BB/ Boundary         |
 
 **GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve measurements successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should filter measurements by date range | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | BB/ Equivalence Partitioning |
-| should handle non-existent sensor (404) | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|              Test case name               |                               Object(s) tested                               | Test level |        Technique used        |
+|:-----------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------------:|
+| should retrieve measurements successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     |    WB/ Statement Coverage    |
+| should filter measurements by date range  | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | BB/ Equivalence Partitioning |
+|  should handle non-existent sensor (404)  |            MeasurementRoutes, AuthService, MeasurementController             |    API     |      BB/ Error Testing       |
 
 **GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/stats (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve sensor statistics successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should filter statistics by date range | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | BB/ Equivalence Partitioning |
-| should handle non-existent sensor (404) | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|                 Test case name                 |                               Object(s) tested                               | Test level |        Technique used        |
+|:----------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------------:|
+| should retrieve sensor statistics successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     |    WB/ Statement Coverage    |
+|     should filter statistics by date range     | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | BB/ Equivalence Partitioning |
+|    should handle non-existent sensor (404)     |            MeasurementRoutes, AuthService, MeasurementController             |    API     |      BB/ Error Testing       |
 
 **GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve sensor outliers successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should handle non-existent sensor (404) | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|                Test case name                |                               Object(s) tested                               | Test level |     Technique used     |
+|:--------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------:|
+| should retrieve sensor outliers successfully | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | WB/ Statement Coverage |
+|   should handle non-existent sensor (404)    |            MeasurementRoutes, AuthService, MeasurementController             |    API     |   BB/ Error Testing    |
 
 **GET /api/v1/networks/:networkCode/measurements (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve network measurements for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should filter by sensor MAC addresses | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | BB/ Equivalence Partitioning |
-| should filter by date range | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | BB/ Equivalence Partitioning |
-| should return 404 for non-existent network | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|                    Test case name                    |                               Object(s) tested                               | Test level |        Technique used        |
+|:----------------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------------:|
+| should retrieve network measurements for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     |    WB/ Statement Coverage    |
+|        should filter by sensor MAC addresses         | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | BB/ Equivalence Partitioning |
+|             should filter by date range              | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | BB/ Equivalence Partitioning |
+|      should return 404 for non-existent network      |            MeasurementRoutes, AuthService, MeasurementController             |    API     |      BB/ Error Testing       |
 
 **GET /api/v1/networks/:networkCode/stats (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve network statistics for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should return 404 for non-existent network | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|                   Test case name                   |                               Object(s) tested                               | Test level |     Technique used     |
+|:--------------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------:|
+| should retrieve network statistics for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | WB/ Statement Coverage |
+|     should return 404 for non-existent network     |            MeasurementRoutes, AuthService, MeasurementController             |    API     |   BB/ Error Testing    |
 
 **GET /api/v1/networks/:networkCode/outliers (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should retrieve network outliers for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository | API | WB/ Statement Coverage |
-| should return 404 for non-existent network | MeasurementRoutes, AuthService, MeasurementController | API | BB/ Error Testing |
+|                  Test case name                  |                               Object(s) tested                               | Test level |     Technique used     |
+|:------------------------------------------------:|:----------------------------------------------------------------------------:|:----------:|:----------------------:|
+| should retrieve network outliers for all sensors | MeasurementRoutes, AuthService, MeasurementController, MeasurementRepository |    API     | WB/ Statement Coverage |
+|    should return 404 for non-existent network    |            MeasurementRoutes, AuthService, MeasurementController             |    API     |   BB/ Error Testing    |
 
 **Authentication and Authorization (E2E):**
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should reject requests without authentication where required | MeasurementRoutes, AuthService | API | BB/ Authorization Testing |
-| should reject requests with invalid token | MeasurementRoutes, AuthService | API | BB/ Authorization Testing |
-| should reject expired tokens | MeasurementRoutes, AuthService | API | BB/ Authorization Testing |
+|                        Test case name                        |        Object(s) tested        | Test level |      Technique used       |
+|:------------------------------------------------------------:|:------------------------------:|:----------:|:-------------------------:|
+| should reject requests without authentication where required | MeasurementRoutes, AuthService |    API     | BB/ Authorization Testing |
+|          should reject requests with invalid token           | MeasurementRoutes, AuthService |    API     | BB/ Authorization Testing |
+|                 should reject expired tokens                 | MeasurementRoutes, AuthService |    API     | BB/ Authorization Testing |
 
 ### MeasurementRoutes Integration:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should create measurements successfully for admin user | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should create measurements successfully for operator user | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should return 401 for unauthorized user | MeasurementRoutes, AuthService | Integration | BB/ Error Testing |
-| should return 403 for insufficient rights (e.g., viewer user) | MeasurementRoutes, AuthService | Integration | BB/ Error Testing |
-| should retrieve measurements successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve measurements with date filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve sensor statistics successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve sensor statistics with date filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve sensor outliers successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve outliers with date filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve network measurements successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve network measurements with sensor filter | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve network measurements with all filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve network statistics successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve network statistics with date filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should retrieve network outliers successfully | MeasurementRoutes, AuthService, MeasurementController | Integration | WB/ Statement Coverage |
-| should retrieve network outliers with filters | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should handle malformed JSON in POST request | MeasurementRoutes | Integration | BB/ Error Testing |
-| should return 400 for invalid date query parameters | MeasurementRoutes | Integration | BB/ Error Testing |
-| should return 400 for empty sensorMacs query parameter | MeasurementRoutes | Integration | BB/ Boundary |
-| should handle multiple sensor MAC addresses | MeasurementRoutes, MeasurementController | Integration | BB/ Equivalence Partitioning |
-| should return measurements with proper Date objects | MeasurementRoutes, MeasurementController | Integration | WB/ Statement Coverage |
-| should return stats with proper statistical calculations | MeasurementRoutes, MeasurementController | Integration | WB/ Statement Coverage |
-| should handle expired tokens | MeasurementRoutes, AuthService | Integration | BB/ Error Testing |
-| should handle malformed authorization headers | MeasurementRoutes, AuthService | Integration | BB/ Error Testing |
+|                        Test case name                         |                   Object(s) tested                    | Test level  |        Technique used        |
+|:-------------------------------------------------------------:|:-----------------------------------------------------:|:-----------:|:----------------------------:|
+|    should create measurements successfully for admin user     | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|   should create measurements successfully for operator user   | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|            should return 401 for unauthorized user            |            MeasurementRoutes, AuthService             | Integration |      BB/ Error Testing       |
+| should return 403 for insufficient rights (e.g., viewer user) |            MeasurementRoutes, AuthService             | Integration |      BB/ Error Testing       |
+|           should retrieve measurements successfully           | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|        should retrieve measurements with date filters         | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|        should retrieve sensor statistics successfully         | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|      should retrieve sensor statistics with date filters      | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|         should retrieve sensor outliers successfully          | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|          should retrieve outliers with date filters           | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|       should retrieve network measurements successfully       | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|    should retrieve network measurements with sensor filter    | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|     should retrieve network measurements with all filters     | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|        should retrieve network statistics successfully        | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|     should retrieve network statistics with date filters      | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|         should retrieve network outliers successfully         | MeasurementRoutes, AuthService, MeasurementController | Integration |    WB/ Statement Coverage    |
+|         should retrieve network outliers with filters         | MeasurementRoutes, AuthService, MeasurementController | Integration | BB/ Equivalence Partitioning |
+|         should handle malformed JSON in POST request          |                   MeasurementRoutes                   | Integration |      BB/ Error Testing       |
+|      should return 400 for invalid date query parameters      |                   MeasurementRoutes                   | Integration |      BB/ Error Testing       |
+|    should return 400 for empty sensorMacs query parameter     |                   MeasurementRoutes                   | Integration |         BB/ Boundary         |
+|          should handle multiple sensor MAC addresses          |       MeasurementRoutes, MeasurementController        | Integration | BB/ Equivalence Partitioning |
+|      should return measurements with proper Date objects      |       MeasurementRoutes, MeasurementController        | Integration |    WB/ Statement Coverage    |
+|   should return stats with proper statistical calculations    |       MeasurementRoutes, MeasurementController        | Integration |    WB/ Statement Coverage    |
+|                 should handle expired tokens                  |            MeasurementRoutes, AuthService             | Integration |      BB/ Error Testing       |
+|         should handle malformed authorization headers         |            MeasurementRoutes, AuthService             | Integration |      BB/ Error Testing       |
 
 ### Measurement Controller Integration:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should create measurements successfully | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should throw InvalidInputError for missing createdAt | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Error Testing |
-| should throw InvalidInputError for invalid value type | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Error Testing |
-| should handle repository errors | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Exception Testing |
-| should handle sensor validation failures | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Exception Testing |
-| should return measurements with statistical calculations | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should return empty measurements when no data exists | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should skip sensor validation when gatewayMac is empty | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should handle date range filtering | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
-| should handle repository errors gracefully | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Exception Testing |
-| should identify and return outliers using statistical calculations | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should return empty measurements when no outliers exist | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should handle edge case with identical values | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should return statistical calculations | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should return zero stats when no measurements exist | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should handle single measurement | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Boundary |
-| should handle computation with rounding precision | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
-| should return stats for all valid sensors in network | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should handle date range for network stats | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
-| should return measurements for all valid sensors | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should return outlier measurements for all valid sensors | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
-| should properly integrate with real computeStatistics and mappers | MeasurementController, SensorController, MeasurementRepository | Integration | WB/ Statement Coverage |
+|                           Test case name                           |                        Object(s) tested                        | Test level  |        Technique used        |
+|:------------------------------------------------------------------:|:--------------------------------------------------------------:|:-----------:|:----------------------------:|
+|              should create measurements successfully               | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|        should throw InvalidInputError for missing createdAt        | MeasurementController, SensorController, MeasurementRepository | Integration |      BB/ Error Testing       |
+|       should throw InvalidInputError for invalid value type        | MeasurementController, SensorController, MeasurementRepository | Integration |      BB/ Error Testing       |
+|                  should handle repository errors                   | MeasurementController, SensorController, MeasurementRepository | Integration |    BB/ Exception Testing     |
+|              should handle sensor validation failures              | MeasurementController, SensorController, MeasurementRepository | Integration |    BB/ Exception Testing     |
+|      should return measurements with statistical calculations      | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|        should return empty measurements when no data exists        | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|       should skip sensor validation when gatewayMac is empty       | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|                 should handle date range filtering                 | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
+|             should handle repository errors gracefully             | MeasurementController, SensorController, MeasurementRepository | Integration |    BB/ Exception Testing     |
+| should identify and return outliers using statistical calculations | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|      should return empty measurements when no outliers exist       | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|           should handle edge case with identical values            | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|               should return statistical calculations               | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|        should return zero stats when no measurements exist         | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|                  should handle single measurement                  | MeasurementController, SensorController, MeasurementRepository | Integration |         BB/ Boundary         |
+|         should handle computation with rounding precision          | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
+|        should return stats for all valid sensors in network        | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|             should handle date range for network stats             | MeasurementController, SensorController, MeasurementRepository | Integration | BB/ Equivalence Partitioning |
+|          should return measurements for all valid sensors          | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+|      should return outlier measurements for all valid sensors      | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
+| should properly integrate with real computeStatistics and mappers  | MeasurementController, SensorController, MeasurementRepository | Integration |    WB/ Statement Coverage    |
 
 ### Measurement Service Unit:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| should compute correct statistics for a simple dataset | computeStatistics | Unit | WB/ Statement Coverage |
-| should handle a single value | computeStatistics | Unit | BB/ Boundary |
-| should handle identical values | computeStatistics | Unit | BB/ Equivalence Partitioning |
-| should handle negative values | computeStatistics | Unit | BB/ Equivalence Partitioning |
-| should handle decimal values | computeStatistics | Unit | BB/ Equivalence Partitioning |
-| should round to 2 decimal places by default when round parameter is provided | computeStatistics | Unit | WB/ Statement Coverage |
-| should round to specified number of decimal places | computeStatistics | Unit | BB/ Equivalence Partitioning |
-| should round to 0 decimal places (integers) | computeStatistics | Unit | BB/ Boundary |
-| should not round when round parameter is not provided | computeStatistics | Unit | WB/ Statement Coverage |
-| should not round when round parameter is undefined | computeStatistics | Unit | BB/ Boundary |
-| should handle very large numbers | computeStatistics | Unit | BB/ Boundary |
-| should handle very small numbers | computeStatistics | Unit | BB/ Boundary |
-| should handle mixed positive and negative values | computeStatistics | Unit | BB/ Equivalence Partitioning |
-| should return an object with correct properties | computeStatistics | Unit | WB/ Statement Coverage |
-| should return numbers for all properties | computeStatistics | Unit | WB/ Statement Coverage |
-| should calculate mean correctly | computeStatistics | Unit | WB/ Statement Coverage |
-| should calculate variance correctly (population variance) | computeStatistics | Unit | WB/ Statement Coverage |
-| should calculate thresholds using 2 standard deviations | computeStatistics | Unit | WB/ Statement Coverage |
+|                                Test case name                                | Object(s) tested  | Test level |        Technique used        |
+|:----------------------------------------------------------------------------:|:-----------------:|:----------:|:----------------------------:|
+|            should compute correct statistics for a simple dataset            | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|                         should handle a single value                         | computeStatistics |    Unit    |         BB/ Boundary         |
+|                        should handle identical values                        | computeStatistics |    Unit    | BB/ Equivalence Partitioning |
+|                        should handle negative values                         | computeStatistics |    Unit    | BB/ Equivalence Partitioning |
+|                         should handle decimal values                         | computeStatistics |    Unit    | BB/ Equivalence Partitioning |
+| should round to 2 decimal places by default when round parameter is provided | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|              should round to specified number of decimal places              | computeStatistics |    Unit    | BB/ Equivalence Partitioning |
+|                 should round to 0 decimal places (integers)                  | computeStatistics |    Unit    |         BB/ Boundary         |
+|            should not round when round parameter is not provided             | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|              should not round when round parameter is undefined              | computeStatistics |    Unit    |         BB/ Boundary         |
+|                       should handle very large numbers                       | computeStatistics |    Unit    |         BB/ Boundary         |
+|                       should handle very small numbers                       | computeStatistics |    Unit    |         BB/ Boundary         |
+|               should handle mixed positive and negative values               | computeStatistics |    Unit    | BB/ Equivalence Partitioning |
+|               should return an object with correct properties                | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|                   should return numbers for all properties                   | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|                       should calculate mean correctly                        | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|          should calculate variance correctly (population variance)           | computeStatistics |    Unit    |    WB/ Statement Coverage    |
+|           should calculate thresholds using 2 standard deviations            | computeStatistics |    Unit    |    WB/ Statement Coverage    |
 
 ### MeasurementRepository: mocked database
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| create measurement | MeasurementRepository | Unit | WB/ Statement Coverage |
-| get measurements by sensor mac: no dates provided | MeasurementRepository | Unit | WB/ Statement Coverage |
-| get measurements by sensor mac: start date provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: end date provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: start and end dates provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: no measurements found | MeasurementRepository | Unit | BB/ Boundary |
+|                        Test case name                        |   Object(s) tested    | Test level |        Technique used        |
+|:------------------------------------------------------------:|:---------------------:|:----------:|:----------------------------:|
+|                      create measurement                      | MeasurementRepository |    Unit    |    WB/ Statement Coverage    |
+|      get measurements by sensor mac: no dates provided       | MeasurementRepository |    Unit    |    WB/ Statement Coverage    |
+|     get measurements by sensor mac: start date provided      | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+|      get measurements by sensor mac: end date provided       | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+| get measurements by sensor mac: start and end dates provided | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+|    get measurements by sensor mac: no measurements found     | MeasurementRepository |    Unit    |         BB/ Boundary         |
 
 ### MeasurementRepository: SQLite in-memory
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| create measurement | MeasurementRepository | Unit | WB/ Statement Coverage |
-| get measurements by sensor mac: with start and end dates | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: start date provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: end date provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
-| get measurements by sensor mac: no date provided | MeasurementRepository | Unit | WB/ Statement Coverage |
-| get measurements by sensor mac: no measurements found | MeasurementRepository | Unit | BB/ Boundary |
-
+|                      Test case name                      |   Object(s) tested    | Test level |        Technique used        |
+|:--------------------------------------------------------:|:---------------------:|:----------:|:----------------------------:|
+|                    create measurement                    | MeasurementRepository |    Unit    |    WB/ Statement Coverage    |
+| get measurements by sensor mac: with start and end dates | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+|   get measurements by sensor mac: start date provided    | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+|    get measurements by sensor mac: end date provided     | MeasurementRepository |    Unit    | BB/ Equivalence Partitioning |
+|     get measurements by sensor mac: no date provided     | MeasurementRepository |    Unit    |    WB/ Statement Coverage    |
+|  get measurements by sensor mac: no measurements found   | MeasurementRepository |    Unit    |         BB/ Boundary         |
 
 ## User table:
 
 ### User E2E:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| get all users | UserRoutes, UserController, UserRepository, authMiddleware | API | WB/ Statement Coverage |
-| get all users: invalid rights | UserRoutes, authMiddleware, authService | API | BB/ Authorization Testing |
-| get all users: unauthorized | UserRoutes, authMiddleware, authService | API | BB/ Authorization Testing |
+|        Test case name         |                      Object(s) tested                      | Test level |      Technique used       |
+|:-----------------------------:|:----------------------------------------------------------:|:----------:|:-------------------------:|
+|         get all users         | UserRoutes, UserController, UserRepository, authMiddleware |    API     |  WB/ Statement Coverage   |
+| get all users: invalid rights |          UserRoutes, authMiddleware, authService           |    API     | BB/ Authorization Testing |
+|  get all users: unauthorized  |          UserRoutes, authMiddleware, authService           |    API     | BB/ Authorization Testing |
 
 ## User Controller:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| getAllUsers - returns all users | UserController.getAllUsers, UserRepository, mapperService | Unit | WB/ Statement Coverage |
-| getUser - returns specific user | UserController.getUser, UserRepository, mapperService | Unit | WB/ Statement Coverage |
-| getUser - user not found | UserController.getUser, UserRepository | Unit | BB/ Exception Partitioning |
-| createUser - successful creation | UserController.createUser, UserRepository | Unit | WB/ Statement Coverage |
-| createUser - invalid username (empty) | UserController.createUser | Unit | BB/ Boundary |
-| createUser - invalid username (less than 1 character) | UserController.createUser | Unit | BB/ Boundary |
-| createUser - invalid password (empty) | UserController.createUser | Unit | BB/ Boundary |
-| createUser - invalid password (less than 5 characters) | UserController.createUser | Unit | BB/ Boundary |
-| createUser - repository conflict error | UserController.createUser, UserRepository | Unit | BB/ Exception Partitioning |
-| deleteUser - successful deletion | UserController.deleteUser, UserRepository | Unit | WB/ Statement Coverage |
-| deleteUser - user not found | UserController.deleteUser, UserRepository | Unit | BB/ Exception Partitioning |
+|                     Test case name                     |                     Object(s) tested                      | Test level |       Technique used       |
+|:------------------------------------------------------:|:---------------------------------------------------------:|:----------:|:--------------------------:|
+|            getAllUsers - returns all users             | UserController.getAllUsers, UserRepository, mapperService |    Unit    |   WB/ Statement Coverage   |
+|            getUser - returns specific user             |   UserController.getUser, UserRepository, mapperService   |    Unit    |   WB/ Statement Coverage   |
+|                getUser - user not found                |          UserController.getUser, UserRepository           |    Unit    | BB/ Exception Partitioning |
+|            createUser - successful creation            |         UserController.createUser, UserRepository         |    Unit    |   WB/ Statement Coverage   |
+|         createUser - invalid username (empty)          |                 UserController.createUser                 |    Unit    |        BB/ Boundary        |
+| createUser - invalid username (less than 1 character)  |                 UserController.createUser                 |    Unit    |        BB/ Boundary        |
+|         createUser - invalid password (empty)          |                 UserController.createUser                 |    Unit    |        BB/ Boundary        |
+| createUser - invalid password (less than 5 characters) |                 UserController.createUser                 |    Unit    |        BB/ Boundary        |
+|         createUser - repository conflict error         |         UserController.createUser, UserRepository         |    Unit    | BB/ Exception Partitioning |
+|            deleteUser - successful deletion            |         UserController.deleteUser, UserRepository         |    Unit    |   WB/ Statement Coverage   |
+|              deleteUser - user not found               |         UserController.deleteUser, UserRepository         |    Unit    | BB/ Exception Partitioning |
 
 ## User Routes:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| get all users | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
-| get all users: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
-| get all users: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
-| get all users: error handler | UserRoutes, userController | Integration | BB/ Exception Partitioning |
-| create user | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
-| create user: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
-| create user: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
-| create user: 409 username already in use | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
-| get user by username | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
-| get user by username: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
-| get user by username: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
-| get user by username: 404 User not found | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
-| delete user | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
-| delete user: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
-| delete user: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
-| delete user: 404 User not found | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+|                  Test case name                   |            Object(s) tested             | Test level  |       Technique used       |
+|:-------------------------------------------------:|:---------------------------------------:|:-----------:|:--------------------------:|
+|                   get all users                   | UserRoutes, authService, userController | Integration |   WB/ Statement Coverage   |
+|       get all users: 401 UnauthorizedError        |         UserRoutes, authService         | Integration | BB/ Exception Partitioning |
+|    get all users: 403 InsufficientRightsError     |         UserRoutes, authService         | Integration | BB/ Authorization Testing  |
+|           get all users: error handler            |       UserRoutes, userController        | Integration | BB/ Exception Partitioning |
+|                    create user                    | UserRoutes, authService, userController | Integration |   WB/ Statement Coverage   |
+|        create user: 401 UnauthorizedError         |         UserRoutes, authService         | Integration | BB/ Exception Partitioning |
+|     create user: 403 InsufficientRightsError      |         UserRoutes, authService         | Integration | BB/ Authorization Testing  |
+|     create user: 409 username already in use      | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+|               get user by username                | UserRoutes, authService, userController | Integration |   WB/ Statement Coverage   |
+|    get user by username: 401 UnauthorizedError    |         UserRoutes, authService         | Integration | BB/ Exception Partitioning |
+| get user by username: 403 InsufficientRightsError |         UserRoutes, authService         | Integration | BB/ Authorization Testing  |
+|     get user by username: 404 User not found      | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+|                    delete user                    | UserRoutes, authService, userController | Integration |   WB/ Statement Coverage   |
+|        delete user: 401 UnauthorizedError         |         UserRoutes, authService         | Integration | BB/ Exception Partitioning |
+|     delete user: 403 InsufficientRightsError      |         UserRoutes, authService         | Integration | BB/ Authorization Testing  |
+|          delete user: 404 User not found          | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
 
 ### User Repository: mocked database
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| create user | UserRepository | Unit | WB/ Statement Coverage |
-| create user: conflict | UserRepository | Unit | BB/ Exception Partitioning |
-| find user by username | UserRepository | Unit | WB/ Statement Coverage |
-| find user by username: not found | UserRepository | Unit | BB/ Exception Partitioning |
-| delete user | UserRepository | Unit | WB/ Statement Coverage |
+|          Test case name          | Object(s) tested | Test level |       Technique used       |
+|:--------------------------------:|:----------------:|:----------:|:--------------------------:|
+|           create user            |  UserRepository  |    Unit    |   WB/ Statement Coverage   |
+|      create user: conflict       |  UserRepository  |    Unit    | BB/ Exception Partitioning |
+|      find user by username       |  UserRepository  |    Unit    |   WB/ Statement Coverage   |
+| find user by username: not found |  UserRepository  |    Unit    | BB/ Exception Partitioning |
+|           delete user            |  UserRepository  |    Unit    |   WB/ Statement Coverage   |
 
 ### User Repository: SQLite in-memory
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| create user | UserRepository | Unit | WB/ Statement Coverage |
-| find user by username: not found | UserRepository | Unit | BB/ Exception Partitioning |
-| create user: conflict | UserRepository | Unit | BB/ Exception Partitioning |
+|          Test case name          | Object(s) tested | Test level |       Technique used       |
+|:--------------------------------:|:----------------:|:----------:|:--------------------------:|
+|           create user            |  UserRepository  |    Unit    |   WB/ Statement Coverage   |
+| find user by username: not found |  UserRepository  |    Unit    | BB/ Exception Partitioning |
+|      create user: conflict       |  UserRepository  |    Unit    | BB/ Exception Partitioning |
+## Error Service table:
+### Error Service unit:
 
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|                 Create app error: internal server error                 |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
+|                     Create app error: Invalid input                     |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
 ## Mapper Service table:
 
 ### Mapper Service Unit:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| gatewayFromDAOtoDTO | mapperService.mapGatewayDAOToDTO | Unit | WB/ Statement Coverage |
-| create a DTO with all fields | mapperService.createNetworkDTO | Unit | BB/ Equivalence Partitioning |
-| omit undefined optional fields | mapperService.createNetworkDTO | Unit | BB/ Boundary |
-| should map a NetworkDAO with gateways to DTO | mapperService.mapNetworkDAOToDTO | Unit | WB/ Statement Coverage |
-| map a NetworkDAO without optional fields | mapperService.mapNetworkDAOToDTO | Unit | BB/ Boundary |
-| map a NetworkDAO with gateways and sensors to DTO | mapperService.mapNetworkDAOToDTO | Unit | WB/ Statement Coverage |
+|                  Test case name                   |         Object(s) tested         | Test level |        Technique used        |
+|:-------------------------------------------------:|:--------------------------------:|:----------:|:----------------------------:|
+|                gatewayFromDAOtoDTO                | mapperService.mapGatewayDAOToDTO |    Unit    |    WB/ Statement Coverage    |
+|           create a DTO with all fields            |  mapperService.createNetworkDTO  |    Unit    | BB/ Equivalence Partitioning |
+|          omit undefined optional fields           |  mapperService.createNetworkDTO  |    Unit    |         BB/ Boundary         |
+|   should map a NetworkDAO with gateways to DTO    | mapperService.mapNetworkDAOToDTO |    Unit    |    WB/ Statement Coverage    |
+|     map a NetworkDAO without optional fields      | mapperService.mapNetworkDAOToDTO |    Unit    |         BB/ Boundary         |
+| map a NetworkDAO with gateways and sensors to DTO | mapperService.mapNetworkDAOToDTO |    Unit    |    WB/ Statement Coverage    |
+|                gatewayFromDAOtoDTO                |          mapperService           |    Unit    |    WB/ Statement Coverage    |
 
 
 ## Authentication table:
 
 ### Authentication Service Unit:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| Generate token | authService.generateToken | Unit | WB/ Statement Coverage |
-| Process token - valid user | authService.processToken, UserRepository | Unit | WB/ Statement Coverage |
-| Process token - user not found | authService.processToken, UserRepository | Unit | BB/ Exception Partitioning |
-| Process token - insufficient rights | authService.processToken, UserRepository | Unit | BB/ Authorization Testing |
-| Process token - verify token returns UnauthorizedError | authService.processToken | Unit | BB/ Exception Partitioning |
-| Process token - extractBearerToken returns UnauthorizedError | authService.processToken | Unit | BB/ Error Testing |
-| Process token - allowedRoles default (not passed) | authService.processToken, UserRepository | Unit | BB/ Boundary |
-| ProcessToken - verifyToken throws AppError | authService.processToken | Unit | BB/ Exception Partitioning |
+|                        Test case name                        |             Object(s) tested             | Test level |       Technique used       |
+|:------------------------------------------------------------:|:----------------------------------------:|:----------:|:--------------------------:|
+|                        Generate token                        |        authService.generateToken         |    Unit    |   WB/ Statement Coverage   |
+|                  Process token - valid user                  | authService.processToken, UserRepository |    Unit    |   WB/ Statement Coverage   |
+|                Process token - user not found                | authService.processToken, UserRepository |    Unit    | BB/ Exception Partitioning |
+|             Process token - insufficient rights              | authService.processToken, UserRepository |    Unit    | BB/ Authorization Testing  |
+|    Process token - verify token returns UnauthorizedError    |         authService.processToken         |    Unit    | BB/ Exception Partitioning |
+| Process token - extractBearerToken returns UnauthorizedError |         authService.processToken         |    Unit    |     BB/ Error Testing      |
+|      Process token - allowedRoles default (not passed)       | authService.processToken, UserRepository |    Unit    |        BB/ Boundary        |
+|          ProcessToken - verifyToken throws AppError          |         authService.processToken         |    Unit    | BB/ Exception Partitioning |
 
 ### Authentication Routes Integration:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| POST /api/v1/auth - success | AuthenticationRoutes, authController.getToken | Integration | WB/ Statement Coverage |
+|            Test case name             |               Object(s) tested                | Test level  |       Technique used       |
+|:-------------------------------------:|:---------------------------------------------:|:-----------:|:--------------------------:|
+|      POST /api/v1/auth - success      | AuthenticationRoutes, authController.getToken | Integration |   WB/ Statement Coverage   |
 | POST /api/v1/auth - UnauthorizedError | AuthenticationRoutes, authController.getToken | Integration | BB/ Exception Partitioning |
-| POST /api/v1/auth - User not found | AuthenticationRoutes, authController.getToken | Integration | BB/ Exception Partitioning |
+|  POST /api/v1/auth - User not found   | AuthenticationRoutes, authController.getToken | Integration | BB/ Exception Partitioning |
 
 ### Authentication E2E:
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-| Generate token | AuthenticationRoutes, authController, authService, UserRepository | API | WB/ Statement Coverage |
-| Generate token - BadRequest | AuthenticationRoutes, authController | API | BB/ Error Testing |
-| Generate token - UnauthorizedError | AuthenticationRoutes, authController, authService, UserRepository | API | BB/ Error Testing |
-| Generate token - User not found | AuthenticationRoutes, authController, authService, UserRepository | API | BB/ Error Testing |
+|           Test case name           |                         Object(s) tested                          | Test level |     Technique used     |
+|:----------------------------------:|:-----------------------------------------------------------------:|:----------:|:----------------------:|
+|           Generate token           | AuthenticationRoutes, authController, authService, UserRepository |    API     | WB/ Statement Coverage |
+|    Generate token - BadRequest     |               AuthenticationRoutes, authController                |    API     |   BB/ Error Testing    |
+| Generate token - UnauthorizedError | AuthenticationRoutes, authController, authService, UserRepository |    API     |   BB/ Error Testing    |
+|  Generate token - User not found   | AuthenticationRoutes, authController, authService, UserRepository |    API     |   BB/ Error Testing    |
 
 # Coverage
 
