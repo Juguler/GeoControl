@@ -132,19 +132,14 @@ export async function validateSensorMacsInNetwork(
     (sensor) => sensor.macAddress
   );
 
+  // If no sensor MACs are provided, return all sensors in the network
   if (!sensorMacs || sensorMacs.length === 0) {
     return networkSensorMacs;
   }
 
-  const invalidSensorMacs = sensorMacs.filter(
-    (mac) => !networkSensorMacs.includes(mac)
+  const validSensorMacs = sensorMacs.filter((mac) =>
+    networkSensorMacs.includes(mac)
   );
 
-  if (invalidSensorMacs.length > 0) {
-    throw new InvalidInputError(
-      `Invalid sensor MAC addresses: ${invalidSensorMacs.join(", ")}`
-    );
-  }
-
-  return sensorMacs;
+  return validSensorMacs;
 }

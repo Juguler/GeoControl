@@ -251,7 +251,7 @@
 |              Get sensor: sensor/gateway/network not found               |                             SensorController                             | Integration |    Exception Partitioning    |
 |                         Find Sensors of Network                         |                             SensorController                             | Integration |    WB/ Statement Coverage    |
 |                     Validate Sensor MACs in Network                     |                             SensorController                             | Integration | BB/ Equivalence partitioning |
-|           Validate Sensor MACs in Network: InvalidInputError            |                             SensorController                             | Integration |         BB/ Boundary         |
+
 ### SensorRepository: mocked database and SQLite
 
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |

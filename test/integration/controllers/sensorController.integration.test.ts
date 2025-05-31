@@ -254,24 +254,4 @@ describe("SensorController integration", () => {
     expect(result).toHaveLength(1);
     expect(result[0]).toBe(fakeSensorDAO.macAddress);
   });
-
-  it("Validate Sensor MACs in Network: InvalidInputError", async () => {
-    (NetworkRepository as jest.Mock).mockImplementation(() => ({
-      getNetworkByCode: jest.fn().mockResolvedValue(fakeNetworkDAO),
-    }));
-
-    (SensorRepository as jest.Mock).mockImplementation(() => ({
-      getAllSensorsByGateway: jest.fn().mockResolvedValue([fakeSensorDAO]),
-    }));
-
-    // MAC address non presente nella rete
-    const invalidMacs = ["00:00:00:00:00:FF"];
-
-    await expect(
-      sensorController.validateSensorMacsInNetwork(
-        fakeNetworkDAO.code,
-        invalidMacs
-      )
-    ).rejects.toThrow("Invalid sensor MAC addresses: 00:00:00:00:00:FF");
-  });
 });
