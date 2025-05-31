@@ -359,7 +359,7 @@ describe( "PATCH /macAddress", () =>{
         const networkCode = "NET01";
         const gatewayMac = "00:00:00:00:00:01";
         const gatewayToUpdate = {
-            "macAddress": "00:00:00:00:00:01",
+            "macAddress": "00:00:00:00:00:02",
             "name": "new gateway name",
             "description": "new gateway description"
         };
