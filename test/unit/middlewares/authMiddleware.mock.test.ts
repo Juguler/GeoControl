@@ -14,7 +14,7 @@ describe("authMiddleware", () => {
     jest.clearAllMocks();
   });
 
-  it("chiama processToken e next senza errori (allowedRoles passato)", async () => {
+  it("process token, default", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
 
     const middleware = authenticateUser([UserType.Admin]);
@@ -24,17 +24,17 @@ describe("authMiddleware", () => {
     expect(next).toHaveBeenCalledWith();
   });
 
-  it("chiama processToken e next senza errori (allowedRoles default)", async () => {
+  it("process token,", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
 
-    const middleware = authenticateUser(); // <-- allowedRoles non passato!
+    const middleware = authenticateUser();
     await middleware(req, res, next);
 
     expect(authService.processToken).toHaveBeenCalledWith("Bearer token", []);
     expect(next).toHaveBeenCalledWith();
   });
 
-  it("passa l'errore a next se processToken lancia", async () => {
+  it("process token rejected", async () => {
     const error = new Error("fail");
     (authService.processToken as jest.Mock).mockRejectedValue(error);
 

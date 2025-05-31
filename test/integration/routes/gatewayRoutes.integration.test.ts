@@ -288,7 +288,7 @@ describe("GatewayRoutes integration", () => {
         ]);
         expect(gatewayController.createGateway).toHaveBeenCalledWith(networkCode,gateway);
     });
-    it("create a gateway: 400 BadRequest", async () => {
+    it("create a gateway: 400 BadRequest empty body", async () => {
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);
         (gatewayController.createGateway as jest.Mock).mockImplementation(()=>{throw  new InvalidInputError("request/body must have required property 'macAddress'")});
 
