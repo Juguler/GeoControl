@@ -17,7 +17,7 @@ export class GatewayRepository {
             code: networkCode,
           },
         },
-        relations: ["network"],
+        relations: ["sensors"],
       });
     }
 
@@ -32,7 +32,7 @@ export class GatewayRepository {
             macAddress: macAddress,
             network: { code: networkCode },
           },
-          relations: ["network"],
+          relations: ["sensors"],
         }),
         () => true,
         `Gateway not found`
@@ -51,7 +51,7 @@ export class GatewayRepository {
                         macAddress: updatedData.macAddress,
                         network: {code: networkCode},
                     },
-                    relations: ["network"],
+                    relations: ["sensors"],
                 }),
                 () => true,
                 `Gateway MacAddress already in use`
@@ -63,7 +63,7 @@ export class GatewayRepository {
           macAddress: gatewayMac,
           network: { code: networkCode },
         },
-        relations: ["network"],
+        relations: ["sensors"],
       }),
       () => true,
         `Gateway not found`
@@ -93,7 +93,7 @@ export class GatewayRepository {
                   macAddress: macAddress,
                   network: { code: networkCode },
               },
-              relations: ["network"],
+              relations: ["sensors"],
           }),
           () => true,
           `Gateway not found`

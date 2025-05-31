@@ -39,7 +39,7 @@ describe("GatewayRepository: SQLite in-memory", () => {
         expect(res.macAddress).toEqual("00:00:00:00:00:FF");
         expect(res.name).toEqual("Created Gateway");
         expect(res.description).toEqual("Created gateway description");
-        expect(res.sensors).toEqual(undefined);
+        expect(res.sensors).toEqual([]);
 
     })
     it ("get all gateways", async () => {
@@ -56,7 +56,7 @@ describe("GatewayRepository: SQLite in-memory", () => {
         expect(macAddress).toEqual(["00:00:00:00:00:01", "00:00:00:00:00:02"]);
         expect(name).toEqual(["Test Gateway 1","Test Gateway 2"]);
         expect(description).toEqual(["Test Gateway Description 1","Test Gateway Description 2"]);
-        expect(sensors).toEqual([undefined,undefined]);
+        expect(sensors).toEqual([[],[]]);
 
     })
     it ("get a gateway", async () => {
@@ -65,7 +65,7 @@ describe("GatewayRepository: SQLite in-memory", () => {
         expect(res.macAddress).toEqual("00:00:00:00:00:01");
         expect(res.name).toEqual("Test Gateway 1");
         expect(res.description).toEqual("Test Gateway Description 1");
-        expect(res.sensors).toEqual(undefined);
+        expect(res.sensors).toEqual([]);
     })
     it ("delete a gateway", async () => {
         await gatewayRepository.deleteGateway("NET01","00:00:00:00:00:01");
@@ -89,7 +89,7 @@ describe("GatewayRepository: SQLite in-memory", () => {
         expect(res.macAddress).toEqual("00:00:00:00:00:FF");
         expect(res.name).toEqual("Updated Gateway");
         expect(res.description).toEqual("Updated gateway description");
-        expect(res.sensors).toEqual(undefined);
+        expect(res.sensors).toEqual([]);
 
 
     })

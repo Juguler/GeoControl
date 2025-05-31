@@ -47,7 +47,7 @@ export function createUserDTO(
 }
 
 export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
-  return createUserDTO(userDAO.username, userDAO.type);
+  return createUserDTO(userDAO.username, userDAO.type, userDAO.password);
 }
 
 // --------------- Network ---------------
@@ -77,7 +77,7 @@ export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
 // --------------- Gateway ---------------
 export function createGatewayDTO(
   macAddress: string,
-  name: string,
+  name?: string,
   description?: string,
   sensors?: Array<SensorDTO>
 ): GatewayDTO {
@@ -101,9 +101,9 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
 // --------------- Sensor ---------------
 export function createSensorDTO(
   macAddress: string,
-  name: string,
-  variable: string,
-  unit: string,
+  name?: string,
+  variable?: string,
+  unit?: string,
   description?: string
 ): SensorDTO {
   return removeNullAttributes({

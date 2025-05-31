@@ -10,17 +10,17 @@ export class SensorDAO {
   @Column({ nullable: false, unique: true })
   macAddress: string;
 
-  @Column({ nullable: false })
-  name: string;
+  @Column({ nullable: true })
+  name?: string;
 
   @Column({ nullable: true })
   description?: string;
 
-  @Column({ nullable: false })
-  variable: string;
+  @Column({ nullable: true })
+  variable?: string;
 
-  @Column({ nullable: false })
-  unit: string;
+  @Column({ nullable: true })
+  unit?: string;
 
   @ManyToOne(() => Gateway, (gateway) => gateway.sensors, { nullable: false , onDelete: "CASCADE" })
   gateway: Gateway;
