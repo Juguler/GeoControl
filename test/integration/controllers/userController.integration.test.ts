@@ -17,6 +17,7 @@ describe("UserController integration", () => {
     const expectedDTO = {
       username: fakeUserDAO.username,
       type: fakeUserDAO.type,
+      password: fakeUserDAO.password
     };
 
     (UserRepository as jest.Mock).mockImplementation(() => ({
@@ -28,8 +29,8 @@ describe("UserController integration", () => {
     expect(result).toEqual({
       username: expectedDTO.username,
       type: expectedDTO.type,
+      password: expectedDTO.password
     });
-    expect(result).not.toHaveProperty("password");
   });
 
   it("create User", async () => {

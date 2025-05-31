@@ -16,8 +16,8 @@ export class GatewayDAO {
   @Column({ nullable: false, unique: true })
   macAddress: string;
 
-  @Column({ nullable: false })
-  name: string;
+  @Column({ nullable: true })
+  name?: string;
 
   @Column({ nullable: true })
   description?: string;
