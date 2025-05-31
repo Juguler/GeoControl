@@ -44,18 +44,18 @@ export class GatewayRepository {
     gatewayMac: string,
     updatedData: Partial<GatewayDAO>
   ): Promise<GatewayDAO> {
-    if (updatedData.macAddress !== undefined) {
-        throwConflictIfFound(
-            await this.repo.find({
-                where: {
-                    macAddress: updatedData.macAddress,
-                    network: {code: networkCode},
-                },
-                relations: ["network"],
-            }),
-            () => true,
-            `Gateway MacAddress already in use`
-        );
+    if (updatedData.macAddress !== undefined && updatedData.macAddress !== gatewayMac) {
+            throwConflictIfFound(
+                await this.repo.find({
+                    where: {
+                        macAddress: updatedData.macAddress,
+                        network: {code: networkCode},
+                    },
+                    relations: ["network"],
+                }),
+                () => true,
+                `Gateway MacAddress already in use`
+            );
     }
     const gateway = findOrThrowNotFound(
       await this.repo.find({
