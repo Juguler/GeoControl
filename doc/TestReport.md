@@ -1,7 +1,5 @@
 # Test Report
 
-<The goal of this document is to explain how the application was tested, detailing how the test cases were defined and what they cover>
-
 # Contents
 
 - [Test Report](#test-report)
@@ -19,16 +17,17 @@
 
 # Integration approach
 
-  The adopted approach to test the application was a top-down one. 
-  1) Routes testing, mock
-  2) Controller testing, mock 
-  3) Repository testing, mock
-  4) Repository testing, with a true database
-  5) Services or Utils if adopted by the class
-  Finally we move to and e2e test, to see if the classes work properly all together
-# Tests
+  The adopted approach to test the application was a top-down one, proceeding from the top level entity, Route, and moving down to the dependency graph reaching its leaves, Repository. This approach granted as the possibility to test the overall behaviour of the system, even if the underlying modules were not fully implemented yet.
+  The followed steps during the implementation of the tests are the following:
 
-<in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
+  1) Routes testing: the adopted technique is an integration one, where the database it's mocked;
+  2) Controller testing: the adopted technique is an integration one;
+  3) Repository testing: the adopted technique is a unit one, where the database it's mocked;
+  4) Repository testing: the adopted technique is a unit one, where the database it's not mocked;
+  5) Services or Utils: if the repository relies on some services or utils they were also checked through unit  testing.
+
+  Finally, we move to and e2e test, to see if the classes work properly all together.
+# Tests
 
 ## Network table:
 
