@@ -34,9 +34,6 @@
 
 |                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
 |:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
-|      get all networks: returns empty array when no networks exist       |           NetworkRoutes, NetworkController, NetworkRepository            |     API     |           Boundary           |
-|    get all networks: returns single network when one network exists     |           NetworkRoutes, NetworkController, NetworkRepository            |     API     |   Equivalence Partitioning   |
-| get all networks: returns multiple networks when multiple network exist |           NetworkRoutes, NetworkController, NetworkRepository            |     API     |   Equivalence Partitioning   |
 |                            get all networks                             |                     NetworkRoutes, NetworkController                     | Integration |   Equivalence Partitioning   |
 |                            get all networks                             |                   NetworkController, NetworkRepository                   | Integration |   Equivalence Partitioning   |
 |                          returns all networks                           |                            NetworkRepository                             |    Unit     |      Statement Coverage      |
@@ -111,6 +108,16 @@
 |                 delete network: verify cascade deletion                 |                            NetworkRepository                             |    Unit     |        Data Integrity        |
 |              create network: code with special characters               |                            NetworkRepository                             |    Unit     |           Boundary           |
 |               Possible edge case: no authorization header               |                              NetworkRoutes                               | Integration |        Error Testing         |
+### Network E2E:
+### NetworkRoutes Integration:
+### Network Controller Integration:
+### NetworkRepository: mocked database
+### NetworkRepository: SQLite in-memory
+## Gateway table:
+### Gateway E2E:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                     get all gateways: many gateways                     |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |      WB/ Loop Coverage       |
 |                      get all gateways: one gateway                      |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |      WB/ Loop Coverage       |
 |                      get all gateways: empty list                       |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |      WB/ Loop Coverage       |
@@ -142,6 +149,10 @@
 |                     delete a gateway: unauthorized                      |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |  BB/ Exception Partitioning  |
 |                  delete a gateway: insufficient rights                  |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |  BB/ Exception Partitioning  |
 |                   delete a gateway: network not found                   |           GatewayRoutes, GatewayController, GatewayRepository            |     API     |  BB/ Exception Partitioning  |
+### GatewayRoutes Integration:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                          get all gateways: 200                          |                              GatewayRoutes                               | Integration |    WB/ Statement Coverage    |
 |                          get all gateways: 401                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
 |                          get all gateways: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
@@ -163,6 +174,10 @@
 |                          create a gateway: 403                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
 |                          create a gateway: 404                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
 |                          create a gateway: 409                          |                              GatewayRoutes                               | Integration |  BB/ Exception Partitioning  |
+### GatewayController Integration:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                         getGatewayByMacAddress                          |                            GatewayController                             | Integration |    WB/ Statement Coverage    |
 |                getGatewayByMacAddress: network not found                |                            GatewayController                             | Integration |  BB/ Exception Partitioning  |
 |                             getAllGateways                              |                            GatewayController                             | Integration |    WB/ Statement Coverage    |
@@ -171,6 +186,10 @@
 |                             delete gateway                              |                            GatewayController                             | Integration |    WB/ Statement Coverage    |
 |                    delete gateway: network not found                    |                            GatewayController                             | Integration |  BB/ Exception Partitioning  |
 |                   delete gateway: macAddress invalid                    |                            GatewayController                             | Integration |  BB/ Exception Partitioning  |
+### GatewayRepository: mocked database
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                find many gateways by networkCode, mocked                |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |      find many gateways by networkCode, network not found, mocked       |                            GatewayRepository                             |    Unit     |  BB/ Exception Partitioning  |
 |                  find a gateways by macAddress, mocked                  |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
@@ -184,37 +203,20 @@
 |                        create a gateway, mocked                         |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                   create a gateway, conflict, mocked                    |                            GatewayRepository                             |    Unit     |  BB/ Exception Partitioning  |
 |                   create a gateway, conflict, mocked                    |                            GatewayRepository                             |    Unit     |  BB/ Exception Partitioning  |
+### GatewayRepository: SQLite in-memory
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                            create a gateway                             |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                            get all gateways                             |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                         get a specific gateway                          |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                            delete a gateway                             |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
 |                            update a gateway                             |                            GatewayRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                           gatewayFromDAOtoDTO                           |                              mapperService                               |    Unit     |    WB/ Statement Coverage    |
-|                             Get all sensors                             |                             SensorController                             | Integration |    WB/ Statement Coverage    |
-|               Get all sensors: network/gateway not found                |                             SensorController                             | Integration |  BB/ Exception Partitioning  |
-|                               Get sensor                                |                             SensorController                             | Integration | BB/ Equivalence Partitioning |
-|              Get sensor: sensor/gateway/network not found               |                             SensorController                             | Integration |    Exception Partitioning    |
-|                         Find Sensors of Network                         |                             SensorController                             | Integration |    WB/ Statement Coverage    |
-|                     Validate Sensor MACs in Network                     |                             SensorController                             | Integration | BB/ Equivalence partitioning |
-|           Validate Sensor MACs in Network: InvalidInputError            |                             SensorController                             | Integration |         BB/ Boundary         |
-|                             Get all sensors                             |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
-|                     Get all sensors: 401/404 errors                     |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                              Create sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
-|                Create sensor: 400/401/403/404/409 errors                |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
-|                           Get specific sensor                           |                               SensorRoutes                               | Integration |    WB/ statement coverage    |
-|                   Get specific sensor: 401/404 errors                   |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                              Update Sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
-|                  Update Sensor:400/401/403/404 errors                   |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                              Delete Sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
-|                    Delete Sensor: 401/403/404 errors                    |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
-|                Get all sensors/all sensors of a gateway                 |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                        Get sensor by MAC address                        |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                   Get sensor by MAC address: NotFound                   |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
-|                              Create sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                      Create sensor: ConflictError                       |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
-|                              Delete sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                              Update sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
-|                      Update sensor: ConflictError                       |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
+## Sensor table:
+### Sensor E2E:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |             Get all sensors of a gateway: 0,1,N iterations              |             SensorController, SensorRepository, SensorRoutes             |     API     |      WB/ Loop Coverage       |
 |              Get all sensors of a gateway: 401/404 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
 |                       Get a sensor by MAC address                       |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
@@ -225,6 +227,54 @@
 |               Update a sensor: 400/401/403/404/409 errors               |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
 |                             Delete a sensor                             |             SensorController, SensorRepository, SensorRoutes             |     API     |    WB/ Statement Coverage    |
 |                   Create a sensor: 401/403/404 errors                   |             SensorController, SensorRepository, SensorRoutes             |     API     |  BB/ Exception Partitioning  |
+### SensorRoutes Integration:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|                             Get all sensors                             |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
+|                     Get all sensors: 401/404 errors                     |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
+|                              Create sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
+|                Create sensor: 400/401/403/404/409 errors                |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
+|                           Get specific sensor                           |                               SensorRoutes                               | Integration |    WB/ statement coverage    |
+|                   Get specific sensor: 401/404 errors                   |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
+|                              Update Sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
+|                  Update Sensor:400/401/403/404 errors                   |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
+|                              Delete Sensor                              |                               SensorRoutes                               | Integration |    WB/ Statement Coverage    |
+|                    Delete Sensor: 401/403/404 errors                    |                               SensorRoutes                               | Integration |  BB/ Exception Partitioning  |
+### SensorController Integration:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|                             Get all sensors                             |                             SensorController                             | Integration |    WB/ Statement Coverage    |
+|               Get all sensors: network/gateway not found                |                             SensorController                             | Integration |  BB/ Exception Partitioning  |
+|                               Get sensor                                |                             SensorController                             | Integration | BB/ Equivalence Partitioning |
+|              Get sensor: sensor/gateway/network not found               |                             SensorController                             | Integration |    Exception Partitioning    |
+|                         Find Sensors of Network                         |                             SensorController                             | Integration |    WB/ Statement Coverage    |
+|                     Validate Sensor MACs in Network                     |                             SensorController                             | Integration | BB/ Equivalence partitioning |
+|           Validate Sensor MACs in Network: InvalidInputError            |                             SensorController                             | Integration |         BB/ Boundary         |
+### SensorRepository: mocked database
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|                Get all sensors/all sensors of a gateway                 |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
+|                        Get sensor by MAC address                        |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
+|                   Get sensor by MAC address: NotFound                   |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
+|                              Create sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
+|                      Create sensor: ConflictError                       |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
+|                              Delete sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
+|                              Update sensor                              |                             SensorRepository                             |    Unit     |    WB/ Statement Coverage    |
+|                      Update sensor: ConflictError                       |                             SensorRepository                             |    Unit     |  BB/ Exception Partitioning  |
+### SensorRepository: SQLite in-memory
+## User table:
+### User E2E:
+### UserRoutes Integration:
+### UserController Integration:
+### UserRepository: mocked database
+### UserRepository: SQLite in-memory
+## Authentication table:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                             Generate token                              | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |    WB/ Statement Coverage    |
 |                      Generate token: unauthorized                       | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |  BB/ Exception Partitioning  |
 |                     Generate token: user not found                      | authenticationRoutes, authController, authMiddleware, Token, authService |     API     |  BB/ Exception Partitioning  |
@@ -244,9 +294,17 @@
 |                       process token, unauthorized                       |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
 |                            process token, ??                            |                               authService                                |    Unit     |                              |
 |                        process token, app error                         |                               authService                                |    Unit     |  BB/ Exception Partitioning  |
+## Error table:
+
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
 |                 Create app error: internal server error                 |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
 |                     Create app error: Invalid input                     |                               errorService                               |    Unit     |    WB/ Statement Coverage    |
+## Mapper
 
+|                             Test case name                              |                             Object(s) tested                             | Test level  |        Technique used        |
+|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------:|:----------------------------:|
+|                           gatewayFromDAOtoDTO                           |                              mapperService                               |    Unit     |    WB/ Statement Coverage    |
 
 ## Measurement table:
 
@@ -418,19 +476,6 @@
 | get measurements by sensor mac: end date provided | MeasurementRepository | Unit | BB/ Equivalence Partitioning |
 | get measurements by sensor mac: no date provided | MeasurementRepository | Unit | WB/ Statement Coverage |
 | get measurements by sensor mac: no measurements found | MeasurementRepository | Unit | BB/ Boundary |
-
-
-Mapper Service table:
-
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
-
-User table:
-
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
 
 # Coverage
 
