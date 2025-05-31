@@ -13,7 +13,7 @@ export async function getToken(userDto: UserDTO): Promise<TokenDTO> {
   }
   return createTokenDTO(
     generateToken(
-      createUserDTO(userDao.username, userDao.type, userDao.password)
+      createUserDTO(userDao.username, userDao.type,userDao.password)
     )
   );
 }
