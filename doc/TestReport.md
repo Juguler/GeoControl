@@ -364,11 +364,116 @@
 | get measurements by sensor mac: no measurements found | MeasurementRepository | Unit | BB/ Boundary |
 
 
-Mapper Service table:
+## User table:
 
-User table:
+### User E2E:
 
-Authentication table:
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| get all users | UserRoutes, UserController, UserRepository, authMiddleware | API | WB/ Statement Coverage |
+| get all users: invalid rights | UserRoutes, authMiddleware, authService | API | BB/ Authorization Testing |
+| get all users: unauthorized | UserRoutes, authMiddleware, authService | API | BB/ Authorization Testing |
+
+## User Controller:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| getAllUsers - returns all users | UserController.getAllUsers, UserRepository, mapperService | Unit | WB/ Statement Coverage |
+| getUser - returns specific user | UserController.getUser, UserRepository, mapperService | Unit | WB/ Statement Coverage |
+| getUser - user not found | UserController.getUser, UserRepository | Unit | BB/ Exception Partitioning |
+| createUser - successful creation | UserController.createUser, UserRepository | Unit | WB/ Statement Coverage |
+| createUser - invalid username (empty) | UserController.createUser | Unit | BB/ Boundary |
+| createUser - invalid username (less than 1 character) | UserController.createUser | Unit | BB/ Boundary |
+| createUser - invalid password (empty) | UserController.createUser | Unit | BB/ Boundary |
+| createUser - invalid password (less than 5 characters) | UserController.createUser | Unit | BB/ Boundary |
+| createUser - repository conflict error | UserController.createUser, UserRepository | Unit | BB/ Exception Partitioning |
+| deleteUser - successful deletion | UserController.deleteUser, UserRepository | Unit | WB/ Statement Coverage |
+| deleteUser - user not found | UserController.deleteUser, UserRepository | Unit | BB/ Exception Partitioning |
+
+## User Routes:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| get all users | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
+| get all users: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
+| get all users: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
+| get all users: error handler | UserRoutes, userController | Integration | BB/ Exception Partitioning |
+| create user | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
+| create user: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
+| create user: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
+| create user: 409 username already in use | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+| get user by username | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
+| get user by username: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
+| get user by username: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
+| get user by username: 404 User not found | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+| delete user | UserRoutes, authService, userController | Integration | WB/ Statement Coverage |
+| delete user: 401 UnauthorizedError | UserRoutes, authService | Integration | BB/ Exception Partitioning |
+| delete user: 403 InsufficientRightsError | UserRoutes, authService | Integration | BB/ Authorization Testing |
+| delete user: 404 User not found | UserRoutes, authService, userController | Integration | BB/ Exception Partitioning |
+
+### User Repository: mocked database
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| create user | UserRepository | Unit | WB/ Statement Coverage |
+| create user: conflict | UserRepository | Unit | BB/ Exception Partitioning |
+| find user by username | UserRepository | Unit | WB/ Statement Coverage |
+| find user by username: not found | UserRepository | Unit | BB/ Exception Partitioning |
+| delete user | UserRepository | Unit | WB/ Statement Coverage |
+
+### User Repository: SQLite in-memory
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| create user | UserRepository | Unit | WB/ Statement Coverage |
+| find user by username: not found | UserRepository | Unit | BB/ Exception Partitioning |
+| create user: conflict | UserRepository | Unit | BB/ Exception Partitioning |
+
+## Mapper Service table:
+
+### Mapper Service Unit:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| gatewayFromDAOtoDTO | mapperService.mapGatewayDAOToDTO | Unit | WB/ Statement Coverage |
+| create a DTO with all fields | mapperService.createNetworkDTO | Unit | BB/ Equivalence Partitioning |
+| omit undefined optional fields | mapperService.createNetworkDTO | Unit | BB/ Boundary |
+| should map a NetworkDAO with gateways to DTO | mapperService.mapNetworkDAOToDTO | Unit | WB/ Statement Coverage |
+| map a NetworkDAO without optional fields | mapperService.mapNetworkDAOToDTO | Unit | BB/ Boundary |
+| map a NetworkDAO with gateways and sensors to DTO | mapperService.mapNetworkDAOToDTO | Unit | WB/ Statement Coverage |
+
+
+## Authentication table:
+
+### Authentication Service Unit:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Generate token | authService.generateToken | Unit | WB/ Statement Coverage |
+| Process token - valid user | authService.processToken, UserRepository | Unit | WB/ Statement Coverage |
+| Process token - user not found | authService.processToken, UserRepository | Unit | BB/ Exception Partitioning |
+| Process token - insufficient rights | authService.processToken, UserRepository | Unit | BB/ Authorization Testing |
+| Process token - verify token returns UnauthorizedError | authService.processToken | Unit | BB/ Exception Partitioning |
+| Process token - extractBearerToken returns UnauthorizedError | authService.processToken | Unit | BB/ Error Testing |
+| Process token - allowedRoles default (not passed) | authService.processToken, UserRepository | Unit | BB/ Boundary |
+| ProcessToken - verifyToken throws AppError | authService.processToken | Unit | BB/ Exception Partitioning |
+
+### Authentication Routes Integration:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| POST /api/v1/auth - success | AuthenticationRoutes, authController.getToken | Integration | WB/ Statement Coverage |
+| POST /api/v1/auth - UnauthorizedError | AuthenticationRoutes, authController.getToken | Integration | BB/ Exception Partitioning |
+| POST /api/v1/auth - User not found | AuthenticationRoutes, authController.getToken | Integration | BB/ Exception Partitioning |
+
+### Authentication E2E:
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| Generate token | AuthenticationRoutes, authController, authService, UserRepository | API | WB/ Statement Coverage |
+| Generate token - BadRequest | AuthenticationRoutes, authController | API | BB/ Error Testing |
+| Generate token - UnauthorizedError | AuthenticationRoutes, authController, authService, UserRepository | API | BB/ Error Testing |
+| Generate token - User not found | AuthenticationRoutes, authController, authService, UserRepository | API | BB/ Error Testing |
 
 # Coverage
 
