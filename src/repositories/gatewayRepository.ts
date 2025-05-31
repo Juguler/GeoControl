@@ -1,0 +1,103 @@
+import { Repository } from "typeorm";
+import { GatewayDAO } from "@dao/GatewayDAO";
+import { AppDataSource } from "@database";
+import {findOrThrowNotFound, throwConflictIfFound } from "@utils";
+
+export class GatewayRepository {
+  private repo: Repository<GatewayDAO>;
+  constructor() {
+    this.repo = AppDataSource.getRepository(GatewayDAO);
+  }
+
+  //retrieve all the gateways of a specific network
+  async getAllGateways(networkCode: string): Promise<Array<GatewayDAO>> {
+      return await this.repo.find({
+        where: {
+          network: {
+            code: networkCode,
+          },
+        },
+        relations: ["sensors"],
+      });
+    }
+
+  //retrieve a specific gateway of a specific network
+  async getGatewayByMacAddress(
+    networkCode: string,
+    macAddress: string
+  ): Promise<GatewayDAO> {
+    return findOrThrowNotFound(
+        await this.repo.find({
+          where: {
+            macAddress: macAddress,
+            network: { code: networkCode },
+          },
+          relations: ["sensors"],
+        }),
+        () => true,
+        `Gateway not found`
+    );
+  }
+  //update a specific gateway
+  async updateGateway(
+    networkCode: string,
+    gatewayMac: string,
+    updatedData: Partial<GatewayDAO>
+  ): Promise<GatewayDAO> {
+    if (updatedData.macAddress !== undefined && updatedData.macAddress !== gatewayMac) {
+            throwConflictIfFound(
+                await this.repo.find({
+                    where: {
+                        macAddress: updatedData.macAddress,
+                        network: {code: networkCode},
+                    },
+                    relations: ["sensors"],
+                }),
+                () => true,
+                `Gateway MacAddress already in use`
+            );
+    }
+    const gateway = findOrThrowNotFound(
+      await this.repo.find({
+        where: {
+          macAddress: gatewayMac,
+          network: { code: networkCode },
+        },
+        relations: ["sensors"],
+      }),
+      () => true,
+        `Gateway not found`
+    );
+
+    // Update allowed fields only (ignoring nested sensors)
+    Object.assign(gateway, updatedData);
+
+    // Save updated gateway (macAddress can also be changed)
+    return this.repo.save(gateway);
+  }
+
+  //create a new gateway
+  async createGateway(gateway: GatewayDAO): Promise<GatewayDAO> {
+    throwConflictIfFound(
+      await this.repo.find({ where: { macAddress: gateway.macAddress } }),
+      () => true,
+      `Gateway with mac address '${gateway.macAddress}' already exists`
+    );
+    return this.repo.save(gateway);
+  }
+  //delete a gateway
+  async deleteGateway(networkCode: string, macAddress: string) {
+      const gateway = findOrThrowNotFound(
+          await this.repo.find({
+              where: {
+                  macAddress: macAddress,
+                  network: { code: networkCode },
+              },
+              relations: ["sensors"],
+          }),
+          () => true,
+          `Gateway not found`
+      );
+      await this.repo.remove(gateway);
+  }
+}
