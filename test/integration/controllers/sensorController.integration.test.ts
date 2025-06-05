@@ -7,8 +7,8 @@ import { NetworkRepository } from "@repositories/networkRepository";
 import { NotFoundError } from "@models/errors/NotFoundError";
 
 jest.mock("@repositories/SensorRepository");
-jest.mock("@repositories/NetworkRepository");
-jest.mock("@repositories/GatewayRepository");
+jest.mock("@repositories/networkRepository");
+jest.mock("@repositories/gatewayRepository");
 
 describe("SensorController integration", () => {
   const fakeSensorDAO: SensorDAO = {

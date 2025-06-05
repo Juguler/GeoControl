@@ -37,6 +37,7 @@ router.post(
 // Retrieve measurements for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getSensorMeasurements(
@@ -56,6 +57,7 @@ router.get(
 // Retrieve statistics for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getSensorStats(
@@ -75,6 +77,7 @@ router.get(
 // Retrieve only outliers for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getSensorOutlierMeasurements(
@@ -94,6 +97,7 @@ router.get(
 // Retrieve measurements for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getNetworkSensorsMeasurements(
@@ -111,6 +115,7 @@ router.get(
 // Retrieve statistics for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getNetworkSensorsStats(
@@ -129,6 +134,7 @@ router.get(
 // Retrieve only outliers for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
+  authenticateUser([UserType.Admin, UserType.Viewer, UserType.Operator]),
   async (req, res, next) => {
     try {
       const measurements = await getNetworkSensorsOutlierMeasurements(
