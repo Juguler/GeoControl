@@ -21,24 +21,38 @@ Compute two separate values of size
 
 
 ## Computation of effort 
-From timesheet.md sum all effort spent, in **ALL** activities (task1, task2, task3) at the end of the project on June 7. Exclude task4
+
+The total effort is 196 hours, divided as follows:
+-Requirement engineering: 31
+-Design: 0
+-Coding: 75
+-Unit testing: 35
+-Integration: 33
+-Acceptance: 5
+-Containerization: 0
+-Management: 17
 
 ## Computation of productivity
 
 productivity = ((LOC of production code)+ (LOC of test code)) / effort
 
+The productivity is computed as follows:
+productivity = ((2326) + (6768)) / 196 = 46.398
 
 ## Comparison
 
+For the "test code size" we decided to count only the lines of code that the group wrote, excluding test/e2e/acceptance tests. (11194-4426=6768)
+
 |                                        | Estimated (end of task 1) | Actual (june 7, end of task 3)|
 | -------------------------------------------------------------------------------- | -------- |----|
-| production code size | unknown  ||
-| test code size | unknown ||
-| total size  |||
-| effort |||
-| productivity  | 10 loc / hour ||
+| production code size | unknown  | 2326 |
+| test code size | unknown | 6768 |
+| total size  | 2250 | 9094 |
+| effort | 220 | 196 |
+| productivity  | 10 loc / hour |46 loc / hour|
 
+The estimated effort via decomposition technique is a little higher than the actual effort (delta = 24 hours) as we expected, since we used a conservative approach during estimation.
+For the total size we have a significant discrepancy in the actual value vs the estimated one. This is due to the fact that in the estimated one we neglected the test size.
 
-Report, as estimate of effort, the value obtained via activity decomposition technique.
 
 
