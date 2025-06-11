@@ -14,7 +14,6 @@ services:
       - "3306:3306"
     networks:
       - backendNetwork
-      - frontendNetwork
     healthcheck:
         test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
         interval: 2s
@@ -28,8 +27,6 @@ services:
       # Values like port numbers must be written explicitly as literals, but they should remain consistent with the defined variables.
     volumes: # Environment variables for the front-end must be defined in the frontend/env.vars.json and the file must be
       - ./frontend/env-vars.json:/app/dist/config.json # explicitly mounted in the container to be effective
-    networks:
-      - frontendNetwork
   backend:
     build:
       context: ../
@@ -52,6 +49,4 @@ volumes:
   -dbdata: {}
 networks:
   backendNetwork:
-    driver: bridge
-  frontendNetwork:
     driver: bridge
