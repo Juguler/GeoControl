@@ -36,6 +36,8 @@ services:
       - DB_USERNAME=root
       - DB_PASSWORD=password
       - DB_NAME=geocontrol_db
+    ports:
+      - "5001:5001"
     networks:
       - backendNetwork
 volumes:
