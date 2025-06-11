@@ -1,6 +1,6 @@
 x-constants:
   backend_host: &backend_host localhost
-  backend_port: &backend_port 5001
+  backend_port: &backend_port 5000
 
 services:
   db:
@@ -15,6 +15,11 @@ services:
     networks:
       - backendNetwork
       - frontendNetwork
+    healthcheck:
+        test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+        interval: 2s
+        timeout: 2s
+        retries: 10
   frontend:
     image: smpolito/geocontrolui:latest
     container_name: geocontrol-frontend
@@ -37,9 +42,12 @@ services:
       - DB_PASSWORD=password
       - DB_NAME=geocontrol_db
     ports:
-      - "5001:5001"
+      - "5000:5000"
     networks:
       - backendNetwork
+    depends_on:
+      - db
+    command: sh -c "npm run create-root && npm start"
 volumes:
   -dbdata: {}
 networks:
