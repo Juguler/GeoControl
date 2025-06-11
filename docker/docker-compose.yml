@@ -15,6 +15,16 @@ services:
     networks:
       - backendNetwork
       - frontendNetwork
+  frontend:
+    image: smpolito/geocontrolui:latest
+    container_name: geocontrol-frontend
+    ports:
+      - "5173:5173" # Anchored variables defined above (e.g., &frontend_port) cannot be used within quoted strings.
+      # Values like port numbers must be written explicitly as literals, but they should remain consistent with the defined variables.
+    volumes: # Environment variables for the front-end must be defined in the frontend/env.vars.json and the file must be
+      - ./frontend/env-vars.json:/app/dist/config.json # explicitly mounted in the container to be effective
+    networks:
+      - frontendNetwork
   backend:
     build:
       context: ../
@@ -22,23 +32,12 @@ services:
     environment:
       - DB_TYPE=mysql
       - DB_PORT=3306
-      - DB_HOST=localhost
-      - DB_USERNAME=geocontrol_user
-      - DB_PASSWORD=secret
-    depends_on:
-      - db
+      - DB_HOST=db
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_NAME=geocontrol_db
     networks:
       - backendNetwork
-  frontend:
-    image: smpolito/geocontrolui:latest
-    container_name: geocontrol-frontend
-    ports:
-      - "5173:5173" # Anchored variables defined above (e.g., &frontend_port) cannot be used within quoted strings.
-        # Values like port numbers must be written explicitly as literals, but they should remain consistent with the defined variables.
-    volumes: # Environment variables for the front-end must be defined in the frontend/env.vars.json and the file must be
-      - ./frontend/env-vars.json:/app/dist/config.json # explicitly mounted in the container to be effective
-    networks:
-      - frontendNetwork
 volumes:
   -dbdata: {}
 networks:

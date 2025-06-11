@@ -1,7 +1,8 @@
 FROM node:latest
 WORKDIR /geocontrol
 COPY . .
-RUN npm install
 EXPOSE 3001
+RUN npm install
+CMD ["npm" , "run" , "create-root"]
 CMD ["npm" , "start"]
 
